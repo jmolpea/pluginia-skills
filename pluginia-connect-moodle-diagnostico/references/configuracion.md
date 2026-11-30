@@ -1,6 +1,6 @@
-# Configuración de Pluginia Connect (versión 0.3.0-dev)
+# Configuración de Pluginia Connect (versión 0.4.0-dev)
 
-Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 25-11-2026. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 30-11-2026. La 0.4.0 no añade, cambia ni retira ningún ajuste de «Settings», permiso, tarea ni notificación: lo nuevo es la conexión ampliada, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 Dónde: Administración del sitio › Extensiones › Extensiones locales › Pluginia Connect. Seis páginas: «Settings», «Actions by profile», «Gateway registration», «Diagnostics», «Connections» y «Audit report». Las cuatro primeras, solo administradores. La página «Settings» empieza con el enlace «Configuration manual» («Open the configuration manual of Pluginia Connect (opens in a new tab)»), que lleva al manual.
 
@@ -11,18 +11,18 @@ Orden recomendado en un sitio de pruebas: 1) «Diagnostics» sin errores; 2) per
 |---|---|---|---|
 | «Enable the connector» (activar el conector) | Apagado | Interruptor principal. Apagado, todas las direcciones del conector responden que el servicio no está disponible y ningún asistente lee ni cambia nada. | Encenderlo al final, con todo lo demás decidido. Es también la parada general. |
 | «Read-only mode» (modo de solo lectura) | Apagado | Bloquea todas las acciones que cambian algo, para todos. Tampoco se ofrece «Read and changes» al conectar. | Encenderlo si solo se quiere consulta, o para parar los cambios sin cortar las lecturas. |
-| «Allow direct connections» (permitir conexiones directas) | Apagado | Los asistentes conectan directamente con el sitio. | Es el único modo utilizable hoy. |
-| «Allow the Pluginia Connect gateway» (permitir la pasarela) | Apagado | Admite conexiones a través de la pasarela. Se enciende solo al registrar el sitio. Apagarlo corta la pasarela en el acto sin dar de baja el sitio. | No tocarlo a mano: se enciende al registrar el sitio. La pasarela está en servicio y es gratuita por ahora, pero sin conexión real de un asistente comprobada todavía. |
+| «Allow direct connections» (permitir conexiones directas) | Apagado | Los asistentes conectan directamente con el sitio, a la conexión estándar o a la ampliada. | Es el modo de la primera conexión real (Claude). |
+| «Allow the Pluginia Connect gateway» (permitir la pasarela) | Apagado | Admite conexiones a través de la pasarela. Se enciende solo al registrar el sitio. Apagarlo corta la pasarela en el acto sin dar de baja el sitio. | No tocarlo a mano: se enciende al registrar el sitio. La pasarela está en servicio, es gratuita por ahora y ofrece las dos conexiones; ChatGPT se conectó por ella el 30-11-2026 con la conexión estándar. |
 | «Notice shown before connecting» (aviso antes de conectar) | Vacío | Texto de la institución en la página de consentimiento. | Indicar qué cuentas de asistente se permiten (personales o de la organización). |
 | «Privacy policy of the institution» (política de privacidad) | Vacío | Enlace en la página de consentimiento. | Rellenarlo. |
 
 ## «Settings» › «Profiles» (perfiles)
 | Ajuste | De fábrica | Qué hace | Recomendación |
 |---|---|---|---|
-| «Allow the student profile» | Apagado | Cualquier usuario con el permiso puede conectar para ver sus cursos, entregas, notas y progreso. Encenderlo equivale a declarar que el sitio no se dirige a menores de 13 años y que la institución tiene base jurídica para ofrecerlo. | Decisión de la institución, no técnica. Combinarlo con «Excluded cohorts». |
+| «Allow the student profile» | Apagado | Cualquier usuario con el permiso puede conectar para ver sus cursos, entregas, notas y progreso (y, si se encienden, su calendario, intentos, insignias, planes, foros y notificaciones). Encenderlo equivale a declarar que el sitio no se dirige a menores de 13 años y que la institución tiene base jurídica para ofrecerlo. | Decisión de la institución, no técnica. Combinarlo con «Excluded cohorts». |
 | «Allow the teacher profile» | Encendido | Quien imparte un curso puede ver participantes, entregas y notas de sus cursos. | Mantener si se quiere uso docente. |
-| «Allow the manager profile» | Encendido | Quien gestiona una categoría puede listar categorías, ver resúmenes de matrícula y buscar usuarios. | Apagarlo si no se necesita. |
-| «Allow the administrator profile» | Apagado | Los administradores del sitio pueden leer estado del sitio, tareas programadas y plugins instalados. | Encender solo si se va a usar. |
+| «Allow the manager profile» | Encendido | Quien gestiona una categoría puede listar categorías, ver resúmenes de matrícula y buscar usuarios; si se encienden, informes personalizados (solo gestores de todo el sitio) y, en la conexión ampliada, cohortes, métodos de matriculación y solicitudes de curso. | Apagarlo si no se necesita. |
+| «Allow the administrator profile» | Apagado | Los administradores del sitio pueden leer estado del sitio, tareas programadas y plugins instalados y, si se encienden, las acciones de administración de la conexión ampliada (cuentas, cron, actualizaciones, privacidad). | Encender solo si se va a usar. |
 | «Administrators allowed to use the administrator profile» | Vacío | Identificadores de usuario, uno por línea. Vacío = todos los administradores del sitio. | Limitarlo a personas concretas. |
 | «Excluded cohorts» (cohortes excluidas) | Vacío | Identificadores de cohorte, uno por línea. Sus miembros no pueden conectar, tengan los roles que tengan, y pierden las conexiones que tuvieran. | Usarlo, por ejemplo, para una cohorte de menores. |
 
@@ -32,9 +32,9 @@ Orden recomendado en un sitio de pruebas: 1) «Diagnostics» sin errores; 2) per
 | «Allowed categories» | Vacío (todas) | Identificadores de categoría. Si hay alguno, el conector solo alcanza esas categorías y las que contienen. | En pruebas, limitar a una categoría de pruebas. |
 | «Excluded categories» | Vacío | Esas categorías y todo su contenido quedan fuera, aunque estén en la lista de permitidas. | Para áreas sensibles. |
 | «Excluded courses» | Vacío | Identificadores de curso fuera de alcance. | Para cursos concretos. |
-| «Include hidden courses» | Apagado | Apagado, los cursos ocultos no se devuelven nunca, ni a quien puede verlos en el sitio. | Encender si los docentes preparan cursos ocultos y quieren usar el asistente en ellos. |
-| «Custom profile fields that may be returned» | Vacío (ninguno) | Nombres cortos de campos personalizados de perfil que se pueden devolver. | Dejar vacío salvo necesidad clara. |
-| «Who may receive email addresses of other users» | «Teacher profile and above» | Perfil más bajo que puede recibir correos de otros: «Nobody», «Teacher profile and above», «Manager profile and above», «Administrator profile only». Además la persona necesita el permiso del sitio para ver campos de identidad. | «Nobody» si no hace falta. |
+| «Include hidden courses» | Apagado | Apagado, los cursos ocultos no se devuelven nunca, ni a quien puede verlos en el sitio. Apagado, o con categorías o cursos limitados, los informes personalizados solo se leen o crean sobre usuarios. | Encender si los docentes preparan cursos ocultos y quieren usar el asistente en ellos. |
+| «Custom profile fields that may be returned» | Vacío (ninguno) | Nombres cortos de campos personalizados de perfil que se pueden devolver. En los informes, las columnas de los demás campos se retienen y no se pueden pedir al crear uno. | Dejar vacío salvo necesidad clara. |
+| «Who may receive email addresses of other users» | «Teacher profile and above» | Perfil más bajo que puede recibir correos de otros: «Nobody», «Teacher profile and above», «Manager profile and above», «Administrator profile only». Además la persona necesita el permiso del sitio para ver campos de identidad. Vale también para las columnas de correo de los informes. | «Nobody» si no hace falta. |
 
 ## «Settings» › «Sign-in and tokens» (inicio de sesión y credenciales)
 Se aplican a las conexiones directas.
@@ -45,14 +45,14 @@ Se aplican a las conexiones directas.
 | «Allow assistants to register on their own» | Encendido | El asistente se registra antes de que el usuario entre. Solo si todas sus direcciones de retorno están en la lista. | Mantener. |
 | «Accept assistants identified by a metadata document» | Encendido | El asistente se identifica con la dirección de un documento que publica. Solo de los dominios de confianza. | Apagarlo si el servidor solo sale a internet por un proxy. |
 | «Trusted domains for metadata documents» | claude.ai, chatgpt.com, connect.pluginia.es | Dominios aceptados. Vacío = cualquiera con HTTPS. | No dejar vacío. |
-| «Permissions an assistant asks for when it connects» (permisos que pide un asistente al conectarse) | «Everything switched on in this site (recommended)» | Qué grupos de permisos anuncia el sitio a un asistente que conecta. Con el valor de fábrica, todos los que tienen al menos una acción encendida en «Actions by profile» para un perfil permitido, sin ninguno de cambio si «Read-only mode» está encendido. Con «Basic reading only: profile, courses and grades», solo esos tres. Claude pide exactamente lo anunciado y no vuelve a pedir más. Anunciar no concede: la página de consentimiento sigue recortando por perfil y nivel de acceso. | Mantener el valor de fábrica. Tras cambiarlo, o tras encender acciones nuevas, cada persona desconecta el asistente y lo conecta de nuevo. |
+| «Permissions an assistant asks for when it connects» (permisos que pide un asistente al conectarse) | «Everything switched on in this site (recommended)» | Qué grupos de permisos anuncia el sitio a un asistente que conecta. Cada conexión (estándar o ampliada) anuncia solo los de sus propias acciones. Con el valor de fábrica, todos los que tienen al menos una acción encendida en «Actions by profile» para un perfil permitido, sin ninguno de cambio si «Read-only mode» está encendido. Con «Basic reading only: profile, courses and grades», solo esos tres. Claude pide exactamente lo anunciado y no vuelve a pedir más. Anunciar no concede: la página de consentimiento sigue recortando por perfil y nivel de acceso. | Mantener el valor de fábrica. Tras cambiarlo, o tras encender acciones nuevas, cada persona desconecta el asistente y lo conecta de nuevo. |
 | «Access token lifetime» | 3600 | Segundos de validez de la credencial de acceso (300 a 3600). El asistente la renueva solo. | Mantener. |
 | «Connection idle time» | 2592000 | Segundos sin uso tras los que hay que volver a conectar (30 días de fábrica). | Bajar en entornos sensibles. |
 | «Connection lifetime» | 15552000 | Segundos tras los que hay que autorizar de nuevo (180 días de fábrica). | Bajar a 30 o 90 días si la política lo pide. |
 | «Revoke connections when the password changes» | Encendido | Termina todas las conexiones de un usuario cuando cambia su contraseña. | Mantener. |
 
 ## «Settings» › «Limits», «Retention» y «Assistants»
-Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.3.0.md.
+Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.4.0.md. Cada conexión (estándar o ampliada) lleva sus propios contadores.
 | Ajuste | De fábrica | Qué hace |
 |---|---|---|
 | «Read calls per minute» / «Read calls per day» | 60 / 2000 | Lecturas por conexión. |
@@ -61,9 +61,9 @@ Los límites se pueden bajar y no subir; valores e intervalos en references/limi
 | «Items per page» | 50 | Elementos por llamada. |
 | «Answer size» | 48000 | Caracteres por respuesta; lo que excede se corta y se marca. |
 | «Users per bulk action» | 50 | Usuarios por matrícula, o por suspensión o reactivación de matrículas. |
-| «Recipients per message» | 50 | Destinatarios por mensaje. |
+| «Recipients per message» | 50 | Destinatarios por mensaje de «Send message to participants». Aparte, topes fijos de 200 destinatarios por día y conexión y por día y persona; «Send message to cohort» tiene su propio tope fijo de 50. |
 | «Forum posts per day» | 20 | Debates y respuestas que una conexión puede publicar en foros en un día (1 a 20). |
-| «Days per log query» | 31 | Periodo máximo de una consulta de registros, de participación o de actividad del sitio (1 a 31). |
+| «Days per log query» | 31 | Periodo máximo de una consulta de registros, de participación, de actividad del sitio, de vistas por actividad o de uso de la IA (1 a 31). |
 | «Keep the record of calls for» | 180 | Días de conservación de la auditoría (30 a 730). |
 | «Keep network addresses» | Encendido | Guarda la dirección de red de cada petición en la auditoría y con las credenciales. |
 | «Assistants that can work unattended» | copilot-cowork | Identificadores de asistentes que pueden trabajar sin nadie delante. Para ellos todo cambio exige aprobación en el sitio. Se pueden añadir; el de fábrica se conserva siempre. |
@@ -71,13 +71,14 @@ Los límites se pueden bajar y no subir; valores e intervalos en references/limi
 Validaciones visibles: «Enter a whole number between … and ….» en los números; «This entry is not valid: …» en las listas.
 
 ## «Actions by profile» (acciones por perfil)
-Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.».
-- «Actions that read» (acciones que leen): 35. Las 22 de la primera versión, encendidas de fábrica; las 13 añadidas en la 0.3.0, apagadas al instalar y al actualizar.
-- «Actions that change something» (acciones que cambian algo): 11, apagadas de fábrica y tras cada actualización que añada alguna. Encender una a una y por perfil.
+Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar y las de la ampliada, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.4.0.md o en el manual.
+- «Actions that read» (acciones que leen): 97 (56 de la estándar y 41 de la ampliada). Solo las 22 de la primera versión vienen encendidas; todas las demás, apagadas al instalar y al actualizar.
+- «Actions that change something» (acciones que cambian algo): 39 (12 de la estándar y 27 de la ampliada), apagadas de fábrica y tras cada actualización que añada alguna. Encender una a una y por perfil.
+- Una acción que necesita una parte de Moodle que el sitio no tiene no aparece (hoy, «Get AI usage report» en Moodle 4.5).
 - Las acciones de los plugins de Pluginia instalados (hoy, 3 de Pluginia Analytics 1.2.0) aparecen en la misma página, apagadas.
-- Las acciones de informes, foros y plugins de Pluginia solo llegan a las conexiones en las que la persona marcó su área al conectar: tras encenderlas, cada persona tiene que volver a conectar y marcar el área.
+- Las acciones de un área adicional (en la estándar: informes, foros y plugins de Pluginia; en la ampliada: informes, notificaciones, privacidad, grupos, finalización, calendario, notas, administración de cuentas, conversaciones e insignias) solo llegan a las conexiones en las que la persona marcó su área al conectar: tras encenderlas, cada persona tiene que volver a conectar y marcar el área.
 - Debajo de cada acción, una línea indica su identificador, si lee o cambia, su grupo de permisos y los permisos de Moodle que se comprueban en cada llamada.
-- En las acciones de cambio, el desplegable «Extra step before "…"» elige el paso adicional: «Confirmation in two steps» o «Approval on this site». Solo se ofrecen el mínimo de la acción y los más estrictos.
+- En las acciones de cambio, el desplegable «Extra step before "…"» elige el paso adicional: «Confirmation in two steps» o «Approval on this site». Solo se ofrecen el mínimo de la acción y los más estrictos; en las de la conexión ampliada solo existe «Approval on this site».
 - Apagar una casilla retira la acción en el acto para todas las conexiones de ese perfil.
 - Mientras no haya ninguna acción de cambio encendida para los perfiles de una persona, la página de consentimiento no le ofrece «Read and changes».
 - Encender una acción no la da a las conexiones que ya existían si no tenían su grupo de permisos: esas personas deben desconectar y volver a conectar.
@@ -118,11 +119,12 @@ Servicio en marcha desde el 24-11-2026 y gratuito por ahora: el registro no exig
 | «Use the manager profile in AI assistant connections» | Gestor (en la categoría o el sitio) | Elegir el perfil de gestor. |
 | «Allow AI assistant connections to request changes» | Profesor con edición, gestor (en el curso) | Que se ofrezca «Read and changes» y que un cambio se admita en ese curso. |
 | «View the audit report of AI assistant connections» | Gestor | Página «Audit report». |
-| «Revoke AI assistant connections of other users» | Nadie (los administradores del sitio siempre) | Página «Connections». |
+| «Revoke AI assistant connections of other users» | Nadie (los administradores del sitio siempre) | Página «Connections» (no distingue la conexión estándar de la ampliada). |
 Además se aplican los permisos propios de Moodle de cada operación (calificar, matricular, publicar en avisos, etc.), que la línea de detalle de «Actions by profile» enumera.
 
 ## Lo que configura cada usuario
-- En la página de consentimiento: perfil y nivel de acceso. Para cambiarlos, desconectar y volver a conectar.
+- En su asistente: a qué conexión se conecta (estándar, ampliada o las dos, con dos conectores).
+- En la página de consentimiento: perfil, nivel de acceso y áreas adicionales. Para cambiarlos, desconectar y volver a conectar.
 - En sus preferencias, «My AI connections»: «Disconnect» junto a cada asistente; «Review» en los cambios en espera.
 - En sus preferencias de notificaciones: «An AI assistant was connected to my account» y «A change requested by an AI assistant needs my approval», por web y por correo, activadas de fábrica.
 
@@ -130,6 +132,9 @@ Además se aplican los permisos propios de Moodle de cada operación (calificar,
 - Roles y permisos del curso: deciden qué perfil vale en cada curso y qué puede hacer cada acción. Cambiar los permisos de un rol tiene efecto inmediato.
 - Visibilidad del curso y de las actividades; modo de grupos; calificación anónima y asignación de correctores en las tareas.
 - Mensajería del sitio: si está apagada, «Send message to participants» responde «Messaging is switched off on this site.»
+- Informes personalizados del sitio: si están desactivados, «Custom reports are switched off on this site.»
+- Insignias y otros componentes del sitio: si están desactivados, sus acciones lo dicen al llamarlas (por ejemplo, «Badges are switched off on this site.»).
+- Foro de avisos de la portada: debe existir para «Post site announcement».
 - Foro de avisos del curso: debe existir para leer o publicar avisos; el conector no lo crea.
 - Políticas del sitio, cambio de contraseña forzado y campos de perfil obligatorios: si la persona tiene algo pendiente, las llamadas se rechazan hasta que lo resuelva en el sitio.
 - Modo de mantenimiento: el conector deja de atender.

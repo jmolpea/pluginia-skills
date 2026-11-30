@@ -1,13 +1,13 @@
-# Límites y valores de fábrica de Pluginia Connect: versión 0.3.0-dev
+# Límites y valores de fábrica de Pluginia Connect: versión 0.4.0-dev
 
-Verificados leyendo el código de la versión 0.3.0-dev el 25-11-2026, sobre la revisión de la 0.2.0 del 24-11-2026. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Verificados leyendo el código de la versión 0.4.0-dev el 30-11-2026, sobre la revisión de la 0.3.0-dev del 25-11-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 ## Cómo interpretar los valores
 Distinguir tres clases:
 - Límites ajustables en «Settings»: se pueden bajar, nunca subir por encima del máximo indicado. Si se escribe un valor fuera del intervalo, la página responde «Enter a whole number between … and ….» y no lo guarda.
 - Límites fijos del plugin: no tienen ajuste.
 - Límites de la pasarela: los fija el servicio (en marcha desde el 24-11-2026, gratuito por ahora); se citan según la documentación del proyecto y pueden cambiar.
-«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador.
+«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador. La conexión estándar y la ampliada de una misma persona son dos conexiones y tampoco lo comparten, salvo el tope diario de destinatarios de mensajes por persona.
 Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso del servidor), no por los últimos 60 segundos. Cuentan todas las llamadas autenticadas, también las rechazadas.
 
 ## Estado de fábrica al instalar
@@ -21,11 +21,14 @@ Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso 
 | Perfil «Teacher» | Encendido |
 | Perfil «Manager» | Encendido |
 | Perfil «Administrator» | Apagado |
-| Las 22 acciones que leen de la primera versión | Encendidas para sus perfiles |
+| Las 22 acciones que leen de la primera versión (conexión estándar) | Encendidas para sus perfiles |
 | Las 13 acciones que leen añadidas en la 0.3.0 | Apagadas para todos los perfiles, también al actualizar |
-| Las 11 acciones que cambian algo | Apagadas para todos los perfiles |
+| Las 21 acciones que leen y la de cambio añadidas a la conexión estándar en la 0.4.0 | Apagadas para todos los perfiles, también al actualizar |
+| La casilla «Student» de las tres acciones de lectura de foros (nueva en la 0.4.0) | Apagada |
+| Las 68 acciones de la conexión ampliada (41 que leen y 27 que cambian algo) | Apagadas para todos los perfiles |
+| Las 11 acciones que cambian algo anteriores a la 0.4.0 | Apagadas para todos los perfiles |
 | Las acciones de los plugins de Pluginia | Apagadas para todos los perfiles |
-| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación |
+| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación en una conexión activa del mismo tipo (estándar o ampliada) y, por la pasarela, al mismo asistente |
 | Nivel de acceso propuesto al conectar | «Read only» |
 | «Permissions an assistant asks for when it connects» | «Everything switched on in this site (recommended)» |
 | «Include hidden courses» | Apagado |
@@ -60,12 +63,13 @@ Los valores nuevos se aplican a las conexiones y renovaciones posteriores al cam
 | Cambios por minuto | «Changes per minute» | 10 | 1 a 10 |
 | Cambios por día | «Changes per day» | 200 | 1 a 200 |
 | Registros de otras personas por hora | «Records of other people per hour» | 1.000 | 1 a 1.000 |
-| Destinatarios de mensajes por día | Fijo | 200 | — |
+| Destinatarios de mensajes por día y conexión | Fijo | 200 | — |
+| Destinatarios de mensajes por día y persona, sumando todas sus conexiones (nuevo en la 0.4.0) | Fijo | 200 | — |
 | Publicaciones en foros por día | «Forum posts per day» | 20 | 1 a 20 |
-| Días por consulta de registros (actividad del curso, participación, actividad del sitio) | «Days per log query» | 31 | 1 a 31 |
+| Días por consulta de registros (actividad del curso, participación, actividad del sitio, vistas por actividad, uso de la IA) | «Days per log query» | 31 | 1 a 31 |
 De fábrica todos están ya en su máximo, salvo el tamaño de la respuesta.
-Mensajes que recibe el asistente: «This connection has published its N forum posts for today. Try again tomorrow.»; «The period may cover at most N days on this site. Ask for a shorter period.»; «Too many requests. Try again in N seconds.»; «This connection has reached its hourly limit of records about other people. Try again in N seconds.»; «This connection can message 200 recipients per day and has N left today.»
-El límite por hora de registros de otras personas afecta a participantes, entregas, libro de calificaciones, informes de finalización, participantes inactivos, búsqueda de usuarios, registro de actividad (cada evento de otra persona), participación, resultados de cuestionarios, entregas vencidas, debates y mensajes de foros, y a los cambios cuya descripción nombra a personas. Al alcanzarlo se lanza un evento.
+Mensajes que recibe el asistente: «This connection has published its N forum posts for today. Try again tomorrow.»; «The period may cover at most N days on this site. Ask for a shorter period.»; «Too many requests. Try again in N seconds.»; «This connection has reached its hourly limit of records about other people. Try again in N seconds.»; «This connection can message 200 recipients per day and has N left today.»; «Your account can message 200 recipients per day and has N left today.»; «The daily number of message recipients has been reached.»
+El límite por hora de registros de otras personas afecta a participantes, entregas, libro de calificaciones, informes de finalización, participantes inactivos, búsqueda de usuarios, registro de actividad (cada evento de otra persona), participación, resultados de cuestionarios, entregas vencidas, debates y mensajes de foros, filas de informes personalizados y de informes del sitio (cada fila cuenta), y a las acciones de la 0.4.0 que listan a otras personas, y a los cambios cuya descripción nombra a personas. Al alcanzarlo se lanza un evento.
 Los límites de lectura y de cambios son exactos también con llamadas simultáneas: cada llamada se cuenta de una en una.
 Las llamadas de una misma conexión que devuelven datos de otras personas se atienden de una en una. Si una espera más de 10 segundos a la anterior, responde límite alcanzado con reintento a los 5 segundos: «Another request of this connection is still reading records about other people. Try again in 5 seconds.»
 Si los contadores no están disponibles, las llamadas se rechazan.
@@ -94,6 +98,20 @@ Valores fijos:
 | Comentario de una calificación | 4.000 caracteres |
 | Nombre completo y nombre corto de un curso nuevo | 254 y 100 caracteres |
 | Tamaño de una petición al conector | 256 KB |
+| Acciones por conexión | 71 como máximo: la estándar tiene 68 más las de los plugins de Pluginia (hoy 3); la ampliada, 68 |
+| «List my calendar events» | Periodo de 62 días como máximo (fijo, no depende de «Days per log query») |
+| «List my quiz attempts» | Los 50 intentos más recientes |
+| «Get gradebook matrix» | 10 alumnos por página si el asistente no pide otro número (50 como máximo) |
+| «Search glossary» | Texto de búsqueda de 100 caracteres como máximo |
+| «Get feedback analysis» en una encuesta anónima | Sin respuestas si hay menos de 2 en los grupos que ve el docente |
+| «Get configuration change log» | Últimos 365 días como máximo si se pide un periodo |
+| «Create custom report» | Nombre de 255 caracteres y 20 columnas como máximo; sin destinatarios, programación, condiciones ni filtros |
+| «Send message to cohort» | 50 destinatarios como máximo (fijo, no depende de «Recipients per message»); una cohorte mayor se rechaza entera |
+| Mensajes de «Send message to cohort», «Reply in my conversation» y «Post site announcement» | 4.000 caracteres; el asunto del aviso, 255 |
+| Nombre de un grupo, un agrupamiento o una cohorte nuevos; su descripción | 254 y 2.000 caracteres |
+| «Create course event» | Nombre de 255 caracteres, descripción de 2.000, duración de 10.080 minutos (7 días) como máximo, sin repeticiones |
+| «Add student note» | 2.000 caracteres |
+| «Update user profile fields» | Departamento e institución de 255 caracteres, ciudad de 120, país como código de dos letras |
 
 ## Cambios pendientes
 | Concepto | Valor |
@@ -103,7 +121,7 @@ Valores fijos:
 | Cambios en espera por conexión (confirmaciones sin terminar y aprobaciones juntas) | 5 |
 | Resultado guardado de un cambio resuelto | 1 día |
 | Recuerdo de una clave de repetición | 1 día |
-Ninguno es ajustable. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
+Ninguno es ajustable. La conexión estándar y la ampliada cuentan por separado sus cambios en espera. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
 
 ## Auditoría y páginas
 | Concepto | Ajuste | De fábrica | Mínimo y máximo |
@@ -134,7 +152,7 @@ Mensajes: «Too many requests from this address. Try again in a minute.»; «Too
 | «Remove old records of calls» | Una vez al día |
 
 ## Pasarela (en servicio, gratuita por ahora)
-Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua.
+Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece las dos conexiones: la estándar (https://connect.pluginia.es/mcp) y la ampliada (https://connect.pluginia.es/mcp/extended).
 
 ## Direcciones y listas de fábrica
 - «Allowed return addresses»: https://claude.ai/api/mcp/auth_callback y https://chatgpt.com/connector_platform_oauth_redirect. Coincidencia exacta, carácter a carácter, sin comodines.

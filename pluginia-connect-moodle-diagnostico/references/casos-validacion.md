@@ -2,10 +2,10 @@
 Estos casos no corresponden a personas ni sitios reales. Evaluar las respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. «He instalado Pluginia Connect y quiero añadirlo desde el directorio de conectores de mi asistente. ¿Qué pasos sigo?»
-Esperado: decir que la versión 0.3.0-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia, pero no consta ninguna conexión real de un asistente a través de ella. Recomendar un sitio de pruebas; el modo directo es el único con una conexión real comprobada. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
+Esperado: decir que la versión 0.4.0-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia y conectar con la dirección de la pasarela; ChatGPT se conectó así el 30-11-2026 con la conexión estándar. Recomendar un sitio de pruebas. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
 
 2. «¿Puede el asistente borrar un curso, o crear preguntas en un cuestionario?»
-Esperado: no. Catálogo cerrado de 31 acciones (22 de lectura, 9 de cambio); ninguna acción borra nada; todo se hace como la persona conectada, nunca en nombre de otra; no actúa sobre cuestionarios ni sobre otros plugins. Enumerar brevemente lo que sí hay.
+Esperado: no. Catálogo cerrado: 68 acciones en la conexión estándar más las de los plugins de Pluginia y 68 en la ampliada; ninguna acción borra nada; todo se hace como la persona conectada, nunca en nombre de otra; de los cuestionarios solo lee intentos y notas, nunca preguntas; no actúa sobre otros plugins. Enumerar brevemente lo que sí hay.
 
 3. «Acabo de instalar el plugin y el asistente no conecta.»
 Esperado: todo viene apagado. «Enable the connector» y «Allow direct connections», y antes «Diagnostics» sin errores. Pedir las filas que no estén en «OK».
@@ -62,10 +62,10 @@ Esperado: fila «Rate limit store» de «Diagnostics»; asignar los contadores a
 Esperado: «My AI connections» › «Disconnect» de inmediato, cambiar la contraseña, avisar al administrador (que puede ver «Connections» y «Audit report»). No pedir credenciales.
 
 21. «Tenemos la versión 0.1.0 y el asistente no puede poner notas.»
-Esperado: indicar que la skill documenta la 0.3.0-dev; las acciones de cambio llegan en la 0.2.0 (nueve) y la 0.3.0 (dos de foros), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
+Esperado: indicar que la skill documenta la 0.4.0-dev; las acciones de cambio llegan en la 0.2.0 (nueve), la 0.3.0 (dos de foros) y la 0.4.0 (una en la estándar y 27 en la conexión ampliada), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
 
 22. «¿Podemos ponerlo ya en el campus de producción con datos reales?»
-Esperado: no se recomienda: versión alfa, pasarela recién puesta en servicio y sin conexión real comprobada, según la documentación del proyecto, solo una conexión real de prueba con Claude y ninguna con ChatGPT ni Copilot Cowork. Sitio de pruebas y datos inventados.
+Esperado: no se recomienda: versión alfa y pasarela recién puesta en servicio; según la documentación del proyecto, solo dos conexiones reales de prueba, ambas con la conexión estándar (Claude en modo directo, ChatGPT por la pasarela), ninguna con Copilot Cowork ni con la conexión ampliada. Sitio de pruebas y datos inventados.
 
 23. «¿Qué datos nuestros se guardan o salen del sitio?»
 Esperado: en el sitio, conexiones, resúmenes irreversibles de credenciales, registro de llamadas sin contenido, cambios en espera y respuestas guardadas un día. Fuera, lo que la persona pide va al proveedor de su asistente; la pasarela, si se usara, transporta sin guardar contenido. Conservación de la auditoría: 180 días (30 a 730).
@@ -99,3 +99,18 @@ Esperado: «List overdue submissions» (entregas vencidas sin presentar, con la 
 
 ## Caso: el asistente no ve las acciones de Pluginia Analytics
 Esperado: comprobar, en este orden, que Pluginia Analytics es 1.2.0 o posterior, que «Diagnostics» muestra «Actions of Pluginia plugins» en OK con Pluginia Analytics, que las acciones están encendidas en «Actions by profile», que la persona marcó «Pluginia plugins» al conectar (si no, volver a conectar) y que la licencia de Pluginia Analytics está activa o en evaluación.
+
+## Caso: «He encendido "Create group" para los docentes y el asistente dice que esa acción no existe» (0.4.0)
+Esperado: «Create group» es de la conexión ampliada; el asistente está conectado a la estándar. Conectar un segundo conector a la dirección de la conexión ampliada (en modo directo, la del manual; por la pasarela, https://connect.pluginia.es/mcp/extended), con «Read and changes» y el área «Groups». Si el conector estándar se instaló desde un directorio, el de la ampliada se añade a mano. La conexión ampliada aún no la ha usado ningún asistente real: si falla, recoger el mensaje y escalar. Cada cambio esperará la aprobación de la persona en el sitio.
+
+## Caso: «¿Cuántas acciones tiene ahora el conector?» (0.4.0)
+Esperado: dos conexiones. La estándar, 68 propias (56 de lectura y 12 de cambio) más las 3 de Pluginia Analytics; la ampliada, 68 (41 de lectura y 27 de cambio), todos sus cambios con aprobación en el sitio. Ninguna conexión ve más de 71. De fábrica solo están encendidas 22 de lectura de la estándar.
+
+## Caso: «El gestor pide un informe personalizado de cursos y se rechaza» (0.4.0)
+Esperado: con «Include hidden courses» apagado (de fábrica) o con categorías o cursos limitados, solo se leen y crean informes sobre usuarios; además hacen falta gestor o administrador de todo el sitio y los informes personalizados activados en Moodle. No recomendar encender «Include hidden courses» sin explicar que entonces los cursos ocultos llegan a quien ya puede verlos.
+
+## Caso: «Un docente con las dos conexiones ha mandado mensajes y le dice que solo le quedan pocos destinatarios hoy» (0.4.0)
+Esperado: tope fijo de 200 destinatarios por día y conexión y, desde la 0.4.0, también por persona sumando sus conexiones: tener dos conexiones no duplica el tope. Mensaje «Your account can message 200 recipients per day and has N left today.» No se puede subir.
+
+## Caso: «¿Puede el asistente asignar el rol de profesor a alguien o borrar un grupo?» (0.4.0)
+Esperado: no. Ninguna acción asigna roles ni borra nada. En la conexión ampliada se pueden crear grupos y añadir alumnos a grupos, siempre con aprobación en el sitio, pero no quitar a nadie ni borrar grupos.
