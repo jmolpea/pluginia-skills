@@ -1,13 +1,13 @@
-# Límites y valores de fábrica de Pluginia Connect: versión 0.4.0-dev
+# Límites y valores de fábrica de Pluginia Connect: versión 0.4.1-dev
 
-Verificados leyendo el código de la versión 0.4.0-dev el 30-11-2026, sobre la revisión de la 0.3.0-dev del 25-11-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Verificados leyendo el código de la versión 0.4.1-dev el 01-12-2026, sobre la revisión de la 0.4.0-dev del 30-11-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0 ni en la 0.4.1. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 ## Cómo interpretar los valores
 Distinguir tres clases:
 - Límites ajustables en «Settings»: se pueden bajar, nunca subir por encima del máximo indicado. Si se escribe un valor fuera del intervalo, la página responde «Enter a whole number between … and ….» y no lo guarda.
 - Límites fijos del plugin: no tienen ajuste.
 - Límites de la pasarela: los fija el servicio (en marcha desde el 24-11-2026, gratuito por ahora); se citan según la documentación del proyecto y pueden cambiar.
-«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador. La conexión estándar y la ampliada de una misma persona son dos conexiones y tampoco lo comparten, salvo el tope diario de destinatarios de mensajes por persona.
+«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador. La conexión estándar, la ampliada y la completa de una misma persona son conexiones distintas y tampoco lo comparten, salvo el tope diario de destinatarios de mensajes por persona.
 Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso del servidor), no por los últimos 60 segundos. Cuentan todas las llamadas autenticadas, también las rechazadas.
 
 ## Estado de fábrica al instalar
@@ -98,7 +98,7 @@ Valores fijos:
 | Comentario de una calificación | 4.000 caracteres |
 | Nombre completo y nombre corto de un curso nuevo | 254 y 100 caracteres |
 | Tamaño de una petición al conector | 256 KB |
-| Acciones por conexión | 71 como máximo: la estándar tiene 68 más las de los plugins de Pluginia (hoy 3); la ampliada, 68 |
+| Acciones por conexión | 71 como máximo en la estándar (68 más las de los plugins de Pluginia, hoy 3) y en la ampliada (68). La completa (desde la 0.4.1) es la excepción: las de las dos, 136 en Moodle 5.3 y 135 en 4.5, más las de los plugins de Pluginia |
 | «List my calendar events» | Periodo de 62 días como máximo (fijo, no depende de «Days per log query») |
 | «List my quiz attempts» | Los 50 intentos más recientes |
 | «Get gradebook matrix» | 10 alumnos por página si el asistente no pide otro número (50 como máximo) |
@@ -121,7 +121,7 @@ Valores fijos:
 | Cambios en espera por conexión (confirmaciones sin terminar y aprobaciones juntas) | 5 |
 | Resultado guardado de un cambio resuelto | 1 día |
 | Recuerdo de una clave de repetición | 1 día |
-Ninguno es ajustable. La conexión estándar y la ampliada cuentan por separado sus cambios en espera. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
+Ninguno es ajustable. Cada conexión (estándar, ampliada o completa) cuenta por separado sus cambios en espera. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
 
 ## Auditoría y páginas
 | Concepto | Ajuste | De fábrica | Mínimo y máximo |
@@ -152,7 +152,7 @@ Mensajes: «Too many requests from this address. Try again in a minute.»; «Too
 | «Remove old records of calls» | Una vez al día |
 
 ## Pasarela (en servicio, gratuita por ahora)
-Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece las dos conexiones: la estándar (https://connect.pluginia.es/mcp) y la ampliada (https://connect.pluginia.es/mcp/extended).
+Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece tres conexiones: la estándar (https://connect.pluginia.es/mcp), la ampliada (https://connect.pluginia.es/mcp/extended) y la completa (https://connect.pluginia.es/mcp/full, desde el 01-12-2026).
 
 ## Direcciones y listas de fábrica
 - «Allowed return addresses»: https://claude.ai/api/mcp/auth_callback y https://chatgpt.com/connector_platform_oauth_redirect. Coincidencia exacta, carácter a carácter, sin comodines.

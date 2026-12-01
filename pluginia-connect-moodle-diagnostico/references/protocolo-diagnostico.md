@@ -1,10 +1,10 @@
 # Protocolo de diagnóstico de Pluginia Connect
 
-Los mensajes entre comillas son los textos exactos de la versión 0.4.0-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
+Los mensajes entre comillas son los textos exactos de la versión 0.4.1-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
 
 ## Ficha mínima
 Pedir solo lo que haga falta para la consulta. No pedir tokens, códigos, claves ni acceso de administrador.
-- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.4.0-dev es alfa).
+- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.4.1-dev es alfa).
 - Modo de conexión que se intenta: directo o pasarela (la pasarela está en servicio desde el 24-11-2026; la única conexión real comprobada por ella es la de ChatGPT con la conexión estándar, el 30-11-2026).
 - Asistente (Claude, ChatGPT, Copilot Cowork u otro) y si es de escritorio, web o de línea de comandos.
 - Conexión: estándar o ampliada (lo dice «My AI connections» bajo el nombre de la aplicación, y la página de consentimiento en negrita).
@@ -58,7 +58,7 @@ La columna «Reason» dice qué capa rechazó la llamada:
 Si la llamada no aparece en el informe, no llegó a identificarse en el sitio: el problema está antes (servidor, dirección, credencial).
 
 ## Árbol: el asistente no encuentra el sitio o no puede conectar
-1. Se intenta por el directorio del asistente → Pluginia Connect todavía no figura en los directorios. Por la pasarela (dirección https://connect.pluginia.es/mcp) el sitio tiene que estar registrado en «Gateway registration»; la conexión ampliada tiene su propia dirección (https://connect.pluginia.es/mcp/extended) y desde un directorio solo se instalará la estándar. Constan dos conexiones reales, ambas con la conexión estándar: Claude en modo directo y ChatGPT por la pasarela; ninguna con Copilot Cowork ni con la conexión ampliada, que si falla se escala con el mensaje literal. Copilot Cowork no puede conectar en modo directo y la pasarela todavía no lo admite.
+1. Se intenta por el directorio del asistente → Pluginia Connect todavía no figura en los directorios. Por la pasarela (dirección https://connect.pluginia.es/mcp) el sitio tiene que estar registrado en «Gateway registration»; la conexión ampliada tiene su propia dirección (https://connect.pluginia.es/mcp/extended) y la completa, que junta las dos, la suya (https://connect.pluginia.es/mcp/full); desde el directorio de ChatGPT se instalará la completa y desde otros, la estándar. Constan dos conexiones reales, ambas con la conexión estándar: Claude en modo directo y ChatGPT por la pasarela; ninguna con Copilot Cowork ni, en una conversación, con la ampliada o la completa, que si fallan se escalan con el mensaje literal. Copilot Cowork no puede conectar en modo directo y la pasarela todavía no lo admite.
 2. Conector apagado → «Diagnostics»: «The connector is switched off. Its endpoints answer that the service is unavailable.» El asistente recibe «The connector is switched off on this site.»
 3. Ningún modo activado → «The connector is on but no connection mode is enabled, so no assistant can connect.»
 4. Sin HTTPS → «HTTPS is required.»; en «Diagnostics», error en «HTTPS».
@@ -93,7 +93,7 @@ Otros casos:
 - La página no llega a mostrarse y el asistente recibe un error → la petición del asistente no era válida (por ejemplo, pedía acceso para otra dirección). Recoger el texto que muestre el asistente y escalar.
 
 ## Árbol: conecta pero no ve acciones, o faltan algunas
-0. La acción es de la otra conexión → las acciones de la conexión ampliada no existen en la estándar ni al revés; al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.4.0.md y conectar el asistente a esa dirección (dos conectores si se quieren las dos). Una conexión ampliada sin ninguna acción encendida para su perfil no ofrece nada.
+0. La acción es de la otra conexión → las acciones de la conexión ampliada no existen en la estándar ni al revés (en la completa están todas); al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.4.1.md y conectar el asistente a esa dirección (dos conectores si se quieren las dos). Una conexión ampliada sin ninguna acción encendida para su perfil no ofrece nada.
 1. El modo con el que se creó la conexión se apagó después → la lista llega vacía.
 2. El perfil elegido es más bajo que el que necesita la acción → desconectar y conectar con el perfil adecuado, si los roles lo permiten.
 3. La acción está apagada para ese perfil en «Actions by profile».
@@ -132,7 +132,7 @@ No recomendar ampliar roles sin más: primero identificar la capa (fila de «Aud
 6. Se pidió aprobación donde se esperaba confirmación → es una acción de la conexión ampliada (todas exigen aprobación), es suspensión o reactivación de una matrícula o de una cuenta (siempre aprobación), el administrador eligió «Approval on this site» para esa acción, o la conexión es de un asistente que trabaja sin supervisión.
 7. «This connection already has 5 changes waiting. Complete or let them expire before requesting more.» → cuentan también las confirmaciones sin terminar; esperar a que caduquen. La conexión estándar y la ampliada cuentan por separado.
 7b. Un mensaje que termina en «nothing to change» → lo pedido ya estaba así (el alumno ya estaba en el grupo, la persona ya tenía la insignia, la entrada ya estaba aprobada). No se crea aprobación. Es lo previsto.
-7c. Para saber cómo terminó un cambio de la conexión ampliada, el asistente usa «Get extended action status» (si está encendida); «Get pending action status» solo ve los de la conexión estándar.
+7c. Para saber cómo terminó un cambio de la conexión ampliada, el asistente usa «Get extended action status» (si está encendida); «Get pending action status» solo ve los de acciones de la conexión estándar, también en la conexión completa.
 8. «This change is already being processed. Try again in a moment.» → dos peticiones a la vez.
 9. «This 'idempotency_key' was already used with different arguments. Use a new key for a different change.» → el asistente reutilizó una clave de repetición.
 10. El asistente dice «hecho» y no se ve el cambio → comprobar en el sitio y en la auditoría; una repetición devuelve la respuesta guardada de la primera vez (motivo replayed).

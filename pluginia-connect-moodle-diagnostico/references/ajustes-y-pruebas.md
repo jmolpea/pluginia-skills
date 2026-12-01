@@ -2,7 +2,7 @@
 
 ## Regla de intervención
 Buscar primero la solución en lo que el cliente puede cambiar. Cambiar una sola cosa cada vez y anotar el resultado real.
-La versión 0.4.0-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
+La versión 0.4.1-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
 No ampliar roles, encender perfiles ni activar acciones de cambio para «hacer desaparecer» un rechazo sin saber antes qué capa lo produjo (columna «Reason» de «Audit report»).
 Avisar de que lo que el asistente lee sale del sitio hacia el proveedor del asistente, que lo trata con sus propias condiciones, y de que cada prueba cuenta en los límites de la conexión.
 Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
@@ -30,14 +30,14 @@ Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
 | Usuario | Preferencias de notificación | Recibir o no los avisos de conexión y de aprobación |
 | Sitio | Mensajería y salidas de notificación de Moodle | Que funcionen el envío de mensajes y las notificaciones |
 
-## Lo que ningún ajuste cambia en la versión 0.4.0-dev
+## Lo que ningún ajuste cambia en la versión 0.4.1-dev
 - El catálogo es cerrado: 68 acciones en la conexión estándar (más las de los plugins de Pluginia) y 68 en la ampliada, 71 como máximo por conexión. No se pueden añadir acciones, mover una de conexión, ni hacer que el asistente actúe sobre otros plugins, sobre el contenido de los archivos o sobre las preguntas de los cuestionarios.
 - No se puede borrar nada desde el asistente, ni dar de baja una matrícula (solo suspenderla o reactivarla), ni retirar un aviso o un mensaje ya enviados.
 - Todo se ejecuta y se registra como la persona conectada; ninguna acción actúa en nombre de otro usuario ni asigna roles.
 - Ningún cambio se aplica a la primera. El paso adicional se puede endurecer, no suavizar; la suspensión o reactivación de una matrícula y la de una cuenta, y todos los cambios de la conexión ampliada, exigen siempre aprobación en el sitio.
 - Los máximos de los límites no se pueden superar. Los 200 destinatarios de mensajes por día y conexión (y por persona), los 50 de un mensaje a una cohorte, los 5 cambios en espera, los 5 minutos del código de confirmación y los 15 minutos de la aprobación son fijos.
 - Copilot Cowork no conecta en modo directo y todos sus cambios exigen aprobación.
-- La pasarela está en servicio, es gratuita por ahora y ofrece las dos conexiones, pero Pluginia Connect todavía no figura en los directorios de los asistentes, la única conexión real comprobada por ella es la de ChatGPT con la conexión estándar (30-11-2026) y la conexión ampliada no la ha usado todavía ningún asistente real.
+- La pasarela está en servicio, es gratuita por ahora y ofrece las tres conexiones, pero Pluginia Connect todavía no figura en los directorios de los asistentes, la única conexión real comprobada por ella es la de ChatGPT con la conexión estándar (30-11-2026) y la conexión ampliada no la ha usado todavía ningún asistente real.
 - En el directorio de ChatGPT solo se ofrecerá la conexión estándar; la ampliada se añade a mano como conector aparte, donde el asistente lo permita.
 - La conexión ampliada no tiene interruptor propio ni se distingue en «Connections» ni en «Actions by profile».
 - Con «Include hidden courses» apagado o el alcance limitado, los informes personalizados solo cubren usuarios.

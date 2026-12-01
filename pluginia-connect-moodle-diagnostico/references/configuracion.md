@@ -1,4 +1,4 @@
-# Configuración de Pluginia Connect (versión 0.4.0-dev)
+# Configuración de Pluginia Connect (versión 0.4.1-dev)
 
 Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 30-11-2026. La 0.4.0 no añade, cambia ni retira ningún ajuste de «Settings», permiso, tarea ni notificación: lo nuevo es la conexión ampliada, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
@@ -52,7 +52,7 @@ Se aplican a las conexiones directas.
 | «Revoke connections when the password changes» | Encendido | Termina todas las conexiones de un usuario cuando cambia su contraseña. | Mantener. |
 
 ## «Settings» › «Limits», «Retention» y «Assistants»
-Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.4.0.md. Cada conexión (estándar o ampliada) lleva sus propios contadores.
+Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.4.1.md. Cada conexión (estándar o ampliada) lleva sus propios contadores.
 | Ajuste | De fábrica | Qué hace |
 |---|---|---|
 | «Read calls per minute» / «Read calls per day» | 60 / 2000 | Lecturas por conexión. |
@@ -71,7 +71,7 @@ Los límites se pueden bajar y no subir; valores e intervalos en references/limi
 Validaciones visibles: «Enter a whole number between … and ….» en los números; «This entry is not valid: …» en las listas.
 
 ## «Actions by profile» (acciones por perfil)
-Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar y las de la ampliada, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.4.0.md o en el manual.
+Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar y las de la ampliada, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.4.1.md o en el manual.
 - «Actions that read» (acciones que leen): 97 (56 de la estándar y 41 de la ampliada). Solo las 22 de la primera versión vienen encendidas; todas las demás, apagadas al instalar y al actualizar.
 - «Actions that change something» (acciones que cambian algo): 39 (12 de la estándar y 27 de la ampliada), apagadas de fábrica y tras cada actualización que añada alguna. Encender una a una y por perfil.
 - Una acción que necesita una parte de Moodle que el sitio no tiene no aparece (hoy, «Get AI usage report» en Moodle 4.5).
