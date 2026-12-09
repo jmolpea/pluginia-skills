@@ -55,7 +55,7 @@ Los mensajes de estudiantes deben llegar anonimizados.
 
 ## Árbol: calificación por IA
 1. No aparece el enlace de sugerencias → la función está desactivada en el foro y no hay evaluaciones guardadas, o el usuario no puede calificar.
-2. No hay sugerencias → asistente no habilitado en el foro; no han pasado las horas desde el primer mensaje; la tarea horaria no corre; límite del foro o del sitio agotado; el foro dejó de cumplir los requisitos de calificación; el estudiante no cuenta como estudiante.
+2. No hay sugerencias → asistente no habilitado en el foro; no han pasado las horas desde el primer mensaje; la tarea horaria no corre; límite del foro o del sitio agotado; el foro dejó de cumplir los requisitos de calificación; el estudiante no cuenta como estudiante. Si otro docente sí las ve: el foro usa grupos separados y, desde 1.8.5, quien no puede acceder a todos los grupos solo ve a los estudiantes de sus grupos (comprobar el modo de grupos del foro, su agrupamiento y los grupos del docente y del estudiante).
 3. Modo Automática y no se aplica → el estudiante ya tenía nota; el docente que activó el modo ya no puede calificar o fue suspendido; mirar la página de sugerencias.
 4. «La IA no pudo calificar a este estudiante» → respuesta no válida del modelo; no se reintenta; calificar a mano.
 5. Nota que parece baja porque el estudiante escribió después → la evaluación se hizo antes; no hay reevaluación.

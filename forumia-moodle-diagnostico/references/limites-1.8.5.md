@@ -1,6 +1,6 @@
-# Límites y valores por defecto de Forumia: versión 1.8.4
+# Límites y valores por defecto de Forumia: versión 1.8.5
 
-Verificados leyendo el código de la versión 1.8.4 el 23-11-2026. «Carácter» significa carácter de texto plano, una vez quitado el formato HTML.
+Verificados leyendo el código de la versión 1.8.4 el 23-11-2026; la versión 1.8.5 (revisada el 09-12-2026) no cambia ningún límite ni valor por defecto. «Carácter» significa carácter de texto plano, una vez quitado el formato HTML.
 
 ## Cómo interpretar los valores
 Distinguir tres cosas: lo que Moodle guarda (el mensaje completo del foro), lo que Forumia envía a la IA (recortado) y lo que el proveedor admite o factura. Ampliar un límite de Moodle no cambia lo que Forumia envía.

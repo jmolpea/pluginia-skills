@@ -1,6 +1,6 @@
-# Configuración de Forumia (versión 1.8.4)
+# Configuración de Forumia (versión 1.8.5)
 
-Nombres tal como aparecen en Moodle en español. Revisado el 23-11-2026. Manual con ejemplos y simuladores: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
+Nombres tal como aparecen en Moodle en español. Revisado el 09-12-2026. Manual con ejemplos y simuladores: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
 
 ## Ajustes del sitio
 Dónde: Administración del sitio › Extensiones › Extensiones locales › Forumia - Asistente IA para foros. Solo administradores. Una sola página, con un enlace al manual de configuración al principio.
@@ -68,4 +68,4 @@ Notas de formulario:
 - Roles: solo se responde y evalúa a quien está matriculado y no tiene en el curso un rol de profesorado o gestión, sea estándar o creado a partir de uno estándar.
 
 ## Página «Forumia: sugerencias de calificación por IA»
-Columnas: Estudiante, Publicaciones evaluadas, Calificación sugerida, Justificación de la IA, Calificación actual, Acciones. Botones: Aceptar, Descartar, Aceptar todas las sugerencias. En modo Automática solo muestra lo que no pudo aplicarse.
+Columnas: Estudiante, Publicaciones evaluadas, Calificación sugerida, Justificación de la IA, Calificación actual, Acciones. Botones: Aceptar, Descartar, Aceptar todas las sugerencias. En modo Automática solo muestra lo que no pudo aplicarse. En foros con grupos separados (desde 1.8.5), quien no puede acceder a todos los grupos solo ve, acepta y descarta las evaluaciones de los estudiantes de sus propios grupos; los estudiantes sin grupo quedan para quien accede a todos los grupos (por defecto, profesor con edición y gestor).
