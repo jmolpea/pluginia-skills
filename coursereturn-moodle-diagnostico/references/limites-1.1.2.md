@@ -1,6 +1,6 @@
-# Límites y valores por defecto: versión 1.1.1
+# Límites y valores por defecto: versión 1.1.2
 
-Verificados leyendo el código de 1.1.1 el 18-11-2026. Los valores de fábrica y los plazos son los mismos que en 1.0.0 y 1.1.0. Un límite documentado es un hecho; que haya causado un incidente concreto es una conclusión aparte.
+Verificados leyendo el código de 1.1.2 el 10-12-2026. Los valores de fábrica y los plazos son los mismos que en 1.0.0, 1.1.0 y 1.1.1. Un límite documentado es un hecho; que haya causado un incidente concreto es una conclusión aparte.
 
 ## Valores de fábrica del plugin
 | Ajuste | Valor de fábrica |

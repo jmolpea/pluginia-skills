@@ -1,6 +1,6 @@
 # Configuración: ajustes y recomendaciones
 
-Nombres tal como se ven en Moodle en español, versión 1.1.1. Los ajustes son los mismos que en 1.1.0 y 1.0.0. Explicación ampliada y ejemplos en el manual: https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9
+Nombres tal como se ven en Moodle en español, versión 1.1.2. Los ajustes son los mismos que en 1.1.1, 1.1.0 y 1.0.0. Explicación ampliada y ejemplos en el manual: https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9
 
 ## Puesta en marcha (ajustes de Moodle, no del plugin)
 Dónde: Administración del sitio › Extensiones › Autenticación › Gestionar autenticación. Solo administradores.

@@ -24,7 +24,7 @@ No proponer desactivar el MFA, las políticas ni la confirmación por email para
 6. Resultado esperado: dentro del curso; con matriculación automática y método abierto, matriculado.
 7. Volver a abrir el enlace en otra ventana privada: debe pedir iniciar sesión con «Su cuenta ya está confirmada…».
 
-## Lo que no se resuelve con ajustes (versión 1.1.1)
+## Lo que no se resuelve con ajustes (versión 1.1.2)
 - Que los reenvíos de Moodle lleven el texto con el nombre del curso o el formato con logo y botón.
 - Usar en el email un logo o un color distintos de los del sitio, o desactivar la versión con formato.
 - Matricular en cursos con clave o por otros métodos (manual, pago, cohorte).

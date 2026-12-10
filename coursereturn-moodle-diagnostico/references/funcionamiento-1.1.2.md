@@ -1,8 +1,12 @@
-# Funcionamiento verificado: versión 1.1.1
+# Funcionamiento verificado: versión 1.1.2
 
-Revisión estática del código que declara 1.1.1 (versión interna 2026111601), para Moodle 4.5 a 5.3. Revisado el 18-11-2026.
+Revisión estática del código que declara 1.1.2 (versión interna 2026121000), para Moodle 4.5 a 5.3. Revisado el 10-12-2026.
 Manual público: https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9
 Todo lo que sigue son hechos leídos en el código, salvo lo marcado como «No verificado».
+
+## Cambios de 1.1.1 a 1.1.2
+- Corrección interna de la plantilla del email con formato, sin cambios visibles: el email se ve igual y la versión de solo texto no cambia.
+- Sin cambios en los ajustes, sus valores de fábrica, los permisos, la tarea programada, los plazos, los textos ni los datos guardados. Lo que esta skill dice de la 1.1.1 vale para la 1.1.2.
 
 ## Cambios de 1.1.0 a 1.1.1
 - El email de confirmación que nombra el curso se envía ahora en dos versiones dentro del mismo mensaje: una con formato (logo o nombre del sitio, botón «Abrir la página de confirmación» y el enlace completo debajo) y la de solo texto, que no cambia respecto a 1.1.0.
@@ -88,7 +92,7 @@ Se usa el propio mecanismo de automatriculación de Moodle: rol, duración y men
 
 ## Página de diagnóstico
 Solo administradores (permiso de configurar el sitio). Está enlazada en los ajustes del plugin: «Diagnóstico de registro y retorno al curso». No cambia nada, no confirma enlaces y no muestra contraseñas, cuerpos de email ni códigos.
-- Sitio: versión de Moodle, URL del sitio, versión del plugin (como número interno: 2026111601 es la 1.1.1; 2026111600, la 1.1.0), método habilitado, método de autorregistro elegido, matriculación automática, MFA, vigencia del enlace en segundos (604800 son 7 días), SMTP configurado, todo el correo desactivado, desvío de correo y gestor de políticas.
+- Sitio: versión de Moodle, URL del sitio, versión del plugin (como número interno: 2026121000 es la 1.1.2; 2026111601, la 1.1.1; 2026111600, la 1.1.0), método habilitado, método de autorregistro elegido, matriculación automática, MFA, vigencia del enlace en segundos (604800 son 7 días), SMTP configurado, todo el correo desactivado, desvío de correo y gestor de políticas.
 - Cuenta (botón «Consultar sin modificar» con un nombre de usuario): método de autenticación, confirmada, suspendida / eliminada, creación, último acceso y acceso actual, si guardó un destino original, curso de la URL original, curso pendiente y su caducidad, política aceptada, eventos de email fallido y el último, y aceptación de cada versión de política.
 - Curso de esa cuenta: «Enlace de entrada al registro para este curso», si el curso es visible para el usuario, si tiene el permiso de automatricularse, si ya tiene matrícula activa, si la automatriculación está habilitada en el sitio y, por cada método de automatriculación del curso, si está habilitado, admite nuevas matrículas, tiene clave o clave de grupo, fechas, cohorte, plazas y matriculados.
 - Lectura (texto de la propia página): sin confirmar y sin curso original, el destino se perdió antes de enviar el email; confirmada, el enlace ya se usó o la confirmó un administrador; la falta de curso pendiente después de completar el retorno es normal; cero emails fallidos no demuestra la entrega.

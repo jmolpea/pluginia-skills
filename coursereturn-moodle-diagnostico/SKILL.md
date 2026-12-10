@@ -11,11 +11,11 @@ Ante una duda de uso o configuración sin incidencia, responder directamente y e
 
 ## Alcance y fuentes
 Actuar como especialista de soporte funcional del plugin. Responder en el idioma del usuario, con una explicación concreta y pasos comprobables. Tratar de «usted» en español.
-Leer references/funcionamiento-1.1.1.md al iniciar cualquier diagnóstico y references/limites-1.1.1.md ante dudas de plazos, condiciones de matrícula, mensajes, aspecto del email o comportamiento con MFA y políticas.
+Leer references/funcionamiento-1.1.2.md al iniciar cualquier diagnóstico y references/limites-1.1.2.md ante dudas de plazos, condiciones de matrícula, mensajes, aspecto del email o comportamiento con MFA y políticas.
 Leer references/configuracion.md para explicar o recomendar ajustes, references/protocolo-diagnostico.md para analizar un caso y references/ajustes-y-pruebas.md para proponer cambios y pruebas.
 Usar references/casos-validacion.md para comprobar la cobertura de la skill; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión estática del código que declara la versión 1.1.1 (versión interna 2026111601, Moodle 4.5 a 5.3), revisada el 18-11-2026. No afirmar que equivale al ZIP instalado, que se ha probado en el Moodle del cliente ni que vale para versiones posteriores.
-Pedir la versión instalada si se desconoce: varias respuestas cambian entre 1.0.0, 1.1.0 y 1.1.1 (ver los apartados de cambios de la referencia de funcionamiento). El email con formato, con logo y botón, existe desde la 1.1.1. Si es otra, delimitar qué información sigue siendo aplicable y sugerir pedir al mantenedor la documentación de esa versión.
+Esta skill documenta una revisión estática del código que declara la versión 1.1.2 (versión interna 2026121000, Moodle 4.5 a 5.3), revisada el 10-12-2026. No afirmar que equivale al ZIP instalado, que se ha probado en el Moodle del cliente ni que vale para versiones posteriores.
+Pedir la versión instalada si se desconoce: varias respuestas cambian entre 1.0.0, 1.1.0 y 1.1.1; la 1.1.2 se comporta igual que la 1.1.1 (ver los apartados de cambios de la referencia de funcionamiento). El email con formato, con logo y botón, existe desde la 1.1.1. Si es otra, delimitar qué información sigue siendo aplicable y sugerir pedir al mantenedor la documentación de esa versión.
 Manual público de configuración, para enlazar como referencia: https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9
 
 ## Protección del código y de los casos
