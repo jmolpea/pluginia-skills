@@ -1,6 +1,6 @@
-# Límites y valores por defecto: 1.8.1
+# Límites y valores por defecto: 1.8.2
 
-Verificados en el código de la versión 1.8.1 el 23-11-2026. Cambios respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
+Verificados en el código de la versión 1.8.2 el 10-12-2026. Cambios respecto a 1.8.1: ningún valor cambia; los topes se cumplen exactos con entregas simultáneas. Cambios de 1.8.1 respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
 
 ## Cómo interpretar los valores
 Distinguir cuatro cosas: límite del formulario, carga permitida por Moodle o el servidor, lectura del plugin y presupuesto del proveedor. Aumentar el máximo de subida de Moodle no aumenta lo que lee el plugin.
@@ -49,7 +49,7 @@ No afirmar que convertir a PDF conserva lo visual: comprobar texto e imágenes c
 | Conservación de contadores diarios y por hora | 30 días | Los borra una tarea programada nocturna. El contador por alumno y tarea no caduca. |
 
 Todas las cuotas cuentan correcciones guardadas y respuestas de la IA sin nota utilizable, no los fallos del proveedor. Una entrega que choca con una cuota no se corrige después sola.
-Las comprobaciones de cuota y el incremento del contador no son simultáneos: con muchas entregas a la vez, el total puede superar ligeramente el tope.
+Desde 1.8.2 la petición se reserva contra todas las cuotas antes de llamar a la IA, así que los topes se cumplen exactos aunque lleguen muchas entregas a la vez; si la petición no llega a contar, la reserva se devuelve. Hasta 1.8.1 el total podía superar ligeramente el tope en ese caso.
 Las pruebas del docente no gastan ninguna de las cuotas de las entregas, y esas cuotas no frenan las pruebas. El tope por hora del sitio tampoco las cuenta.
 No confundir «calificaciones por alumno» del plugin con los intentos de entrega que permite la tarea de Moodle.
 

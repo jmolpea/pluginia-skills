@@ -1,4 +1,4 @@
-# Configuración de RSMAX AI Tutor 1.8.1: todos los ajustes
+# Configuración de RSMAX AI Tutor 1.8.2: todos los ajustes
 
 Nombres tal como se ven en pantalla en español. Valores de fábrica verificados el 23-11-2026.
 Manual público con explicaciones, maquetas y simuladores: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
@@ -86,7 +86,7 @@ Mensajes del formulario: «La configuración de AI Tutor se ha guardado correcta
 | Entregas habladas | Transcripción activada con clave de OpenAI; audios de menos de 25 MB. |
 | Fecha límite masiva | Límite diario de la tarea y tope por hora del sitio por encima del número de alumnos. |
 
-## Lo que no existe en 1.8.1
+## Lo que no existe en 1.8.2
 No hay ajustes por curso ni por categoría, ni configuración por defecto para tareas nuevas.
 No hay reintentos automáticos ni botón para volver a corregir una entrega, ni para corregir las anteriores a la activación, ni para reiniciar contadores.
 No hay panel de uso, de coste ni de historial; solo el evento en los registros de Moodle. Las pruebas y los análisis del prompt no se guardan ni se pueden consultar después.

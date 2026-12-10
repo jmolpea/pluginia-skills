@@ -1,6 +1,6 @@
 # Protocolo de casos
 
-Revisado para la versión 1.8.1 el 23-11-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
+Revisado para la versión 1.8.2 el 10-12-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
 
 ## Ficha mínima
 Pedir según la consulta:
@@ -28,7 +28,7 @@ No exigir todo para contestar una pregunta simple. No pedir claves ni acceso adm
 | Aviso de confianza baja | Entrega breve, ambigua o parcialmente ilegible; evidencia que la IA no ve; umbral alto | Qué parte de la evidencia llegó realmente a la IA |
 | Unas entregas sí y otras no | Límite diario de la tarea; máximo por alumno; topes por hora; archivos de formatos distintos | Recuento de correcciones guardadas ese día y por alumno |
 | La corrección ignora parte del trabajo | Recorte a 200.000 caracteres o a 5 imágenes; archivo omitido; imágenes de Word, Excel o PowerPoint; descripción más allá de 8.000 caracteres | Orden y tamaño de los archivos; dónde está la evidencia |
-| AI Tutor desactivado sin tocarlo | Usuario que firma eliminado o suspendido y sin reserva válida; tarea copiada o restaurada sin usuarios (llega siempre desactivada); restauración anterior a 1.7.1 | Usuario elegido en la tarea; origen de la tarea |
+| AI Tutor desactivado sin tocarlo | Usuario que firma eliminado, suspendido o con sus datos borrados por privacidad (desde 1.8.2) y sin reserva válida; tarea copiada o restaurada sin usuarios (llega siempre desactivada); restauración anterior a 1.7.1 | Usuario elegido en la tarea; origen de la tarea |
 | Doble corrección o doble cobro | Plugin antiguo «AI Tutor» aún instalado y activo | Aviso de migración en los ajustes del sitio |
 | No aparecen «Analizar prompt» ni «Probar corrección» | Casilla de activar sin marcar; licencia no válida o clave de API vacía (aviso de «no disponible»); versión anterior a 1.8.0; rol sin permiso para configurar AI Tutor | Versión instalada; estado de la casilla; aviso mostrado |
 | La prueba o el análisis devuelven un error | Tope diario de pruebas agotado; fallo o tiempo de espera del proveedor; clave rechazada; ejemplo sin contenido legible; respuesta del análisis ilegible | Texto exacto del mensaje; pruebas restantes que indica la página |

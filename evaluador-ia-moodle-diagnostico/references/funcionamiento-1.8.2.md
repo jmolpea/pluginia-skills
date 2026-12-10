@@ -1,7 +1,13 @@
-# Funcionamiento verificado de RSMAX AI Tutor 1.8.1
+# Funcionamiento verificado de RSMAX AI Tutor 1.8.2
 
-Base: revisión del código que declara la versión 1.8.1 (versión interna 2026112300), hecha el 23-11-2026. Componente `local_rsmaxtutor`; requiere Moodle 4.5 y declara compatibilidad hasta 5.3. Las pruebas automáticas del plugin se ejecutaron en Moodle 4.5; no se comparó el ZIP instalado en ningún sitio de cliente. Las peticiones de los modelos nuevos de 1.8.1 se probaron contra los proveedores reales; el resto de proveedores y modelos no.
+Base: revisión del código que declara la versión 1.8.2 (versión interna 2026121000), hecha el 10-12-2026. Componente `local_rsmaxtutor`; requiere Moodle 4.5 y declara compatibilidad hasta 5.3. Las pruebas automáticas del plugin se ejecutaron en Moodle 4.5; no se comparó el ZIP instalado en ningún sitio de cliente. Las peticiones de los modelos nuevos de 1.8.1 se probaron contra los proveedores reales; el resto de proveedores y modelos no.
 Manual público: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
+
+## Qué cambia en 1.8.2 respecto a 1.8.1
+- Ningún ajuste, permiso ni dato guardado cambia; no hay que reconfigurar nada al actualizar.
+- Topes exactos con entregas simultáneas: la petición se reserva contra el límite diario de la tarea, los dos límites por hora y las calificaciones por alumno justo antes de llamar a la IA, en lugar de contarse al terminar. Hasta 1.8.1, varias correcciones a la vez podían superar un tope por unas pocas. Las correcciones siguen ejecutándose en paralelo.
+- Lo que no llega a contar devuelve su reserva: un fallo del proveedor, una nota que no se puede guardar o un error inesperado no gastan cuota ni calificaciones del alumno, igual que antes. Mientras una petición está en curso su reserva cuenta, así que otra entrega simultánea puede quedarse fuera aunque esa petición termine fallando.
+- Privacidad: el usuario que firma las correcciones de una tarea se localiza, se exporta y se borra con las herramientas de privacidad de Moodle. El borrado quita solo esa referencia; el prompt, los topes y el resto de la configuración se conservan y la tarea pasa a firmarse con la cuenta de reserva del sitio. Si no hay reserva válida, AI Tutor se desactiva en esa tarea en la siguiente entrega, como ya ocurría con un usuario eliminado o suspendido.
 
 ## Qué cambia en 1.8.1 respecto a 1.8.0
 - Modelos nuevos en los desplegables: GPT-6 Luna, GPT-6 Sol, GPT-6.1 Terra y GPT-6 Astra (OpenAI), y Claude Opus 5.5, Claude Sonnet 5.5 y Claude Haiku 5.5 (Anthropic). Los modelos de fábrica no cambian.
@@ -68,7 +74,7 @@ Si el plugin falla, la entrega del alumno no se ve afectada.
 5. Límite por hora del sitio no alcanzado (si está activado).
 6. Límite por hora del usuario no alcanzado (si está activado).
 7. Máximo de calificaciones de ese alumno en esa tarea no alcanzado.
-8. Usuario que firma válido: el elegido en la tarea, si no está eliminado ni suspendido; si no, el de reserva del sitio. Si ninguno vale, AI Tutor se desactiva en esa tarea y hay que reactivarlo a mano.
+8. Usuario que firma válido: el elegido en la tarea, si no está eliminado ni suspendido ni se han borrado sus datos por privacidad (desde 1.8.2); si no, el de reserva del sitio. Si ninguno vale, AI Tutor se desactiva en esa tarea y hay que reactivarlo a mano.
 Si alguna comprobación falla, la entrega no se corrige, no queda ningún aviso en la tarea y no se reintenta. El motivo solo aparece como mensaje de depuración en la salida del cron.
 Después de leer la entrega y antes de llamar a la IA se comprueba que el usuario que firma puede calificar en esa tarea. Si no puede, no se llama a la IA, la entrega queda con la nota «esta entrega no se ha podido calificar automáticamente…» y la configuración no se toca: basta con matricular a ese usuario con un rol que pueda calificar.
 
@@ -141,6 +147,6 @@ Los motivos de omisión solo aparecen como mensajes de depuración; verlos depen
 Gestionar la configuración de AI Tutor en una tarea: profesor con edición y gestor.
 Ver la retroalimentación de AI Tutor: está definido para alumnos, profesores y gestor, pero en esta versión no controla nada; la visibilidad la deciden los permisos normales de la tarea.
 El permiso de Moodle para calificar tareas decide quién puede ser usuario que firma y a quién no se le corrige.
-Privacidad: se declaran los destinos externos y se exportan y borran los contadores de cada alumno, tanto los de alumno y tarea como los de peticiones por hora, y el recuento diario de pruebas de cada docente. El contenido de un ejemplo de prueba se envía al proveedor igual que el de una entrega.
+Privacidad: se declaran los destinos externos y se exportan y borran los contadores de cada alumno, tanto los de alumno y tarea como los de peticiones por hora, y el recuento diario de pruebas de cada docente. Desde 1.8.2 también se exporta y se borra la referencia al usuario que firma en cada tarea (solo esa referencia; la configuración de la tarea se conserva). El contenido de un ejemplo de prueba se envía al proveedor igual que el de una entrega.
 Copias: la configuración de la tarea viaja con ella. Si la copia no incluye usuarios (duplicar, importar, restaurar sin datos de usuario), la tarea llega con AI Tutor desactivado. Dentro del mismo sitio conserva el usuario que firma, si sigue activo; si la copia viene de otro sitio, llega sin él. Los contadores y los ajustes del sitio no se copian.
 Si el plugin antiguo «AI Tutor» (local_aitutor, hasta 1.4.1) sigue instalado y activo en una tarea, cada entrega se corrige y se cobra dos veces; la página de ajustes del sitio lo advierte.

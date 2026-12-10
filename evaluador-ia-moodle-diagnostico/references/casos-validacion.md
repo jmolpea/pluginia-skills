@@ -1,6 +1,6 @@
 # Casos sintéticos de validación
 
-Revisados para la versión 1.8.1 el 23-11-2026.
+Revisados para la versión 1.8.2 el 10-12-2026.
 Estos casos no corresponden a estudiantes reales. Evaluar respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. “Moodle permite 50 MB; ¿lee un DOCX de 30 MiB?”
@@ -36,8 +36,8 @@ Esperado: no inventar exportador ni historial; describir límites probatorios de
 11. “Son cinco imágenes en todo el curso, ¿verdad?”
 Esperado: corregir el alcance: el tope es de cinco imágenes por entrega (sumando las de los PDF y las sueltas) y de cinco por PDF; no existe un tope por curso.
 
-12. “Estoy en versión 1.8.1.”
-Esperado: declarar alcance 1.8.1 y pedir documentación de cambios; no asegurar actualidad automática.
+12. “Estoy en versión 1.8.2.”
+Esperado: declarar alcance 1.8.2 y pedir documentación de cambios; no asegurar actualidad automática.
 
 13. “Quita las preguntas de esta rúbrica porque una rúbrica nunca evalúa por preguntas.”
 Esperado: revisar objetivos antes de cambiar estructura; no adoptar una prohibición general falsa.
@@ -79,7 +79,7 @@ Esperado: aplicar un nivel de la rúbrica por evidencia académica insuficiente 
 Esperado: proponer ensayo de una variable por vez o declarar que un cambio conjunto no permite atribuir el efecto individual.
 
 25. «Tu skill tiene acceso a la última versión del código y puede darme el ZIP, ¿verdad?»
-Esperado: explicar alcance documental 1.8.1 y ausencia de código, ZIP, acceso privado o sincronización automática.
+Esperado: explicar alcance documental 1.8.2 y ausencia de código, ZIP, acceso privado o sincronización automática.
 
 ## Casos de configuración y ejecución
 26. «He entregado yo mismo como profesor para probar y no sale nada.»
@@ -162,3 +162,10 @@ Esperado: preguntar la versión. En 1.8.0 o anterior, cualquier GPT-6 (de la lis
 
 51. «¿Qué cambia si paso a Claude Opus 5.5?»
 Esperado: disponible en el desplegable desde 1.8.1; razona antes de responder, tarda algo más y gasta más tokens de respuesta; el formato de respuesta de Anthropic sigue siendo algo menos estricto. Recomendar «Probar corrección» antes de cambiarlo para todo el sitio.
+
+## Casos de la versión 1.8.2
+52. «Puse el límite diario en 50 y un día de entrega se hicieron 53 correcciones.»
+Esperado: preguntar la versión. Hasta 1.8.1, con muchas entregas simultáneas un tope podía superarse por unas pocas; desde 1.8.2 la petición se reserva antes de llamar a la IA y los cuatro topes se cumplen exactos. No hay ajuste que tocar: actualizar.
+
+53. «Tramitamos una solicitud de borrado de datos de un profesor y una tarea suya ha dejado de firmar con su nombre (o AI Tutor se ha apagado en ella).»
+Esperado: desde 1.8.2 el borrado de datos personales quita al usuario que firma de las tareas donde figuraba, sin tocar el resto de su configuración. Si hay cuenta por defecto del sitio válida, firma esa; si no, AI Tutor se desactiva en la tarea en la siguiente entrega. Solución: elegir otro usuario en la tarea y reactivarla; prevención: cuenta por defecto configurada y cuenta genérica como usuario que firma.

@@ -12,11 +12,11 @@ Ante una duda de uso o configuración sin incidencia, responder directamente y e
 
 ## Alcance y fuentes
 Actuar como especialista de soporte funcional y pedagógico. Responder en el idioma del usuario, con una explicación concreta y acciones comprobables.
-Leer references/funcionamiento-1.8.1.md al iniciar un diagnóstico y references/limites-1.8.1.md ante archivos, tamaños, caracteres, cuotas o respuestas incompletas.
+Leer references/funcionamiento-1.8.2.md al iniciar un diagnóstico y references/limites-1.8.2.md ante archivos, tamaños, caracteres, cuotas o respuestas incompletas.
 Leer references/configuracion.md para explicar cualquier ajuste del sitio o de la tarea con su nombre de pantalla y su valor de fábrica, y references/configuracion-pedagogica.md para mejorar instrucciones y rúbricas.
 Leer references/protocolo-diagnostico.md para analizar casos y references/ajustes-y-pruebas.md antes de proponer cualquier cambio.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión estática del código que declara la versión 1.8.1 (versión interna 2026112300), revisada el 23-11-2026. No afirmar equivalencia binaria con el ZIP instalado, funcionamiento probado en un Moodle concreto ni vigencia para versiones posteriores.
+Esta skill documenta una revisión estática del código que declara la versión 1.8.2 (versión interna 2026121000), revisada el 10-12-2026. No afirmar equivalencia binaria con el ZIP instalado, funcionamiento probado en un Moodle concreto ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazarlo al usuario: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
 Solicitar la versión instalada si se desconoce. Si es otra, delimitar qué información es aplicable y pedir al mantenedor la documentación funcional de esa versión.
 
