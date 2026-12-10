@@ -4,9 +4,10 @@ Base: revisión del código que declara la versión 1.8.2 (versión interna 2026
 Manual público: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
 
 ## Qué cambia en 1.8.2 respecto a 1.8.1
-- Ningún ajuste, permiso ni dato guardado cambia; no hay que reconfigurar nada al actualizar.
+- Ningún ajuste, permiso ni dato guardado cambia; no hay que reconfigurar nada al actualizar. La actualización solo añade un registro interno de correcciones en curso.
 - Topes exactos con entregas simultáneas: la petición se reserva contra el límite diario de la tarea, los dos límites por hora y las calificaciones por alumno justo antes de llamar a la IA, en lugar de contarse al terminar. Hasta 1.8.1, varias correcciones a la vez podían superar un tope por unas pocas. Las correcciones siguen ejecutándose en paralelo.
 - Lo que no llega a contar devuelve su reserva: un fallo del proveedor, una nota que no se puede guardar o un error inesperado no gastan cuota ni calificaciones del alumno, igual que antes. Mientras una petición está en curso su reserva cuenta, así que otra entrega simultánea puede quedarse fuera aunque esa petición termine fallando.
+- Corrección cortada a medias: mientras una corrección está en curso queda anotada. Si el servidor la interrumpe (error grave, tiempo o memoria agotados, reinicio), la petición reservada se devuelve sola: al momento en la mayoría de los casos y, si el proceso se cortó en seco, a partir de 30 minutos después, antes de la siguiente corrección o en la limpieza nocturna. El alumno no pierde ninguna calificación. Durante esos 30 minutos la reserva sigue contando.
 - Privacidad: el usuario que firma las correcciones de una tarea se localiza, se exporta y se borra con las herramientas de privacidad de Moodle. El borrado quita solo esa referencia; el prompt, los topes y el resto de la configuración se conservan y la tarea pasa a firmarse con la cuenta de reserva del sitio. Si no hay reserva válida, AI Tutor se desactiva en esa tarea en la siguiente entrega, como ya ocurría con un usuario eliminado o suspendido.
 
 ## Qué cambia en 1.8.1 respecto a 1.8.0

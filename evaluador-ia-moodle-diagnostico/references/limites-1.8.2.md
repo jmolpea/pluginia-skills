@@ -49,7 +49,7 @@ No afirmar que convertir a PDF conserva lo visual: comprobar texto e imágenes c
 | Conservación de contadores diarios y por hora | 30 días | Los borra una tarea programada nocturna. El contador por alumno y tarea no caduca. |
 
 Todas las cuotas cuentan correcciones guardadas y respuestas de la IA sin nota utilizable, no los fallos del proveedor. Una entrega que choca con una cuota no se corrige después sola.
-Desde 1.8.2 la petición se reserva contra todas las cuotas antes de llamar a la IA, así que los topes se cumplen exactos aunque lleguen muchas entregas a la vez; si la petición no llega a contar, la reserva se devuelve. Hasta 1.8.1 el total podía superar ligeramente el tope en ese caso.
+Desde 1.8.2 la petición se reserva contra todas las cuotas antes de llamar a la IA, así que los topes se cumplen exactos aunque lleguen muchas entregas a la vez; si la petición no llega a contar, la reserva se devuelve. Una reserva de una corrección interrumpida en seco se devuelve sola pasados 30 minutos (fijo). Hasta 1.8.1 el total podía superar ligeramente el tope en ese caso.
 Las pruebas del docente no gastan ninguna de las cuotas de las entregas, y esas cuotas no frenan las pruebas. El tope por hora del sitio tampoco las cuenta.
 No confundir «calificaciones por alumno» del plugin con los intentos de entrega que permite la tarea de Moodle.
 
