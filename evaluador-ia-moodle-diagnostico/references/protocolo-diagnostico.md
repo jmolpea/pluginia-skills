@@ -1,6 +1,6 @@
 # Protocolo de casos
 
-Revisado para la versión 1.8.2 el 10-12-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
+Revisado para la versión 1.8.3 el 10-12-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
 
 ## Ficha mínima
 Pedir según la consulta:
@@ -60,7 +60,7 @@ Recomendar repetición controlada solo como prueba autorizada, en entorno de pru
 Separar tarea no ejecutada, error de proveedor, falta de contenido, guardado fallido y resultado pendiente de revisión.
 Verificar habilitación, licencia, configuración del proveedor, usuario tutor, permisos del participante de prueba, límites, cola y cron.
 Comprobar que la tarea usa el flujo de trabajo de calificación y tiene activados los comentarios de retroalimentación.
-Recordar que una entrega no corregida por un límite o un fallo no se reintenta: hay que corregirla a mano o volver a entregar.
+Recordar que una entrega no corregida por un límite o un fallo no se reintenta sola. Desde 1.8.3: página de AI Tutor de la tarea, lista «Entregas sin calificar por la IA», botón «Volver a calificar» (o «Volver a calificar todas»). En versiones anteriores hay que corregirla a mano o volver a entregar.
 Comprobar retraso de una hora y condiciones de revisión. No sugerir bajar el umbral como forma de ocultar un problema de rúbrica.
 
 ## Orden de intervención

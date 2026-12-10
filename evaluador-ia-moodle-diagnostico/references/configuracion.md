@@ -1,4 +1,4 @@
-# Configuración de RSMAX AI Tutor 1.8.2: todos los ajustes
+# Configuración de RSMAX AI Tutor 1.8.3: todos los ajustes
 
 Nombres tal como se ven en pantalla en español. Valores de fábrica verificados el 23-11-2026.
 Manual público con explicaciones, maquetas y simuladores: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
@@ -86,9 +86,9 @@ Mensajes del formulario: «La configuración de AI Tutor se ha guardado correcta
 | Entregas habladas | Transcripción activada con clave de OpenAI; audios de menos de 25 MB. |
 | Fecha límite masiva | Límite diario de la tarea y tope por hora del sitio por encima del número de alumnos. |
 
-## Lo que no existe en 1.8.2
+## Lo que no existe en 1.8.3
 No hay ajustes por curso ni por categoría, ni configuración por defecto para tareas nuevas.
-No hay reintentos automáticos ni botón para volver a corregir una entrega, ni para corregir las anteriores a la activación, ni para reiniciar contadores.
+No hay reintentos automáticos ni botón para reiniciar contadores. Desde 1.8.3 sí hay botón para volver a calificar: la lista «Entregas sin calificar por la IA», al final de la página de AI Tutor de la tarea, recoge los trabajos entregados sin calificación (también los entregados antes de activar AI Tutor) y permite reenviarlos de uno en uno o todos a la vez. No sirve para repetir la corrección de una entrega que ya tiene nota.
 No hay panel de uso, de coste ni de historial; solo el evento en los registros de Moodle. Las pruebas y los análisis del prompt no se guardan ni se pueden consultar después.
 No se puede probar una entrega ya hecha por un alumno ni comparar varios prompts a la vez: la prueba usa un ejemplo aportado en el momento.
 No hay ajustes de temperatura, de longitud de respuesta, de tiempo de espera ni de duración del retraso.

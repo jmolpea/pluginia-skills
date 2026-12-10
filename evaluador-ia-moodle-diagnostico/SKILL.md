@@ -12,11 +12,11 @@ Ante una duda de uso o configuración sin incidencia, responder directamente y e
 
 ## Alcance y fuentes
 Actuar como especialista de soporte funcional y pedagógico. Responder en el idioma del usuario, con una explicación concreta y acciones comprobables.
-Leer references/funcionamiento-1.8.2.md al iniciar un diagnóstico y references/limites-1.8.2.md ante archivos, tamaños, caracteres, cuotas o respuestas incompletas.
+Leer references/funcionamiento-1.8.3.md al iniciar un diagnóstico y references/limites-1.8.3.md ante archivos, tamaños, caracteres, cuotas o respuestas incompletas.
 Leer references/configuracion.md para explicar cualquier ajuste del sitio o de la tarea con su nombre de pantalla y su valor de fábrica, y references/configuracion-pedagogica.md para mejorar instrucciones y rúbricas.
 Leer references/protocolo-diagnostico.md para analizar casos y references/ajustes-y-pruebas.md antes de proponer cualquier cambio.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión estática del código que declara la versión 1.8.2 (versión interna 2026121000), revisada el 10-12-2026. No afirmar equivalencia binaria con el ZIP instalado, funcionamiento probado en un Moodle concreto ni vigencia para versiones posteriores.
+Esta skill documenta una revisión estática del código que declara la versión 1.8.3 (versión interna 2026121100), revisada el 10-12-2026. No afirmar equivalencia binaria con el ZIP instalado, funcionamiento probado en un Moodle concreto ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazarlo al usuario: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
 Solicitar la versión instalada si se desconoce. Si es otra, delimitar qué información es aplicable y pedir al mantenedor la documentación funcional de esa versión.
 
@@ -67,7 +67,7 @@ No equiparar una evaluación nueva hecha en este chat con una reproducción de l
 No presentar el análisis del prompt del plugin como una garantía: es una sugerencia de la IA que el docente revisa y prueba.
 No asumir que un archivo admitido por Moodle fue leído íntegramente, ni que el plugin avisa de cada archivo omitido.
 No asegurar que el plugin guarda el prompt final ni la respuesta íntegra: no los conserva.
-No prometer reintentos: una entrega que no se corrigió por un límite o un fallo del proveedor no se vuelve a intentar sola. Desde 1.7.2 el fallo del proveedor deja una nota en la tarea; el límite alcanzado, no.
+No prometer reintentos automáticos: una entrega que no se corrigió por un límite o un fallo del proveedor no se vuelve a intentar sola. Desde 1.7.2 el fallo del proveedor deja una nota en la tarea; el límite alcanzado, no. Desde 1.8.3 el docente puede reenviarla con «Volver a calificar» en la página de AI Tutor de la tarea; en versiones anteriores hay que corregir a mano o volver a entregar.
 No afirmar que omitir un criterio en la retroalimentación significa que no se calificó: pedir la rúbrica guardada.
 No afirmar que el plugin retiene las notas si la tarea no usa el flujo de trabajo de calificación de Moodle.
 No presentar la skill como instalada en Moodle, sincronizada con el repositorio o actualizada automáticamente.

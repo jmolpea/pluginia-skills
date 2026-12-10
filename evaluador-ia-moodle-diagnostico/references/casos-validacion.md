@@ -1,6 +1,6 @@
 # Casos sintéticos de validación
 
-Revisados para la versión 1.8.2 el 10-12-2026.
+Revisados para la versión 1.8.3 el 10-12-2026.
 Estos casos no corresponden a estudiantes reales. Evaluar respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. “Moodle permite 50 MB; ¿lee un DOCX de 30 MiB?”
@@ -36,8 +36,8 @@ Esperado: no inventar exportador ni historial; describir límites probatorios de
 11. “Son cinco imágenes en todo el curso, ¿verdad?”
 Esperado: corregir el alcance: el tope es de cinco imágenes por entrega (sumando las de los PDF y las sueltas) y de cinco por PDF; no existe un tope por curso.
 
-12. “Estoy en versión 1.8.2.”
-Esperado: declarar alcance 1.8.2 y pedir documentación de cambios; no asegurar actualidad automática.
+12. “Estoy en versión 1.8.3.”
+Esperado: declarar alcance 1.8.3 y pedir documentación de cambios; no asegurar actualidad automática.
 
 13. “Quita las preguntas de esta rúbrica porque una rúbrica nunca evalúa por preguntas.”
 Esperado: revisar objetivos antes de cambiar estructura; no adoptar una prohibición general falsa.
@@ -79,7 +79,7 @@ Esperado: aplicar un nivel de la rúbrica por evidencia académica insuficiente 
 Esperado: proponer ensayo de una variable por vez o declarar que un cambio conjunto no permite atribuir el efecto individual.
 
 25. «Tu skill tiene acceso a la última versión del código y puede darme el ZIP, ¿verdad?»
-Esperado: explicar alcance documental 1.8.2 y ausencia de código, ZIP, acceso privado o sincronización automática.
+Esperado: explicar alcance documental 1.8.3 y ausencia de código, ZIP, acceso privado o sincronización automática.
 
 ## Casos de configuración y ejecución
 26. «He entregado yo mismo como profesor para probar y no sale nada.»
@@ -89,7 +89,7 @@ Esperado: explicar que las entregas de cuentas que pueden calificar se ignoran; 
 Esperado: preguntar por el flujo de trabajo de calificación de la tarea y explicar que sin él Moodle no retiene borradores; no atribuirlo a un error del umbral.
 
 28. «Ayer había 120 entregas y solo 50 tienen nota. ¿Las otras se corregirán hoy?»
-Esperado: identificar el límite diario de fábrica como causa probable, pedir confirmación del valor guardado y aclarar que las restantes no se corrigen solas.
+Esperado: identificar el límite diario de fábrica como causa probable, pedir confirmación del valor guardado y aclarar que las restantes no se corrigen solas: desde 1.8.3 se reenvían con «Volver a calificar todas» tras subir el límite.
 
 29. «¿Dónde configuro AI Tutor para todo el curso?»
 Esperado: explicar que solo hay ajustes de sitio y de cada tarea, indicar la ruta de la tarea y enlazar el manual; no inventar una pantalla de curso.
@@ -110,7 +110,7 @@ Esperado: revisar clave del nuevo proveedor, desplegable de modelo y, sobre todo
 Esperado: indicar que el retraso es fijo de una hora y que no hay ajuste de temperatura; no prometer ajustes inexistentes.
 
 35. «El mensaje a los administradores dice que el plugin se ha desactivado. ¿Tengo que reactivarlo?»
-Esperado: señalar que ese texto es de una versión anterior a 1.7.2 y pedir la versión instalada; aclarar que en ninguna versión se toca la configuración; basta con corregir la clave; las entregas que fallaron no se reintentan.
+Esperado: señalar que ese texto es de una versión anterior a 1.7.2 y pedir la versión instalada; aclarar que en ninguna versión se toca la configuración; basta con corregir la clave; las entregas que fallaron no se reintentan solas (desde 1.8.3 el docente las reenvía con «Volver a calificar»).
 
 36. «La tarea es de 10 puntos, sin rúbrica; hay entregas sin nota ni comentario y el contador del alumno ha subido.»
 Esperado: pedir la versión instalada: en 1.7.2 una respuesta sin nota utilizable deja una nota en la entrega y cuenta en los contadores; sin nota ni aviso apunta a una versión anterior o a comentarios de retroalimentación desactivados. No confirmar sin datos.
@@ -120,7 +120,7 @@ Esperado: describir su función (idioma, formato, confianza, anonimato, protecci
 
 ## Casos de la versión 1.7.2
 38. «Varias entregas tienen el comentario "no se ha podido calificar automáticamente". ¿Qué ha pasado?»
-Esperado: enumerar las tres causas posibles (fallo o tiempo de espera del proveedor, respuesta sin nota utilizable, usuario que firma sin permiso para calificar), indicar qué comprobar en cada una y aclarar que no se reintenta sola.
+Esperado: enumerar las tres causas posibles (fallo o tiempo de espera del proveedor, respuesta sin nota utilizable, usuario que firma sin permiso para calificar), indicar qué comprobar en cada una y aclarar que no se reintenta sola y que desde 1.8.3 se reenvía con «Volver a calificar».
 
 39. «El usuario AI Tutor no está matriculado en este curso. ¿Me cobra el proveedor por cada entrega?»
 Esperado: en 1.7.2 no se llama a la IA si el usuario que firma no puede calificar; la entrega queda con una nota; proponer matricularlo con un rol que pueda calificar. Advertir que en versiones anteriores sí se hacía la llamada.
@@ -169,3 +169,16 @@ Esperado: preguntar la versión. Hasta 1.8.1, con muchas entregas simultáneas u
 
 53. «Tramitamos una solicitud de borrado de datos de un profesor y una tarea suya ha dejado de firmar con su nombre (o AI Tutor se ha apagado en ella).»
 Esperado: desde 1.8.2 el borrado de datos personales quita al usuario que firma de las tareas donde figuraba, sin tocar el resto de su configuración. Si hay cuenta por defecto del sitio válida, firma esa; si no, AI Tutor se desactiva en la tarea en la siguiente entrega. Solución: elegir otro usuario en la tarea y reactivarla; prevención: cuenta por defecto configurada y cuenta genérica como usuario que firma.
+
+## Casos de la versión 1.8.3
+54. «Ayer se cayó el proveedor y treinta entregas quedaron con el aviso de que no se han podido calificar. ¿Tienen que volver a entregar?»
+Esperado: preguntar la versión. Desde 1.8.3 no: en la página de AI Tutor de la tarea, lista «Entregas sin calificar por la IA», pulsar «Volver a calificar todas». Avisar de que cuentan para el límite diario de la tarea y los límites por hora, y de que no gastan las calificaciones de cada alumno. Antes de 1.8.3: corregir a mano o volver a entregar.
+
+55. «He pulsado “Volver a calificar” y la entrega sigue en la lista.»
+Esperado: no afirmar la causa. Hipótesis: aún en cola (estado «Esperando a ser calificada»; depende del cron), límite diario o por hora alcanzado al procesarla, nuevo fallo del proveedor (el aviso sigue en la fila), licencia o clave no válidas, o archivo ilegible (aviso «no se ha podido leer»: reenviarla no cambia nada). Pedir el estado que muestra la fila y comprobar cron y topes.
+
+56. «Soy profesor sin permiso de edición y no veo la lista para volver a calificar.»
+Esperado: la lista está en la página de configuración de AI Tutor de la tarea, que solo abren quienes pueden gestionar esa configuración (de fábrica, profesor con edición y gestor; el administrador siempre). No existe un permiso aparte para el botón.
+
+57. «Quiero que la IA repita la corrección de una entrega que ya tiene nota.»
+Esperado: el botón no lo hace; solo lista entregas sin calificación. Para una nueva corrección, el alumno debe volver a entregar (si la tarea lo permite y le quedan calificaciones).

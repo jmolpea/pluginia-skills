@@ -1,6 +1,6 @@
-# Límites y valores por defecto: 1.8.2
+# Límites y valores por defecto: 1.8.3
 
-Verificados en el código de la versión 1.8.2 el 10-12-2026. Cambios respecto a 1.8.1: ningún valor cambia; los topes se cumplen exactos con entregas simultáneas. Cambios de 1.8.1 respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
+Verificados en el código de la versión 1.8.3 el 10-12-2026. Cambios respecto a 1.8.2: lista de entregas sin calificar (máximo 200 mostradas) y reenvío manual, que cuenta para los topes diario y por hora pero no para las calificaciones por alumno. Cambios de 1.8.2 respecto a 1.8.1: ningún valor cambia; los topes se cumplen exactos con entregas simultáneas. Cambios de 1.8.1 respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
 
 ## Cómo interpretar los valores
 Distinguir cuatro cosas: límite del formulario, carga permitida por Moodle o el servidor, lectura del plugin y presupuesto del proveedor. Aumentar el máximo de subida de Moodle no aumenta lo que lee el plugin.
@@ -48,7 +48,7 @@ No afirmar que convertir a PDF conserva lo visual: comprobar texto e imágenes c
 | Periodo de prueba | 15 días | Desde la instalación. |
 | Conservación de contadores diarios y por hora | 30 días | Los borra una tarea programada nocturna. El contador por alumno y tarea no caduca. |
 
-Todas las cuotas cuentan correcciones guardadas y respuestas de la IA sin nota utilizable, no los fallos del proveedor. Una entrega que choca con una cuota no se corrige después sola.
+Todas las cuotas cuentan correcciones guardadas y respuestas de la IA sin nota utilizable, no los fallos del proveedor. Una entrega que choca con una cuota no se corrige después sola; desde 1.8.3 el docente puede reenviarla con «Volver a calificar». Ese reenvío cuenta para el límite diario de la tarea y los dos límites por hora, y no cuenta para las calificaciones por alumno. La lista de entregas sin calificar muestra como mucho 200 (fijo).
 Desde 1.8.2 la petición se reserva contra todas las cuotas antes de llamar a la IA, así que los topes se cumplen exactos aunque lleguen muchas entregas a la vez; si la petición no llega a contar, la reserva se devuelve. Una reserva de una corrección interrumpida en seco se devuelve sola pasados 30 minutos (fijo). Hasta 1.8.1 el total podía superar ligeramente el tope en ese caso.
 Las pruebas del docente no gastan ninguna de las cuotas de las entregas, y esas cuotas no frenan las pruebas. El tope por hora del sitio tampoco las cuenta.
 No confundir «calificaciones por alumno» del plugin con los intentos de entrega que permite la tarea de Moodle.
@@ -69,7 +69,7 @@ Estas cifras no son caracteres ni el límite de entrada del modelo. El plugin no
 Una rúbrica con muchos criterios, que la IA debe repetir en su respuesta, presiona ese presupuesto. Sin la respuesta original ni el motivo de finalización, tratar el truncamiento como hipótesis. Con modelos que razonan internamente, parte del presupuesto se gasta en razonar.
 Tiempo de espera: 45 segundos para la corrección y 120 para la transcripción. Si se agota el de la corrección, la entrega queda sin corregir, con la nota «esta entrega no se ha podido calificar automáticamente…»
 Análisis del prompt: presupuesto de salida de 6.000 tokens (12.000 para los modelos tratados como de razonamiento, para Claude 5.5 y posteriores y para Gemini 2.5) y 120 segundos de espera, porque la respuesta incluye un prompt completo. El prompt propuesto se corta a 16.000 caracteres, el máximo del campo. La prueba de corrección usa el presupuesto y los 45 segundos de una entrega real.
-Reintentos: ninguno, ante ningún tipo de fallo.
+Reintentos automáticos: ninguno, ante ningún tipo de fallo. Reenvío manual por el docente: desde 1.8.3.
 Confianza por defecto si la IA no la indica: 5.
 
 ## Comprobación de integridad

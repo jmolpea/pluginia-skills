@@ -1,7 +1,18 @@
-# Funcionamiento verificado de RSMAX AI Tutor 1.8.2
+# Funcionamiento verificado de RSMAX AI Tutor 1.8.3
 
-Base: revisión del código que declara la versión 1.8.2 (versión interna 2026121000), hecha el 10-12-2026. Componente `local_rsmaxtutor`; requiere Moodle 4.5 y declara compatibilidad hasta 5.3. Las pruebas automáticas del plugin se ejecutaron en Moodle 4.5; no se comparó el ZIP instalado en ningún sitio de cliente. Las peticiones de los modelos nuevos de 1.8.1 se probaron contra los proveedores reales; el resto de proveedores y modelos no.
+Base: revisión del código que declara la versión 1.8.3 (versión interna 2026121100), hecha el 10-12-2026. Componente `local_rsmaxtutor`; requiere Moodle 4.5 y declara compatibilidad hasta 5.3. Las pruebas automáticas del plugin se ejecutaron en Moodle 4.5; no se comparó el ZIP instalado en ningún sitio de cliente. Las peticiones de los modelos nuevos de 1.8.1 se probaron contra los proveedores reales; el resto de proveedores y modelos no.
 Manual público: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
+
+## Qué cambia en 1.8.3 respecto a 1.8.2
+- Nuevo: «Volver a calificar». En la página de AI Tutor de cada tarea, debajo del formulario, la lista «Entregas sin calificar por la IA» muestra los trabajos entregados que no tienen calificación: fallo del proveedor, tope alcanzado, corrección interrumpida o entrega aún en cola. Un aviso al principio de la página dice cuántos hay.
+- Qué se lista: solo el último intento de cada alumno y solo si está entregado (los borradores no). En tareas con nota, lo que no tiene calificación; en tareas sin nota (solo retroalimentación), lo que no tiene comentario de la IA o solo tiene uno de sus avisos de «no se ha podido…». Una entrega corregida a mano por el docente ya tiene nota y no aparece. Las cuentas que pueden calificar no aparecen. Se muestran como mucho 200.
+- Cada fila indica alumno, fecha de entrega y estado: el aviso que dejó AI Tutor, «Aún sin calificar» o «Esperando a ser calificada» (ya en cola; sin botón, para no enviarla dos veces).
+- «Volver a calificar» reenvía una entrega; «Volver a calificar todas» (con dos o más pendientes) reenvía todas las listadas. Se corrigen en segundo plano con el cron, con la configuración guardada, sin el retraso opcional de una hora.
+- Qué cuenta: el reenvío cuenta para el límite diario de la tarea y para los límites por hora del sitio y por usuario, y se detiene si alguno está alcanzado. No cuenta para el máximo de calificaciones del alumno ni lo comprueba: sirve para un alumno que agotó las suyas.
+- Quién: quienes pueden abrir la página de configuración de AI Tutor de la tarea (de fábrica, profesor con edición y gestor; administrador). No hay permiso nuevo ni ajuste nuevo. Solo aparece con AI Tutor activado y guardado en la tarea.
+- Respeta la tarea: con calificación anónima no muestra nombres; en tareas por equipos, una fila por grupo; con grupos separados, cada docente ve solo a sus alumnos.
+- Cada reenvío queda en el registro de Moodle, con quién lo pidió y para qué alumno.
+- No repite la corrección de una entrega que ya tiene nota, y una entrega ilegible vuelve a quedar con su aviso.
 
 ## Qué cambia en 1.8.2 respecto a 1.8.1
 - Ningún ajuste, permiso ni dato guardado cambia; no hay que reconfigurar nada al actualizar. La actualización solo añade un registro interno de correcciones en curso.
@@ -76,7 +87,7 @@ Si el plugin falla, la entrega del alumno no se ve afectada.
 6. Límite por hora del usuario no alcanzado (si está activado).
 7. Máximo de calificaciones de ese alumno en esa tarea no alcanzado.
 8. Usuario que firma válido: el elegido en la tarea, si no está eliminado ni suspendido ni se han borrado sus datos por privacidad (desde 1.8.2); si no, el de reserva del sitio. Si ninguno vale, AI Tutor se desactiva en esa tarea y hay que reactivarlo a mano.
-Si alguna comprobación falla, la entrega no se corrige, no queda ningún aviso en la tarea y no se reintenta. El motivo solo aparece como mensaje de depuración en la salida del cron.
+Si alguna comprobación falla, la entrega no se corrige, no queda ningún aviso en la tarea y no se reintenta sola (desde 1.8.3 aparece en la lista «Entregas sin calificar por la IA» y el docente puede reenviarla). El motivo solo aparece como mensaje de depuración en la salida del cron.
 Después de leer la entrega y antes de llamar a la IA se comprueba que el usuario que firma puede calificar en esa tarea. Si no puede, no se llama a la IA, la entrega queda con la nota «esta entrega no se ha podido calificar automáticamente…» y la configuración no se toca: basta con matricular a ese usuario con un rol que pueda calificar.
 
 ## Lectura de la entrega
@@ -128,7 +139,7 @@ La dirección personalizada solo se aplica a OpenAI; debe ser https y pública. 
 Temperatura 0,3 con Gemini, DeepSeek y los modelos de OpenAI que no son de razonamiento. No se envía con Anthropic ni con los modelos de OpenAI que el plugin trata como de razonamiento (GPT-5 y posteriores, incluidos todos los GPT-6, y serie «o»). No hay garantía de determinismo.
 Se pide respuesta estructurada forzada a OpenAI, Gemini y DeepSeek Chat. Con Anthropic y DeepSeek Reasoner depende de que el modelo siga las instrucciones.
 DeepSeek: las imágenes se descartan y se corrige solo el texto.
-Errores del proveedor: clave rechazada, cuota del proveedor agotada, error del servidor, tiempo de espera agotado o respuesta ilegible terminan la corrección sin calificación y sin reintento, y dejan en la entrega la nota «esta entrega no se ha podido calificar automáticamente…». Solo la clave rechazada genera además una notificación a los administradores, que indica qué revisar; la configuración no se toca y las entregas siguientes se intentan con normalidad.
+Errores del proveedor: clave rechazada, cuota del proveedor agotada, error del servidor, tiempo de espera agotado o respuesta ilegible terminan la corrección sin calificación y sin reintento automático (desde 1.8.3, reenvío manual con «Volver a calificar»), y dejan en la entrega la nota «esta entrega no se ha podido calificar automáticamente…». Solo la clave rechazada genera además una notificación a los administradores, que indica qué revisar; la configuración no se toca y las entregas siguientes se intentan con normalidad.
 
 ## Audio
 Opcional y apagado de fábrica. Si el administrador lo activa y hay una clave de OpenAI utilizable (la específica de transcripción, o la principal cuando el proveedor es OpenAI), los audios admitidos se transcriben y se corrige el texto. Siempre con el servicio de OpenAI, sea cual sea el proveedor de corrección. Se evalúa lo dicho, no la pronunciación. Si la transcripción falla, el audio se omite sin aviso.

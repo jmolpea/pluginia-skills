@@ -1,6 +1,6 @@
 # Ajustes y pruebas antes de escalar
 
-Revisado para la versión 1.8.2 el 10-12-2026.
+Revisado para la versión 1.8.3 el 10-12-2026.
 
 ## Regla de intervención
 Buscar primero una solución con descripción de actividad, rúbrica o prompt. Revisar los tres y cambiar solo el elemento que explique el problema.
@@ -35,7 +35,7 @@ No bajar el umbral de confianza ni activar publicaciones para ocultar un mapeo i
 | «Ha usado sus pruebas de hoy» | Esperar a medianoche o subir «Pruebas por usuario y día» en los ajustes del sitio |
 | Entregas con la nota de «no se ha podido calificar automáticamente» | Revisar clave, saldo y modelo; matricular al usuario que firma con un rol que pueda calificar; probar un modelo más rápido |
 
-Lo que el cliente no puede ajustar: recortes de caracteres, tamaños máximos, tiempo de espera, presupuesto de respuesta, duración del retraso, temperatura y ausencia de reintentos.
+Lo que el cliente no puede ajustar: recortes de caracteres, tamaños máximos, tiempo de espera, presupuesto de respuesta, duración del retraso, temperatura y ausencia de reintentos automáticos (desde 1.8.3 el docente puede reenviar a mano las entregas sin calificar).
 
 ## Secuencia
 1. Registrar una línea base del fallo, sin atribuir causas todavía.
