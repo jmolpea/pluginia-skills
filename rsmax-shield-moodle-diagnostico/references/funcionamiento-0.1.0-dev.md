@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121310), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121311), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.

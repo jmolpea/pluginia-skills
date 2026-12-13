@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121310) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121311) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |

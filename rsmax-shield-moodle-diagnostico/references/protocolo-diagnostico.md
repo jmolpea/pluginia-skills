@@ -52,6 +52,11 @@ Causas de la lista vacía: los nombres probados no existen en el sitio; los regi
 Causas de que falten botones: cada uno necesita su permiso de Moodle (ver registros, editar usuarios); las cuentas de administradores del sitio no llevan el botón de editar.
 Si falta el enlace «Cuentas y qué hacer»: la persona ve el panel pero no tiene el permiso de revisar la cola.
 
+### La línea base muestra un bloque de texto con llaves y comillas
+Síntoma: en la página de la línea base de actividad aparece texto suelto del tipo «], "chart": { "title": "Logins"…» junto a los gráficos.
+Causa: fallo conocido de la versión interna 2026121310. La página imprimía un ejemplo interno de muestra; es siempre el mismo texto y no contiene datos del sitio.
+Acción: actualizar el plugin a la versión interna 2026121311 o posterior. No hay nada que corregir en los ajustes ni en los datos.
+
 ### Los gráficos se ven sin colores ni formato tras actualizar
 Causa: la hoja de estilos del plugin es nueva desde la versión interna 2026121310 y Moodle sirve la anterior desde su caché.
 Acción: purgar las cachés de Moodle.
