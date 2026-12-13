@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121311) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121313) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -150,7 +150,11 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 ## Panel, fichas de alerta y gráficos
 | Elemento | Valor |
 |---|---|
-| Alertas en la tabla del panel | Las 25 más recientes |
+| Alertas en el panel | Las 25 más recientes: 5 a la vista y el resto plegadas en «Alertas anteriores» |
+| Cifras del panel | Cinco, cada una comparada con los 7 días anteriores y con una línea de los últimos 14 días |
+| Gráficos de actividad del panel | Inicios de sesión e inicios fallidos, últimas 48 horas, un punto por hora |
+| Aviso de recuento atrasado en un gráfico | Cuando la tarea que cuenta la actividad lleva más de 2 horas sin ejecutarse |
+| Puntos que recibe el navegador por gráfico | 1.500 como mucho; en periodos más largos cada punto agrupa 3, 6, 12 o 24 horas y conserva la hora que más superó su nivel |
 | Gráfico de alertas de cada día | Últimos 14 días |
 | Cuentas listadas en la ficha de una alerta | Hasta 50; la ficha dice cuántas quedan fuera |
 | De dónde salen las cuentas de una ficha | De los registros de acceso, que se conservan 30 días de fábrica; pasado ese plazo la ficha lo avisa y no lista cuentas |

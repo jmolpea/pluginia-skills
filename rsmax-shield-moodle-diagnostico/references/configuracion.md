@@ -5,7 +5,7 @@ Los nombres son los de la pantalla en español. El manual público explica cada 
 ## Dónde está cada cosa
 - Ajustes: Administración del sitio › Extensiones › Extensiones locales › RSMAX Shield. Una página con apartados, en este orden: Antes de empezar, Puntuación, Patrones de acceso, Clasificación de texto con IA, Revisión y acciones, Línea base de actividad, Comprobaciones de cuentas nuevas, Dominios y Conservación.
 - Pesos y umbrales de las reglas: Extensiones locales › RSMAX Shield: reglas de detección.
-- Páginas de trabajo: Administración del sitio › Informes › RSMAX Shield (Panel, Cola de revisión, Línea base de actividad, Métricas del detector, Grupos de cuentas, Reincidentes, Exportar datos y Modelo entrenado).
+- Páginas de trabajo: Administración del sitio › Informes › RSMAX Shield (Panel, Cola de revisión, Línea base de actividad, Métricas del detector, Grupos de cuentas, Reincidentes, Exportar datos y Modelo entrenado). Panel, Línea base, Grupos de cuentas y Métricas llevan arriba las pestañas Resumen, Actividad, Cuentas y Rendimiento del detector para pasar de una a otra.
 - Comprobaciones de seguridad: Administración del sitio › Informes › Comprobaciones de seguridad (las que empiezan por «RSMAX Shield:»).
 - Tareas: Administración del sitio › Servidor › Tareas › Tareas programadas.
 - Permisos: Administración del sitio › Usuarios › Permisos › Definir roles.

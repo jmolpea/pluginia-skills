@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121311), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121313), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.
@@ -128,7 +128,19 @@ Se puede decir qué días se parecen (cada día por separado, laborables y fin d
 La página Línea base de actividad tiene dos bloques. «Dónde mirar» lista todos los contadores en el periodo elegido (2, 7, 14 o 30 días) con una línea pequeña, un punto rojo en cada hora por encima de su nivel de alerta y cuántas son. Debajo, el contador elegido: lo observado en azul sobre una banda gris que es el rango normal hasta el nivel de alerta, lo habitual como línea gris fina, puntos rojos en las horas por encima y una frase que resume lo que se ve. Al pasar el puntero por una hora aparecen sus cifras, y «Ver las cifras en una tabla» las enseña todas. Sin historial suficiente solo se dibuja lo observado y la página lo dice.
 
 ### El panel
-Arriba, cuatro cifras: casos abiertos, de riesgo alto, acciones pendientes de decisión y alertas de los últimos 7 días, esta última con la comparación con los 7 días anteriores. Debajo, dos gráficos: las alertas de cada día de los últimos 14, partidas por gravedad (rojo alta, ámbar media, gris baja), y los casos abiertos por tramos de 10 puntos de puntuación, con el umbral de revisión y el de riesgo alto marcados. Después, la tabla de las últimas alertas. Los gráficos se dibujan en el servidor, sin JavaScript; si tras actualizar se ven sin formato, hay que purgar las cachés de Moodle.
+Desde la versión interna 2026121313, cuatro páginas comparten una barra de pestañas: Resumen (el panel), Actividad (la línea base), Cuentas (los grupos de cuentas) y Rendimiento del detector (las métricas). Las direcciones y el menú de Informes no cambian. Junto a las pestañas hay enlaces a la cola, los reincidentes, la exportación y las comprobaciones de seguridad, cada uno solo para quien tiene su permiso.
+
+El Resumen tiene, de arriba abajo:
+- Cinco cifras: «Cuentas pendientes de revisión» (con cuántas son de riesgo alto y cuántas acciones esperan decisión), «Spam confirmado en 7 días», «Falsos positivos en 7 días», «Alertas sin marcar como vistas» y «Tiempo medio hasta la decisión» (desde que se abre un caso hasta que se etiqueta; si no se etiquetó ninguno, lo dice en lugar de dar una cifra). Cada una se compara con los 7 días anteriores y lleva una línea de 14 días.
+- Las cinco últimas alertas, con «Cuentas y qué hacer» y «Marcar como vista» para quien revisa la cola; las anteriores, plegadas.
+- Dos gráficos de las últimas 48 horas, inicios de sesión e inicios fallidos: lo observado en azul, lo habitual como línea gris discontinua, el rango normal hasta el nivel de alerta como franja gris y un triángulo rojo en cada hora por encima del nivel. El título resume lo que se ve («dentro de lo habitual» o «pico de… donde lo habitual es…»).
+- «Más detalle»: las alertas de cada día de los últimos 14, partidas por gravedad (rojo alta, ámbar media, gris baja); los casos abiertos por tramos de 10 puntos, con el umbral de revisión y el de riesgo alto marcados; la línea del detector; cuánta línea base tiene historial suficiente.
+
+Los dos gráficos de actividad se dibujan en el navegador con la librería de gráficos que ya trae Moodle; el plugin no carga nada de fuera. Cada uno permite ver las cifras de una hora con el puntero o con el teclado (flechas, Inicio, Fin, Escape), «Ver como tabla», «Descargar CSV» y «Descargar PNG». Siguen el modo claro u oscuro del tema y se imprimen con la página. Las cifras, las alertas y los gráficos de «Más detalle» se pintan en el servidor.
+
+Estados de un gráfico de actividad: «Cargando las cifras»; «Todavía no se ha contado actividad» (la tarea que cuenta por horas no se ha ejecutado) o «RSMAX Shield está desactivado en sus ajustes»; «No se han podido cargar las cifras», con «Reintentar». Avisos sobre el gráfico: falta de historial (solo se dibuja lo observado), cuándo empezó el recuento y cuánto hace que la tarea no se ejecuta. Una hora que todavía no se ha contado se deja en blanco y en la tabla dice «Sin contar»: no es un cero.
+
+Nada de lo que recibe el navegador para estos gráficos lleva direcciones ni sus huellas, y el nombre de una cuenta en una alerta solo llega a quien puede revisar la cola. Si tras actualizar la página se ve sin formato o un gráfico no carga, hay que purgar las cachés de Moodle.
 
 ## 19. Avisos
 Por la mensajería de Moodle, a quienes pueden revisar la cola (o a las personas elegidas): cuentas de riesgo alto, alertas de plataforma y un resumen diario hacia las 7:00. Cada persona puede desactivar cada aviso en sus preferencias. Los avisos llevan cifras y un enlace, nunca datos personales.

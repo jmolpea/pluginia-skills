@@ -57,6 +57,20 @@ Síntoma: en la página de la línea base de actividad aparece texto suelto del 
 Causa: fallo conocido de la versión interna 2026121310. La página imprimía un ejemplo interno de muestra; es siempre el mismo texto y no contiene datos del sitio.
 Acción: actualizar el plugin a la versión interna 2026121311 o posterior. No hay nada que corregir en los ajustes ni en los datos.
 
+### Un gráfico del panel no carga o se queda en «Cargando las cifras»
+Causas: tras actualizar, el navegador o Moodle sirven todavía los archivos de la versión anterior; la sesión ha caducado; un error del servidor al pedir las cifras.
+Comprobar: si «Reintentar» lo resuelve; si pasa en otro navegador; si el resto de la página (cifras y alertas) sí aparece.
+Acción: purgar las cachés de Moodle y recargar. Si persiste, pedir el mensaje exacto y la versión interna.
+
+### Un gráfico del panel dice «Todavía no se ha contado actividad» o su línea se corta antes de la hora actual
+Causa: la tarea programada que cuenta la actividad por horas no se ha ejecutado, o lleva un rato sin hacerlo (el aviso sobre el gráfico dice cuánto). Las horas sin contar se dejan en blanco: no significa que no haya habido actividad.
+Comprobar: en Tareas programadas, cuándo se ejecutó por última vez la tarea que agrega la actividad por horas; que el cron de Moodle funciona.
+Acción: arreglar el cron. Los contadores se rellenan solos en las siguientes ejecuciones.
+
+### Un gráfico del panel no tiene franja gris
+Causa: todavía no hay historial suficiente para saber qué es lo habitual; con los valores de fábrica hacen falta unas cuatro semanas. El aviso sobre el gráfico lo dice.
+Acción: ninguna; esperar. Mientras tanto no hay alertas de actividad inusual para ese contador.
+
 ### Los gráficos se ven sin colores ni formato tras actualizar
 Causa: la hoja de estilos del plugin es nueva desde la versión interna 2026121310 y Moodle sirve la anterior desde su caché.
 Acción: purgar las cachés de Moodle.
