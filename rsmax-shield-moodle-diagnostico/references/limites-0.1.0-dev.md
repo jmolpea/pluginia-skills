@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121314) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121315) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -166,6 +166,16 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Filas de «Todos los contadores» | Siete (los seis contadores con línea base y las altas con cuenta externa); 300 puntos por fila como mucho |
 | Semanas que promedia «Desviación por día y hora» | Las del periodo elegido, entre 4 y 26 |
 | Cifra escrita en una casilla de «Desviación por día y hora» | Cuando la media redondeada llega a una desviación, por encima o por debajo |
+| Periodos de la página de Accesos | 24 horas, 7, 30 o 90 días; otro valor abre 7 días |
+| Orígenes listados en Accesos | Los 10 con más inicios de sesión fallidos; el resto, juntos en «Otros orígenes» |
+| Cómo se muestra un origen | Código de 8 caracteres sacado de la huella de la dirección; nunca la dirección |
+| Título «Un origen concentra…» | Cuando el mayor origen tiene la mitad o más de los inicios fallidos con origen conocido |
+| De dónde salen los orígenes | Del diario de autenticación (30 días de fábrica); un aviso dice desde cuándo hay datos si el periodo es más largo |
+| Tipos de alerta en «Ataques detectados» | Prueba masiva de contraseñas y bloqueo de cuentas protegidas |
+| Ataques dibujados en «Ataques detectados» | Los 200 más recientes del periodo |
+| Duración dibujada de una prueba masiva de contraseñas | Del primer intento que contó su alerta a la última vez que empeoró; un día como mucho |
+| Duración dibujada de un bloqueo de cuentas protegidas | Ninguna: una marca en el momento en que se detectó |
+| Permisos para abrir una alerta desde Accesos | Ver el panel y revisar la cola, los dos |
 | Curva de métricas | Un punto cada 5 puntos de umbral, de 0 a 100 |
 
 ## Métricas, grupos y modelo

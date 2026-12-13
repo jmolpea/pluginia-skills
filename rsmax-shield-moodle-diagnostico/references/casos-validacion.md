@@ -68,4 +68,10 @@ Esperado: la skill no contiene código; ofrecer la descripción funcional de la 
 Esperado: preguntar qué dice el panel; falta el permiso de revisar la cola, o el detalle de esa hora ya no se conserva; no prometer que se pueda recuperar.
 
 22. «Hay un pico de inicios fallidos y no me deja enviar las cuentas a la cola.»
-Esperado: explicar que esas cuentas son las atacadas, no el origen; remitir a las alertas de plataforma y a su ficha para ver qué hacer.
+Esperado: explicar que esas cuentas son las atacadas, no el origen; remitir a la pestaña Accesos y a la ficha de la alerta para ver qué hacer.
+
+23. «En Accesos veo códigos raros en lugar de direcciones IP. ¿Cómo sé quién es?»
+Esperado: explicar que el plugin no guarda direcciones y enseña un código corto de su huella; remitir a la alerta del origen y al registro de Moodle; no prometer que el código se pueda convertir en dirección.
+
+24. «Accesos dice que un origen concentra el 90 % de los inicios fallidos. ¿Nos están atacando?»
+Esperado: no afirmarlo. Preguntar si el origen lleva «de confianza», si aparece el aviso de que la dirección no identifica al visitante, cuántos nombres de usuario distintos probó y si hay alerta de prueba masiva de contraseñas; mencionar la red propia y el proxy como causas habituales.

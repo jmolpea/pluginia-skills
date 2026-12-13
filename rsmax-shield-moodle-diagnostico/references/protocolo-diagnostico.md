@@ -64,7 +64,29 @@ Acción: dar el permiso si procede. Para horas antiguas no hay nada que recupera
 
 ### En «Hora elegida» falta «Enviar a la cola» junto a una cuenta
 Causas: la cuenta ya tiene un caso abierto (enseña «Abrir el caso»); es un administrador o tiene un rol excluido del análisis; el contador elegido son los inicios fallidos, donde las cuentas listadas son las atacadas y no se envían a revisión.
-Acción: ninguna; es el comportamiento previsto. Para saber de dónde vinieron los intentos fallidos, mirar las alertas de plataforma del Resumen y su ficha.
+Acción: ninguna; es el comportamiento previsto. Para saber de dónde vinieron los intentos fallidos, mirar la pestaña Accesos y, si hay alerta, su ficha.
+
+### En Accesos los orígenes son códigos y no direcciones IP
+Causa: es el comportamiento previsto. El plugin no guarda direcciones, solo su huella, y de ella enseña ocho caracteres. El mismo código es siempre la misma dirección.
+Acción: para conocer la dirección, abrir la alerta del origen (barra roja) y seguir su primer paso, que lleva al registro estándar de Moodle. Si el origen no tiene alerta, la dirección solo puede buscarse en el registro de Moodle por fecha y hora.
+
+### En Accesos, «De dónde vienen los inicios de sesión fallidos» sale vacío o con menos intentos que el gráfico de arriba
+Causas: el gráfico de arriba usa los contadores por hora, que se conservan más tiempo; los orígenes salen del diario de autenticación (30 días de fábrica). También quedan fuera los intentos sin dirección, que se cuentan como «Sin origen conocido».
+Comprobar: el aviso sobre el gráfico, que dice desde qué fecha hay orígenes; el ajuste «Conservar el diario de autenticación durante».
+Acción: ninguna para el pasado. Si se quiere más historial de orígenes, ampliar ese plazo vale para lo que ocurra desde entonces.
+
+### En Accesos el origen con más intentos fallidos es la red del propio centro, o casi todo viene de un solo origen
+Causas: desde un campus, una oficina o una VPN entra mucha gente y se equivoca mucha gente; o Moodle está detrás de un proxy sin configurar y todas las visitas parecen venir de la misma dirección (entonces la página avisa de que la dirección no identifica al visitante).
+Comprobar: si el origen lleva «de confianza»; si aparece el aviso; en la tabla, cuántos nombres de usuario distintos probó (pocos por origen apunta a olvidos; muchos, a un ataque); la comprobación de seguridad sobre la dirección del visitante.
+Acción: añadir la red propia a «Direcciones IP de confianza» (vale para los intentos que lleguen desde entonces) o configurar el proxy en Moodle. No afirmar que es un ataque sin mirar los nombres probados y si hay alerta.
+
+### En Accesos no se abre la alerta de una barra
+Causas: la persona ve el panel pero no tiene el permiso de revisar la cola (la página lo dice al pie); en orígenes, la barra no es roja y por tanto no tiene alerta.
+Acción: dar el permiso si procede.
+
+### En «Ataques detectados» un ataque largo sale como varias barras cortas, o no sale una alerta que sí está en el Resumen
+Causas: cada alerta es de un día y su barra llega hasta la última vez que la alerta empeoró; ahí solo se dibujan las pruebas masivas de contraseñas y los bloqueos de cuentas protegidas, no la actividad inusual ni los accesos desde un sistema o un país nuevo.
+Acción: ninguna; es el comportamiento previsto.
 
 ### No se puede elegir una hora del gráfico de Actividad
 Causa: la hora todavía no se ha contado (tramo en blanco al final de la línea), o se usa el teclado, que recorre las horas por encima del nivel de alerta cuando las hay.
