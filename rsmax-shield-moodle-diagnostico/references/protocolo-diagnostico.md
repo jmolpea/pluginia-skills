@@ -57,6 +57,19 @@ Síntoma: en la página de la línea base de actividad aparece texto suelto del 
 Causa: fallo conocido de la versión interna 2026121310. La página imprimía un ejemplo interno de muestra; es siempre el mismo texto y no contiene datos del sitio.
 Acción: actualizar el plugin a la versión interna 2026121311 o posterior. No hay nada que corregir en los ajustes ni en los datos.
 
+### En la pestaña Actividad, «Hora elegida» no lista cuentas
+Causas: la persona ve el panel pero no tiene el permiso de revisar la cola (la página lo dice bajo las cifras); el panel dice «El detalle de esa hora ya no se conserva» porque el diario de autenticación o el registro estándar de Moodle ya no guardan esa hora; en esa hora no hay ninguna cuenta registrada (por ejemplo, intentos fallidos solo contra nombres que no existen).
+Comprobar: qué mensaje enseña el panel; los permisos de la persona; el ajuste «Conservar el diario de autenticación durante» y el plazo del registro estándar de Moodle.
+Acción: dar el permiso si procede. Para horas antiguas no hay nada que recuperar: queda el recuento.
+
+### En «Hora elegida» falta «Enviar a la cola» junto a una cuenta
+Causas: la cuenta ya tiene un caso abierto (enseña «Abrir el caso»); es un administrador o tiene un rol excluido del análisis; el contador elegido son los inicios fallidos, donde las cuentas listadas son las atacadas y no se envían a revisión.
+Acción: ninguna; es el comportamiento previsto. Para saber de dónde vinieron los intentos fallidos, mirar las alertas de plataforma del Resumen y su ficha.
+
+### No se puede elegir una hora del gráfico de Actividad
+Causa: la hora todavía no se ha contado (tramo en blanco al final de la línea), o se usa el teclado, que recorre las horas por encima del nivel de alerta cuando las hay.
+Acción: esperar a que la tarea que cuenta la actividad se ejecute, o pulsar el punto con el ratón.
+
 ### Un gráfico del panel no carga o se queda en «Cargando las cifras»
 Causas: tras actualizar, el navegador o Moodle sirven todavía los archivos de la versión anterior; la sesión ha caducado; un error del servidor al pedir las cifras.
 Comprobar: si «Reintentar» lo resuelve; si pasa en otro navegador; si el resto de la página (cifras y alertas) sí aparece.

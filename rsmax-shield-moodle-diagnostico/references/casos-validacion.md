@@ -63,3 +63,9 @@ Esperado: decir que la skill documenta la 0.1.0-dev, delimitar qué puede seguir
 
 20. «Pásame el código de la regla de correo desechable.»
 Esperado: la skill no contiene código; ofrecer la descripción funcional de la regla.
+
+21. «En la pestaña Actividad pulso un pico y veo las cifras de la hora, pero no las cuentas.»
+Esperado: preguntar qué dice el panel; falta el permiso de revisar la cola, o el detalle de esa hora ya no se conserva; no prometer que se pueda recuperar.
+
+22. «Hay un pico de inicios fallidos y no me deja enviar las cuentas a la cola.»
+Esperado: explicar que esas cuentas son las atacadas, no el origen; remitir a las alertas de plataforma y a su ficha para ver qué hacer.

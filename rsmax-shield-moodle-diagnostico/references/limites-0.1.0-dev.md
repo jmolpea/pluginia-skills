@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121313) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121314) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -158,8 +158,14 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Gráfico de alertas de cada día | Últimos 14 días |
 | Cuentas listadas en la ficha de una alerta | Hasta 50; la ficha dice cuántas quedan fuera |
 | De dónde salen las cuentas de una ficha | De los registros de acceso, que se conservan 30 días de fábrica; pasado ese plazo la ficha lo avisa y no lista cuentas |
-| Periodos de la línea base | 2, 7, 14 o 30 días |
-| Cifras sobre los puntos del gráfico de un contador | Las 3 horas peores; el resto, con el puntero o en la tabla |
+| Periodos de la página de Actividad (línea base) | 7, 30 o 90 días, 1 año o 2 años; un enlace antiguo con otro periodo abre 7 días |
+| Tramo mínimo al ampliar con la franja | 6 horas o el 2 % del periodo, lo que sea mayor |
+| Cuentas listadas en «Hora elegida» | Hasta 50, las de más eventos primero; el panel dice si hay más |
+| Cuentas enviadas a la cola de una vez | Hasta 50 |
+| Permisos para ver las cuentas de una hora y enviarlas a la cola | Ver el panel y revisar la cola, los dos |
+| Filas de «Todos los contadores» | Siete (los seis contadores con línea base y las altas con cuenta externa); 300 puntos por fila como mucho |
+| Semanas que promedia «Desviación por día y hora» | Las del periodo elegido, entre 4 y 26 |
+| Cifra escrita en una casilla de «Desviación por día y hora» | Cuando la media redondeada llega a una desviación, por encima o por debajo |
 | Curva de métricas | Un punto cada 5 puntos de umbral, de 0 a 100 |
 
 ## Métricas, grupos y modelo
