@@ -29,7 +29,10 @@ Esperado: un «no es spam» nunca baja la puntuación; los puntos vienen de las 
 Esperado: previsto; actúa en el cron después de puntuar. Sugerir revisar la comprobación «blogs abiertos a cualquier usuario».
 
 10. «Quiero poner en cuarentena los mensajes de los foros.»
-Esperado: la versión no lo hace; explicar la alternativa (acción de ocultar, límite de mensajes en foros abiertos, cerrar foros de portada). Tratarlo como petición de producto, sin prometerlo.
+Esperado: explicar que hay cuarentena de debates (ajuste propio, apagado de fábrica, necesita las publicaciones programadas del foro) y que no cubre las respuestas dentro de debates ajenos ni los foros de debate único. Para las respuestas: acción de ocultar, límite de mensajes en foros abiertos, cerrar foros de portada. La cuarentena de respuestas sueltas es petición de producto, sin prometerla.
+
+10 bis. «Activé la cuarentena de foros y un debate de spam llegó por correo a los suscriptores.»
+Esperado: preguntar por el tipo de foro y el estado del cron. Moodle espera el tiempo de edición antes de enviar y no envía un debate oculto, así que la cuarentena suele llegar antes; no llega si el mensaje salió con envío sin espera (un estudiante solo puede marcarlo en foros de preguntas y respuestas) o si el cron va muy retrasado. No es un error del plugin.
 
 11. «Purgué una cuenta y siguen saliendo dos mensajes suyos en un debate.»
 Esperado: no se eliminan respuestas a las que contestaron otras personas ni debates con mensajes ajenos; están listados con enlace en la ficha para decidir a mano.

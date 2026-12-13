@@ -54,6 +54,7 @@ Si un aula compartida provoca alertas, es mejor añadir su dirección a las IP d
 | Acciones automáticas | Ninguna | Solo cuentan en el nivel 3 |
 | Umbral automático | 90 | Nunca por debajo del de riesgo alto |
 | Poner en cuarentena las entradas de blog de cuentas nuevas de riesgo | Desactivado | Necesita nivel de autonomía 1 o más |
+| Poner en cuarentena los debates de foro que abren las cuentas nuevas de riesgo | Desactivado | Necesita nivel de autonomía 1 o más y las publicaciones programadas del foro activadas en el sitio |
 | Cuarentena: días durante los que una cuenta es nueva | 7 | |
 | Cuarentena: puntuación a partir de | 75 | |
 | Destinatarios de los avisos | Todas las personas que pueden revisar la cola | Se pueden elegir personas concretas o «Nadie» |
@@ -121,6 +122,6 @@ Para que alguien revise sin poder configurar ni actuar: un rol del sistema con l
 - Cuentas creadas por el personal o por importación: casi ninguna regla sumará; el valor está en los patrones de acceso y la línea base.
 - Detrás de un proxy o CDN: configurar el proxy inverso en Moodle; mientras tanto, señales de IP en Automático o Siempre desactivadas.
 - Mucha gente desde una misma red: añadir la salida de esa red a las IP de confianza.
-- Revisión diaria: nivel 1 y, cuando la cola funcione, nivel 2. Revisión ocasional: nivel 1 con el resumen diario, umbral de revisión algo más alto y, si los blogs están abiertos, valorar la cuarentena.
+- Revisión diaria: nivel 1 y, cuando la cola funcione, nivel 2. Revisión ocasional: nivel 1 con el resumen diario, umbral de revisión algo más alto y, si los blogs o los foros están abiertos, valorar la cuarentena correspondiente.
 - Siempre: rellenar «Dominios de confianza» y «Dominios de correo compartidos por mucha gente».
 - Sin salida de datos del sitio: no activar la IA ni Stop Forum Spam y dejar vacío el webhook. Es como viene de fábrica.

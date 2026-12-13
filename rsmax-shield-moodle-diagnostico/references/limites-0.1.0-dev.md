@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121307) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121308) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -89,7 +89,8 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Acciones que se proponen (nivel 2) | Suspender la cuenta y Ocultar lo que ha publicado |
 | Acciones automáticas (nivel 3) | Ninguna |
 | Cuarentena de entradas de blog | Desactivada |
-| Cuarentena: días durante los que una cuenta es nueva | 7 (entre 1 y 365) |
+| Cuarentena de debates de foro | Desactivada; solo debates enteros, nunca respuestas sueltas ni foros de debate único; necesita las publicaciones programadas del foro |
+| Cuarentena: días durante los que una cuenta es nueva | 7 (entre 1 y 365); vale para las dos cuarentenas |
 | Cuarentena: puntuación a partir de | 75; nunca por debajo del umbral de revisión |
 | Respuestas en debates ajenos que lista la acción de ocultar | Hasta 200 |
 | Publicaciones que muestra la ficha de un caso | Hasta 50 |

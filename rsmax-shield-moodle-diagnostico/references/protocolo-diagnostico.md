@@ -64,8 +64,8 @@ Causas: no hay proveedor con «Generar texto»; ajuste desactivado; límite diar
 Nota: muchos «no concluyente» no son un fallo: es lo que se registra cuando la respuesta no tiene el formato pedido o contradice lo que el plugin ve en el texto.
 
 ### La cuarentena no hace nada
-Causas: ajuste desactivado; nivel de autonomía 0 (queda solo propuesta); la cuenta tiene más días de los indicados; no llega a la puntuación; la cuenta no ha escrito en el blog (los foros no se ponen en cuarentena).
-Una entrada de spam visible unos minutos es lo esperado: actúa en el cron.
+Causas: ajuste desactivado; nivel de autonomía 0 (queda solo propuesta); la cuenta tiene más días de los indicados; no llega a la puntuación; la cuenta no ha escrito en el blog ni ha abierto debates. En los foros, además: el ajuste de debates es otro y está apagado; las publicaciones programadas del foro están desactivadas en el sitio; lo que la cuenta escribió son respuestas dentro de debates ajenos; el foro es de debate único.
+Una entrada o un debate de spam visibles unos minutos es lo esperado: actúa en el cron.
 
 ### «Ocultar lo que ha publicado» no ocultó los debates
 Causa: los mensajes programados del foro están desactivados en el sitio. La acción lo dice.

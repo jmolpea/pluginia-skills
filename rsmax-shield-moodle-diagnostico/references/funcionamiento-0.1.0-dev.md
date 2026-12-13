@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121307), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121308), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.
@@ -87,12 +87,15 @@ Cada acción enseña antes a qué afecta, pide confirmación, queda registrada c
 - Ocultar lo que ha publicado: oculta los debates que abrió y deja sus entradas de blog como borrador. No alcanza a las respuestas dentro de debates de otras personas: la ficha las lista para borrarlas a mano. Ocultar debates usa los «mensajes programados» del foro, que Moodle trae activados; si el sitio los desactivó, la acción lo dice y deja los debates como están.
 - Vaciar el perfil: vacía la descripción y los campos donde suele ir el spam. Al deshacer, se reponen donde el perfil siga vacío.
 
-## 15. Cuarentena de entradas de blog (opcional, apagada)
+## 15. Cuarentena de entradas de blog y de debates de foro (opcional, apagada)
 Con el ajuste activado y el nivel de autonomía en 1 o más, las entradas de blog de una cuenta creada hace 7 días o menos que alcanza 75 puntos pasan a borrador: solo las ve su autor. No se elimina nada.
 El caso muestra la acción con el botón «Publicar», que devuelve cada entrada a como estaba, con sus fechas originales. Confirmar el caso como spam las deja como borrador; etiquetar la cuenta como legítima las publica.
 Mientras la cuarentena de un caso está en vigor, lo que la cuenta publique después en su blog se suma a ella. Con el nivel 0 queda solo como propuesta.
 Se ejecuta en el cron, después de puntuar: una entrada puede estar visible unos minutos.
-Es lo único que toca contenido sin una persona delante; por eso tiene interruptor propio y no es una acción del nivel 3. Los mensajes de foro no se ponen en cuarentena.
+Debates de foro, con su propio ajuste: con él activado, los debates que abre una cuenta en las mismas condiciones quedan ocultos, porque se les pone una fecha de fin de publicación ya pasada. Solo los ven su autor y quien puede ver publicaciones programadas (profesores y gestores, de fábrica). No se toca el texto ni se elimina nada. Es la misma acción del caso y el mismo botón «Publicar», que devuelve a cada debate las fechas que tenía; un debate que alguien borró o cambió de fechas entretanto se deja como está. Los debates que la cuenta abra después se suman.
+Lo que la cuarentena de debates no cubre: las respuestas dentro de debates de otras personas (Moodle no puede ocultar un mensaje suelto; la ficha las lista), los foros de debate único y los minutos hasta que el cron puntúa. Necesita que el sitio tenga activadas las publicaciones programadas del foro (activadas de fábrica en Moodle); si no, no hace nada y la página de ajustes lo avisa.
+Correo a suscriptores: Moodle espera el tiempo de edición (30 minutos de fábrica) antes de enviar un mensaje y no envía un debate oculto, así que la cuarentena suele llegar antes. No llega si el mensaje salió con envío sin espera, que un estudiante solo puede marcar en foros de preguntas y respuestas. Un debate publicado más de dos días después de escribirse ya no se envía por correo.
+Las dos cuarentenas son lo único que toca contenido sin una persona delante; por eso cada una tiene interruptor propio y no son acciones del nivel 3.
 
 ## 16. Eliminar todo el contenido de una cuenta (purga)
 Solo en un caso con la etiqueta «Spam confirmado» y solo para quien tiene el permiso de eliminar, que ningún rol tiene de fábrica: en la práctica, administradores del sitio. Nunca es automática ni se puede proponer.

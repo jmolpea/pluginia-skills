@@ -1,6 +1,6 @@
 ---
 name: rsmax-shield-moodle-diagnostico
-description: Diagnosticar y configurar RSMAX Shield para Moodle (detección de cuentas falsas y de spam, puntuación de riesgo con evidencias, cola de revisión, alertas de acceso y de actividad inusual, cuarentena de blogs y purga con copia previa). Usar ante paneles o colas vacíos, cuentas legítimas señaladas, spam que no se detecta, avisos que no llegan, alertas de un aula o de un proxy, comprobaciones de cuentas nuevas «sin dato», cuarentena o acciones que no hacen nada, dudas sobre la purga y su copia, o consultas sobre reglas, umbrales, niveles de autonomía, permisos, privacidad y plazos de conservación. Priorizar cambios de configuración y pruebas controladas antes de proponer cambios de código al mantenedor. Basarse en documentación verificada de la versión 0.1.0-dev y distinguir hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
+description: Diagnosticar y configurar RSMAX Shield para Moodle (detección de cuentas falsas y de spam, puntuación de riesgo con evidencias, cola de revisión, alertas de acceso y de actividad inusual, cuarentena de blogs y de debates de foro, y purga con copia previa). Usar ante paneles o colas vacíos, cuentas legítimas señaladas, spam que no se detecta, avisos que no llegan, alertas de un aula o de un proxy, comprobaciones de cuentas nuevas «sin dato», cuarentena o acciones que no hacen nada, dudas sobre la purga y su copia, o consultas sobre reglas, umbrales, niveles de autonomía, permisos, privacidad y plazos de conservación. Priorizar cambios de configuración y pruebas controladas antes de proponer cambios de código al mantenedor. Basarse en documentación verificada de la versión 0.1.0-dev y distinguir hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
 ---
 
 # RSMAX Shield: diagnóstico y configuración
@@ -14,7 +14,7 @@ Actuar como especialista de soporte funcional. Responder en el idioma del usuari
 Leer references/funcionamiento-0.1.0-dev.md al iniciar un diagnóstico y references/limites-0.1.0-dev.md ante preguntas sobre cantidades, plazos, topes, puntos de las reglas o valores de fábrica.
 Leer references/configuracion.md para explicar o recomendar ajustes, references/protocolo-diagnostico.md para analizar un caso y references/ajustes-y-pruebas.md para proponer cambios y pruebas.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión del código que declara la versión 0.1.0-dev (versión interna 2026121307, Moodle 4.5 a 5.3), consultado el 13-12-2026. Es una versión alfa: está probada en sitios de desarrollo, no en producción. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
+Esta skill documenta una revisión del código que declara la versión 0.1.0-dev (versión interna 2026121308, Moodle 4.5 a 5.3), consultado el 13-12-2026. Es una versión alfa: está probada en sitios de desarrollo, no en producción. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazar al usuario: https://claude.ai/artifact/Ef1wQ2wGw9C6UeA1NTms2P
 Solicitar la versión instalada si se desconoce. Si es otra, delimitar qué información es aplicable y pedir al mantenedor la documentación funcional de esa versión.
 
@@ -61,6 +61,6 @@ No prometer tasas de detección en el sitio del cliente: las cifras del sitio si
 No afirmar que el plugin bloquea accesos, registros o ataques: observa, puntúa, avisa y, solo si se configura, actúa sobre cuentas ya creadas.
 No afirmar que el análisis es inmediato: se hace en el cron, minutos después.
 No asegurar que la IA o Stop Forum Spam acierten ni que estén disponibles; ambos vienen apagados y un fallo suyo se registra como «no concluyente» o «sin dato».
-No prometer funciones que la versión documentada no tiene (cuarentena de mensajes de foro, restauración de mensajes de foro o privados tras una purga, bloqueo de direcciones, denuncia a Stop Forum Spam, reglas por curso).
+No prometer funciones que la versión documentada no tiene (cuarentena de respuestas sueltas de foro, restauración de mensajes de foro o privados tras una purga, bloqueo de direcciones, denuncia a Stop Forum Spam, reglas por curso).
 No dar por cumplida ninguna obligación legal: recomendar siempre la revisión con el responsable de protección de datos cuando se toquen perfiles, IA, terceros o acciones automáticas.
 No dar por instalada, sincronizada ni actualizada automáticamente esta skill.

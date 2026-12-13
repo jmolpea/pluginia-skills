@@ -51,6 +51,11 @@ Recordar que casi todo cambio necesita que pase el cron: esperar a la tarea corr
 1. Activar la cuarentena con nivel 1 o más. Con una cuenta de prueba nueva que alcance 75 puntos, escribir una entrada de blog pública.
 2. Esperado: tras el cron, la entrada es un borrador y el caso muestra la acción con «Publicar». Al pulsarlo, la entrada vuelve con su fecha original.
 
+### P7 bis. Cuarentena de debates de foro
+1. Comprobar que las publicaciones programadas del foro están activadas en el sitio. Activar la cuarentena de debates con nivel 1 o más. Con una cuenta de prueba nueva que alcance 75 puntos, abrir un debate en un foro que no sea de debate único.
+2. Esperado: tras el cron, un estudiante ya no ve el debate; su autor y un profesor sí. El caso muestra la misma acción de cuarentena con «Publicar». Al pulsarlo, el debate vuelve a verse con las fechas que tenía.
+3. Una respuesta de la cuenta dentro de un debate ajeno sigue visible: es lo previsto.
+
 ### P8. Purga, solo con una cuenta de prueba
 1. Confirmar como spam el caso de la cuenta de prueba. Como administrador del sitio, abrir «Eliminar todo el contenido» y leer el recuento.
 2. Ejecutar y descargar la copia desde la ficha.
@@ -69,4 +74,4 @@ No hacer pruebas contra Stop Forum Spam con datos de personas reales.
 ## Cuándo preparar una solicitud para el mantenedor
 Cuando, con la configuración revisada y las pruebas hechas, el comportamiento no coincide con lo documentado, o se necesita algo que la versión no tiene.
 Incluir: versión del plugin y de Moodle, base de datos, síntoma, comportamiento esperado según la referencia, ajustes probados y su resultado, salida de la tarea afectada sin datos personales y criterio de aceptación.
-Peticiones que son decisiones de producto, no errores: cuarentena de mensajes de foro, restaurar mensajes de foro o privados, bloquear direcciones, reglas por curso, denunciar a servicios externos.
+Peticiones que son decisiones de producto, no errores: cuarentena de respuestas sueltas de foro, restaurar mensajes de foro o privados, bloquear direcciones, reglas por curso, denunciar a servicios externos.
