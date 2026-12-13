@@ -1,0 +1,14 @@
+interface:
+  display_name: RSMAX Shield · Ayuda y diagnóstico
+  short_description: Revisa cuentas señaladas, alertas, reglas y ajustes del plugin
+  default_prompt: Usa $rsmax-shield-moodle-diagnostico para analizar este caso y
+    proponer primero ajustes de configuración con una prueba controlada.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

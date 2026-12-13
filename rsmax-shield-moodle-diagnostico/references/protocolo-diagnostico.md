@@ -1,0 +1,103 @@
+# Protocolo de casos
+
+## Ficha mínima
+Pedir según la consulta, nunca todo de golpe:
+- Versión de Moodle y del plugin (Administración del sitio › Extensiones › Vista general de extensiones).
+- Estado del cron: última ejecución de «Recalcular usuarios pendientes y recientes» (Administración del sitio › Servidor › Tareas › Tareas programadas) y, si falla, su salida.
+- Si «Activar RSMAX Shield» está marcado y cuál es el nivel de autonomía.
+- Para una cuenta concreta: captura de la ficha del caso con los datos personales tapados (evidencias con sus puntos, comprobaciones de la cuenta, lo que ha publicado, acciones). Si no hay caso, qué hizo la cuenta y cuándo, sin identificarla.
+- Para alertas: captura de la alerta en el panel (tipo, gravedad, hora) y el estado de la comprobación de seguridad «dirección del visitante».
+- Para avisos: destinatarios configurados y preferencias de mensajería de la persona afectada.
+- Para comprobaciones de cuentas nuevas: qué muestra «Comprobaciones de la cuenta» en la ficha y cómo se creó la cuenta (formulario, OAuth 2, por el personal).
+- Para la purga: el mensaje literal y lo que muestra la fila de la purga en la ficha.
+- Para métricas: número de casos etiquetados y si se han pedido muestras de auditoría.
+No pedir nombres, correos, nombres de usuario, direcciones IP, secretos ni copias de contenido eliminado.
+
+## Árbol síntoma → causas → comprobación
+
+### El panel está vacío y no hay casos
+Causas: cron parado; plugin desactivado; todavía no ha pasado tiempo; todas las cuentas tienen un rol excluido o las crea el personal; ninguna cuenta llega al umbral.
+Comprobar: última ejecución de la tarea de recálculo; interruptor general; roles excluidos; umbral de revisión.
+Acción: arreglar el cron; esperar unas horas; para el histórico anterior a la instalación, pedir a quien administra el servidor la carga de histórico por consola.
+
+### Una cuenta legítima está en la cola
+Recorrer las evidencias una a una con la tabla de reglas.
+- Enlaces a recursos de la institución: faltan «Dominios de confianza».
+- «Muchas cuentas desde una dirección»: aula o red compartida sin declarar en las IP de confianza, o proxy sin configurar.
+- «Correo desechable» con un proveedor legítimo: añadirlo a «Dominios que no son desechables».
+- «Comparte dirección o dominio de correo con spam confirmado» con el dominio de la institución: añadirlo a «Dominios de correo compartidos por mucha gente».
+- «Escritura que el sitio no usa»: el sitio no tiene instalado el idioma de esa persona.
+Acción: etiquetarla como legítima (alimenta las métricas), corregir la lista que corresponda y, solo si el patrón se repite, revisar el peso de la regla en Métricas del detector.
+
+### Spam que no entra en la cola
+Causas: la cuenta se comporta como un estudiante y publica un único enlace (límite conocido de las reglas; es el trabajo de la IA); señales de IP silenciadas; la cuenta tiene un rol excluido; la creó el personal (señal de confianza); umbral de revisión alto.
+Comprobar: qué reglas se cumplirían con la tabla; estado de las señales de IP; roles de la cuenta.
+Acción: bajar el umbral con el gráfico de métricas delante; valorar la IA con protección de datos; pedir muestras de auditoría para medir lo que se escapa.
+
+### Ninguna cuenta suma puntos por la dirección IP
+Causa: señales de IP silenciadas porque Moodle ve la dirección de un proxy o casi todos entran por la misma red; o ajuste en «Siempre desactivadas».
+Comprobar: comprobación de seguridad «dirección del visitante»; ajuste «Señales basadas en la dirección IP».
+Acción: configurar el proxy inverso en Moodle. No forzar «Siempre activadas» sin eso.
+
+### Alertas de rociado o de bloqueo que resultan ser un aula
+Causa: mucha gente legítima tras una misma dirección.
+Acción: añadir esa dirección o rango a «Direcciones IP de confianza». Recordar que vale desde que se guarda: las alertas ya registradas no desaparecen.
+
+### Sigue habiendo alertas de un rango añadido a las IP de confianza
+Causas: el cambio no afecta a lo ya registrado; rango mal escrito; el tráfico sale por otra dirección.
+Comprobar: el rango con el probador del manual; la hora de las alertas frente a la del cambio.
+
+### No llegan avisos
+Causas: nivel de autonomía 0; destinatarios en «Nadie» o sin esa persona; la persona desactivó el aviso en sus preferencias de mensajería; la persona no tiene permiso para revisar la cola; cron parado; el correo saliente del sitio falla (el plugin entrega a la mensajería de Moodle).
+Comprobar: nivel, destinatarios, preferencias, tarea de avisos.
+
+### Stop Forum Spam siempre dice «sin dato»
+Causas: el servidor no puede conectar con internet o con el servicio; el servicio tarda más de 3 segundos; se alcanzó el tope de consultas en 24 horas; la cuenta la creó el personal (no se comprueba); la cuenta se registró con el formulario y aún no ha iniciado sesión (Moodle no conoce su dirección y la consulta se completa después).
+Comprobar: cómo se creó la cuenta, si ha iniciado sesión, salida de la tarea de revisión.
+Nota: «sin dato» no suma puntos ni impide el alta; es el comportamiento previsto ante un fallo de red.
+
+### La comprobación del dominio del correo dice «sin dato»
+Causa: el servidor no puede resolver nombres de internet.
+
+### La IA no clasifica nada
+Causas: no hay proveedor con «Generar texto»; ajuste desactivado; límite diario 0 o agotado; ninguna cuenta es nueva ni llega a la puntuación mínima; textos de menos de 20 caracteres; mensajes privados (no se envían salvo ajuste).
+Nota: muchos «no concluyente» no son un fallo: es lo que se registra cuando la respuesta no tiene el formato pedido o contradice lo que el plugin ve en el texto.
+
+### La cuarentena no hace nada
+Causas: ajuste desactivado; nivel de autonomía 0 (queda solo propuesta); la cuenta tiene más días de los indicados; no llega a la puntuación; la cuenta no ha escrito en el blog (los foros no se ponen en cuarentena).
+Una entrada de spam visible unos minutos es lo esperado: actúa en el cron.
+
+### «Ocultar lo que ha publicado» no ocultó los debates
+Causa: los mensajes programados del foro están desactivados en el sitio. La acción lo dice.
+Las respuestas dentro de debates ajenos nunca se ocultan: la ficha las lista para borrarlas a mano.
+
+### No aparece «Eliminar todo el contenido»
+Causas: el caso no está confirmado como spam; la persona no es administradora del sitio ni tiene el permiso de eliminar.
+
+### La purga dice que no se pudo escribir y comprobar la copia
+Causa: el servidor no pudo guardar el ZIP (espacio, permisos del directorio de datos) o la copia no coincidía al releerla. No se ha eliminado nada.
+Acción: corregir la causa y repetir.
+
+### La purga dice que hay otra en marcha, o la ficha dice que se interrumpió
+Otra en marcha: solo se ejecuta una purga por cuenta a la vez; esperar y abrir el caso de nuevo.
+Interrumpida: la copia quedó guardada antes de eliminar nada y su enlace sigue en la ficha; repetir la purga elimina lo que falte.
+
+### Tras la purga quedan mensajes de la cuenta
+Previsto: no se eliminan los debates y respuestas a los que contestaron otras personas; se listan con enlace para decidir a mano. Tampoco los mensajes que la cuenta recibió. Con más de 2.000 elementos de un tipo hay que repetir.
+
+### No hay alertas de actividad inusual
+Causas: falta historial (cuatro semanas con los valores de fábrica); ajuste desactivado; horas con menos de 10 eventos; el pico no supera 3 desviaciones.
+
+### Métricas con pocas etiquetas o recall «demasiado bueno»
+Causas: menos de 50 casos etiquetados; solo se etiqueta lo que el detector señala.
+Acción: etiquetar más y pedir muestras de auditoría.
+
+### El modelo entrenado no se puede cargar o no suma
+Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.
+Comprobar: que la huella que muestra la página es la que imprimió el entrenamiento.
+
+## Qué no se puede confirmar desde fuera
+- Que una cuenta concreta sea spam.
+- Que un aviso llegó al buzón de correo de alguien.
+- Que el servicio externo o el proveedor de IA estuvieran disponibles en un momento dado, salvo por lo que diga la salida de las tareas.
+- La dirección IP real de un acceso: el plugin solo guarda huellas.

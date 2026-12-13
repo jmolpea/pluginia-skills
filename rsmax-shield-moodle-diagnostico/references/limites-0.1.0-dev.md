@@ -1,0 +1,161 @@
+# Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
+
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121307) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+
+## Puntuación y umbrales
+| Elemento | Valor de fábrica |
+|---|---|
+| Rango de la puntuación | De 0 a 100 |
+| Umbral de revisión (entra en la cola) | 50 |
+| Umbral de riesgo alto (aviso inmediato; propuestas desde el nivel 2) | 75; nunca por debajo del de revisión |
+| Umbral automático (solo nivel 3) | 90; nunca por debajo del de riesgo alto |
+| Máximo que restan las señales de confianza, entre todas | 30 puntos |
+| Peso máximo de una regla | 100; con 0 la regla queda desactivada |
+| Días que una cuenta se considera reciente | 30 |
+
+## Reglas de detección (puntos de fábrica)
+| Regla | Puntos | Se cumple cuando |
+|---|---|---|
+| Clasificador de IA: spam | 60 | La IA juzgó spam algo que publicó, con confianza del 80 % o más. Sin efecto con la IA apagada |
+| El mismo texto que otras cuentas | 35 | Otras 2 o más cuentas publicaron el mismo texto en los últimos 30 días |
+| Modelo entrenado | 30 | El árbol en uso sitúa la cuenta en un grupo de al menos 5 casos con 70 % o más de spam. Sin modelo en uso no se activa |
+| Alta, sin matrícula y enlace inmediato | 30 | Se registró y, en 10 minutos o menos y sin matricularse, publicó un enlace externo |
+| Cuenta reciente que solo es un enlace en el perfil | 30 | Cuenta de 30 días o menos cuya única actividad es un perfil con un enlace externo |
+| Mensajes privados a desconocidos | 30 | En 30 días envió mensajes a 3 o más usuarios con los que no comparte curso |
+| Instrucciones dirigidas a una IA | 30 | Algo que publicó lleva órdenes para un clasificador automático |
+| Denunciada en Stop Forum Spam | 30 | El servicio conoce el correo, la IP o el nombre de usuario con confianza del 50 % o más. Sin efecto hasta activar la consulta |
+| Comparte dirección o dominio de correo con spam confirmado | 30 | La dirección de alta o el dominio del correo aparece ya en 2 o más casos confirmados |
+| Correo desechable | 25 | La dirección es de un proveedor de correo desechable |
+| Dominio de correo que no puede recibir correo | 20 | Sin servidores de correo ni dirección propia, o declara que no acepta correo. Sin efecto hasta activar la comprobación |
+| El mismo dominio externo una y otra vez | 20 | 3 o más publicaciones enlazan al mismo dominio externo |
+| Enlace en el perfil sin matrícula | 20 | El perfil lleva un enlace externo y la cuenta no está matriculada en nada |
+| Muchas cuentas desde una dirección en un día | 20 | Otras 5 o más cuentas desde la misma dirección en 24 horas. Necesita las señales de IP |
+| Varias cuentas desde una dirección en una hora | 20 | Otras 3 o más cuentas desde la misma dirección en una hora. Necesita las señales de IP |
+| Texto oculto | 20 | Caracteres invisibles o HTML que no se muestra |
+| Escritura que el sitio no usa | 20 | La mayor parte de lo que escribió usa una escritura que no usa ningún idioma instalado |
+| Primera publicación con enlace externo | 15 | Lo primero que publicó lleva un enlace externo |
+| Ráfaga de publicaciones | 15 | 4 o más publicaciones en foros o blogs en diez minutos |
+| Letras engañosas | 15 | Dos alfabetos mezclados en una palabra, o letras de fantasía |
+| Publica sin estar matriculada | 15 | Ha publicado algo y no está matriculada en ningún curso |
+| Publicó nada más registrarse | 10 | Publicó en los 10 minutos siguientes a crearse |
+| Casi todo son enlaces | 10 | 3 o más enlaces externos y el 75 % o más de sus publicaciones los llevan |
+| Acortadores de enlaces | 10 | Publicaciones con un enlace acortado |
+| Correo con aspecto automático | 10 | La parte anterior a la @ tiene un 30 % o más de dígitos y parece aleatoria |
+| Confianza: estudiante activo | −20 | Matriculada y visitó sus cursos 3 veces o más antes de publicar |
+| Confianza: creada por el personal | −15 | La creó el personal del sitio o una importación |
+| Confianza: cuenta con antigüedad | −10 | Cuenta de 90 días o más matriculada en cursos |
+
+Algunas reglas tienen además un umbral propio editable en la página de reglas (por ejemplo, la confianza mínima de la IA o el número de cuentas desde una dirección).
+
+## Patrones de acceso
+| Elemento | Valor de fábrica |
+|---|---|
+| Revisión de inicios de sesión | Cada 5 minutos |
+| Rociado de contraseñas | 10 nombres de usuario distintos desde una dirección en 10 minutos |
+| Abuso del bloqueo | 3 cuentas protegidas en una hora, o una misma cuenta 2 veces en 24 horas |
+| Intentos que cuentan como bloqueo | El umbral de bloqueo del sitio; 10 si el sitio no bloquea |
+| Acceso nunca visto | Tras 5 inicios de sesión previos del usuario; para todos los usuarios |
+| Señales de IP en Automático: silenciado | Cuando la mitad o más de los usuarios con antigüedad (cuentas de más de 30 días, última semana) llegan desde las mismas 3 direcciones; se mide una vez al día y hacen falta al menos 20 usuarios para medir |
+| Direcciones IP de confianza | Hasta 500 líneas; IPv4 o IPv6; dirección suelta o rango CIDR |
+
+## Clasificación con IA (apagada de fábrica)
+| Elemento | Valor de fábrica |
+|---|---|
+| Llamadas al día | 200 (0 detiene el clasificador) |
+| Llamadas por ejecución de la tarea | 20; la tarea se ejecuta cada 10 minutos |
+| Puntuación desde la que se envía | 30 |
+| Días en que una cuenta nueva se envía siempre | 7 (0 envía solo por puntuación) |
+| Caracteres enviados | 2.000 (entre 200 y 20.000) |
+| Dominios enlazados que se envían | Hasta 10 |
+| Texto mínimo para enviarlo | 20 caracteres |
+| Mensajes privados | No se envían salvo ajuste expreso |
+| Confianza para sumar puntos | 80 % |
+
+## Comprobaciones de cuentas nuevas (apagadas de fábrica)
+| Elemento | Valor |
+|---|---|
+| Espera máxima de la consulta a Stop Forum Spam | 3 segundos |
+| Consultas a Stop Forum Spam en 24 horas | 2.000; por encima, «sin dato» |
+| Confianza para sumar puntos | 50 % |
+| Reintentos mientras Moodle no conoce la dirección del usuario | Hasta 5 comprobaciones por cuenta |
+| Respuesta del DNS sobre un dominio | Se guarda 24 horas |
+| Revisiones posteriores al alta | A las 24 y 48 horas; hasta 5 marcas, entre 1 y 720 horas; vacío las desactiva |
+| Tarea de revisión | Cada 10 minutos; cuentas que alcanzaron una marca hace más de un día sin haberse revisado (por ejemplo, tras un cron parado) ya no se revisan |
+
+## Revisión, acciones y cuarentena
+| Elemento | Valor de fábrica |
+|---|---|
+| Nivel de autonomía | 1. Avisar |
+| Acciones que se proponen (nivel 2) | Suspender la cuenta y Ocultar lo que ha publicado |
+| Acciones automáticas (nivel 3) | Ninguna |
+| Cuarentena de entradas de blog | Desactivada |
+| Cuarentena: días durante los que una cuenta es nueva | 7 (entre 1 y 365) |
+| Cuarentena: puntuación a partir de | 75; nunca por debajo del umbral de revisión |
+| Respuestas en debates ajenos que lista la acción de ocultar | Hasta 200 |
+| Publicaciones que muestra la ficha de un caso | Hasta 50 |
+| Nota de una etiqueta | Hasta 1.000 caracteres |
+| Muestra de auditoría | 20 cuentas recientes al azar no señaladas |
+
+## Purga y copias
+| Elemento | Valor |
+|---|---|
+| Quién puede | Ningún rol de fábrica; solo administradores del sitio, salvo que uno de ellos dé el permiso |
+| Condición | Caso con la etiqueta «Spam confirmado» |
+| Elementos por purga | Hasta 2.000 de cada tipo; si hay más, la pantalla lo avisa y se repite |
+| Purgas simultáneas de una cuenta | Una; la segunda recibe un aviso de que hay otra en marcha |
+| Conservación de la copia | 30 días; 0 la conserva hasta que alguien la elimine |
+| Copia de una cuenta ya borrada del sitio | 30 días como máximo, diga lo que diga el ajuste |
+| Qué recupera la restauración | Perfil y entradas de blog (como borrador). No recupera mensajes de foro ni privados |
+
+## Línea base de actividad
+| Elemento | Valor de fábrica |
+|---|---|
+| Alertas de anomalía | Activadas |
+| Qué días se parecen | Cada día de la semana por separado |
+| Desviaciones sobre lo normal para alertar | 3 (de 1 a 10) |
+| Mínimo de eventos para alertar | 10 |
+| Días de historial necesarios | 4 de ese tipo de día (cuatro semanas con cada día por separado) |
+| Semanas de historial utilizadas | 12 (de 4 a 104) |
+| Días de arranque de cursos | 0 (desactivado) |
+| Cálculo | Cada día, hacia las 2:00 (hora del servidor) |
+
+## Conservación
+| Dato | Plazo de fábrica |
+|---|---|
+| Variables, puntuaciones y análisis de publicaciones | 180 días sin cambios |
+| Diario de autenticación | 30 días |
+| Contadores horarios (sin datos personales) | 730 días |
+| Alertas | 180 días |
+| Casos resueltos y sus acciones | 730 días; los abiertos no se borran |
+| Casos etiquetados (sin identificadores) | Indefinidamente |
+| Copias del contenido eliminado | 30 días |
+| Borrado | Tarea diaria hacia las 3:00, también con el plugin desactivado |
+
+## Tareas programadas (horario de fábrica, hora del servidor)
+| Tarea | Frecuencia |
+|---|---|
+| Recalcular usuarios pendientes y recientes | Cada 15 minutos |
+| Volver a revisar las cuentas horas después del alta | Cada 10 minutos |
+| Agregar la actividad de la plataforma por horas | Cada 15 minutos |
+| Clasificar publicaciones con IA | Cada 10 minutos |
+| Detectar patrones de acceso | Cada 5 minutos |
+| Enviar avisos de cuentas de riesgo alto y alertas de plataforma | Cada 5 minutos |
+| Enviar el resumen diario de la cola de revisión | Cada día, sobre las 7:00 |
+| Calcular la actividad normal del sitio | Cada día, sobre las 2:00 |
+| Borrar los datos que han superado su plazo de conservación | Cada día, sobre las 3:00 |
+
+Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue en la siguiente.
+
+## Métricas, grupos y modelo
+| Elemento | Valor |
+|---|---|
+| Etiquetas para que las métricas dejen de advertir | 50 |
+| Etiquetas que se usan en las métricas | Hasta 10.000, las más recientes |
+| Grupos de cuentas | Hacen falta al menos 20 cuentas recientes; se analizan hasta 5.000 |
+| Informe Reincidentes | Hasta 200 filas; dos o más casos confirmados por rastro |
+| Archivo de modelo | Hasta 256 KB; árbol de hasta 8 niveles y 255 nodos |
+| Modelos guardados | Hasta 20 |
+| Regla del modelo | Grupo de al menos 5 casos con 70 % o más de spam |
+
+## Compatibilidad
+Moodle 4.5 LTS a 5.3. PHP 8.1 o posterior. PostgreSQL, MariaDB y MySQL (las pruebas se han hecho con PostgreSQL y MariaDB). Licencia GPL v3 o posterior. Sin dependencias externas.

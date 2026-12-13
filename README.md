@@ -24,6 +24,7 @@ Contienen documentación funcional, no código: no necesitan acceso a su Moodle 
 | AI Live Session (`mod_ailivesession`) | 1.0.3 | [ai-live-session-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/ai-live-session-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/J58N9JJybXxofoznCsvqro) |
 | Registro por email con retorno al curso (`auth_coursereturn`) | 1.1.2 | [coursereturn-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/coursereturn-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9) |
 | Pluginia Connect (`local_pluginiaconnect`) | 0.4.1-dev (alfa) | [pluginia-connect-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/pluginia-connect-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y) |
+| RSMAX Shield (`local_rsmaxshield`) | 0.1.0-dev (alfa) | [rsmax-shield-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/rsmax-shield-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/Ef1wQ2wGw9C6UeA1NTms2P) |
 
 Los enlaces de descarga no cambian: siempre bajan la última versión de la skill.
 
