@@ -43,6 +43,19 @@ Acción: configurar el proxy inverso en Moodle. No forzar «Siempre activadas» 
 Causa: mucha gente legítima tras una misma dirección.
 Acción: añadir esa dirección o rango a «Direcciones IP de confianza». Recordar que vale desde que se guarda: las alertas ya registradas no desaparecen.
 
+### No sé a qué cuentas se refiere una alerta, o qué hacer con ella
+Acción: en el panel, «Cuentas y qué hacer» abre la ficha de la alerta (hace falta el permiso de revisar la cola). Lista las cuentas y da los pasos con sus enlaces.
+En un rociado, mirar primero las cuentas marcadas en rojo (la dirección entró en ellas): forzar el cambio de contraseña o suspender desde la edición de la cuenta en Moodle, y después localizar la dirección en el registro del día para bloquearla.
+
+### La ficha de una alerta no lista cuentas, o faltan botones
+Causas de la lista vacía: los nombres probados no existen en el sitio; los registros de acceso de esa alerta ya pasaron su plazo de conservación; es una alerta de actividad inusual que no es de altas (son cifras del sitio).
+Causas de que falten botones: cada uno necesita su permiso de Moodle (ver registros, editar usuarios); las cuentas de administradores del sitio no llevan el botón de editar.
+Si falta el enlace «Cuentas y qué hacer»: la persona ve el panel pero no tiene el permiso de revisar la cola.
+
+### Los gráficos se ven sin colores ni formato tras actualizar
+Causa: la hoja de estilos del plugin es nueva desde la versión interna 2026121310 y Moodle sirve la anterior desde su caché.
+Acción: purgar las cachés de Moodle.
+
 ### Sigue habiendo alertas de un rango añadido a las IP de confianza
 Causas: el cambio no afecta a lo ya registrado; rango mal escrito; el tráfico sale por otra dirección.
 Comprobar: el rango con el probador del manual; la hora de las alertas frente a la del cambio.

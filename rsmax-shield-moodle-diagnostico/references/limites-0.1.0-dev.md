@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121308) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121310) el 13-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -146,6 +146,17 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Borrar los datos que han superado su plazo de conservación | Cada día, sobre las 3:00 |
 
 Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue en la siguiente.
+
+## Panel, fichas de alerta y gráficos
+| Elemento | Valor |
+|---|---|
+| Alertas en la tabla del panel | Las 25 más recientes |
+| Gráfico de alertas de cada día | Últimos 14 días |
+| Cuentas listadas en la ficha de una alerta | Hasta 50; la ficha dice cuántas quedan fuera |
+| De dónde salen las cuentas de una ficha | De los registros de acceso, que se conservan 30 días de fábrica; pasado ese plazo la ficha lo avisa y no lista cuentas |
+| Periodos de la línea base | 2, 7, 14 o 30 días |
+| Cifras sobre los puntos del gráfico de un contador | Las 3 horas peores; el resto, con el puntero o en la tabla |
+| Curva de métricas | Un punto cada 5 puntos de umbral, de 0 a 100 |
 
 ## Métricas, grupos y modelo
 | Elemento | Valor |

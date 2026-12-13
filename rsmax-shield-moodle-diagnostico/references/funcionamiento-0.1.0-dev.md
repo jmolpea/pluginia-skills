@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121308), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121310), revisada el 13-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.
@@ -112,17 +112,30 @@ Al confirmar un caso como spam se guardan dos rastros: la huella de la direcció
 El informe Reincidentes lista las huellas y los dominios que aparecen en dos o más casos confirmados. Una regla da puntos a una cuenta nueva que comparte uno.
 Nunca cuentan: los grandes proveedores de correo (el plugin conoce unos cincuenta), los dominios compartidos que indique el sitio, las IP de confianza y las cuentas creadas por el personal.
 
+### La ficha de una alerta
+Quien puede revisar la cola ve en el panel, en cada alerta, el enlace «Cuentas y qué hacer». La ficha dice a qué cuentas se refiere la alerta y dónde actuar; abrirla no cambia nada y queda anotada en el registro de Moodle.
+- Rociado de contraseñas: las cuentas existentes que esa dirección intentó, de más a menos intentos, con sus accesos fallidos y si son de personal. Marca en rojo las cuentas en las que la misma dirección entró después: su contraseña puede estar comprometida.
+- Abuso del bloqueo: las cuentas de personal que recibieron fallos suficientes para quedar bloqueadas.
+- Acceso nunca visto: la cuenta que entró.
+- Pico de altas: las cuentas creadas en esa hora que esperan en la cola, de más a menos puntuación, con enlace a su caso. Los demás picos son cifras del sitio y no listan cuentas.
+Junto a cada cuenta hay botones a su caso (si lo tiene), a la edición de la cuenta en Moodle (para suspenderla o forzar el cambio de contraseña) y a su actividad de ese día en el registro de Moodle. Cada botón solo aparece si la persona tiene el permiso de Moodle para esa página. Debajo, una lista «Qué puede hacer» con enlaces al registro del día, al bloqueador de IP, al informe de seguridad, a la cola o a la línea base.
+La ficha nunca muestra direcciones IP (el plugin solo guarda huellas): la dirección se busca en el registro de Moodle. No suspende ni cambia contraseñas por sí misma: lleva a la página de Moodle donde se hace.
+
 ## 18. Línea base de actividad
 El plugin aprende cuánta actividad es normal para cada tipo de día y hora (inicios de sesión, intentos fallidos, altas, mensajes de foro, entradas de blog y mensajes) y genera una alerta de «Actividad inusual» cuando una hora queda muy por encima (de fábrica, más de 3 desviaciones y al menos 10 eventos).
 Necesita historial: con los valores de fábrica, cuatro días de cada tipo, es decir, cuatro semanas. Durante el primer mes no hay alertas de anomalía.
 Se puede decir qué días se parecen (cada día por separado, laborables y fin de semana, o grupos propios) y dar perfil propio a los días en que arrancan muchos cursos.
+La página Línea base de actividad tiene dos bloques. «Dónde mirar» lista todos los contadores en el periodo elegido (2, 7, 14 o 30 días) con una línea pequeña, un punto rojo en cada hora por encima de su nivel de alerta y cuántas son. Debajo, el contador elegido: lo observado en azul sobre una banda gris que es el rango normal hasta el nivel de alerta, lo habitual como línea gris fina, puntos rojos en las horas por encima y una frase que resume lo que se ve. Al pasar el puntero por una hora aparecen sus cifras, y «Ver las cifras en una tabla» las enseña todas. Sin historial suficiente solo se dibuja lo observado y la página lo dice.
+
+### El panel
+Arriba, cuatro cifras: casos abiertos, de riesgo alto, acciones pendientes de decisión y alertas de los últimos 7 días, esta última con la comparación con los 7 días anteriores. Debajo, dos gráficos: las alertas de cada día de los últimos 14, partidas por gravedad (rojo alta, ámbar media, gris baja), y los casos abiertos por tramos de 10 puntos de puntuación, con el umbral de revisión y el de riesgo alto marcados. Después, la tabla de las últimas alertas. Los gráficos se dibujan en el servidor, sin JavaScript; si tras actualizar se ven sin formato, hay que purgar las cachés de Moodle.
 
 ## 19. Avisos
 Por la mensajería de Moodle, a quienes pueden revisar la cola (o a las personas elegidas): cuentas de riesgo alto, alertas de plataforma y un resumen diario hacia las 7:00. Cada persona puede desactivar cada aviso en sus preferencias. Los avisos llevan cifras y un enlace, nunca datos personales.
 Opcionalmente, un webhook https recibe con cada aviso un JSON breve (tipo, nivel, recuento y dirección de la cola), firmado si se indica un secreto.
 
 ## 20. Medir el detector y modelo entrenado
-Métricas del detector vuelve a puntuar las copias guardadas con las etiquetas, con las reglas tal como están ahora, y muestra matriz de aciertos y errores, precisión, recall, falsos positivos, F1 y un gráfico por umbral. Por debajo de 50 etiquetas lo advierte.
+Métricas del detector vuelve a puntuar las copias guardadas con las etiquetas, con las reglas tal como están ahora, y muestra precisión, recall, falsos positivos y F1, dos barras con aciertos (verde) y fallos (rojo) entre las cuentas etiquetadas como spam y como legítimas, la matriz de aciertos y errores y un gráfico con el recall y los falsos positivos de cada umbral, con el umbral en uso marcado. Por debajo de 50 etiquetas lo advierte.
 «Añadir 20 cuentas a la cola como muestra de auditoría» trae cuentas recientes al azar que el detector no señaló; sin ellas, el recall parece mejor de lo que es.
 Opcionalmente, con unos cientos de casos etiquetados se puede entrenar fuera de Moodle un pequeño árbol de decisión y cargarlo. El plugin valida el archivo contra un formato cerrado y no ejecuta nada de él. En uso, es una regla más (30 puntos) que suma cuando la cuenta cae en un grupo con al menos 5 casos y un 70 % o más de spam. Nunca sustituye a las reglas ni actúa solo.
 
