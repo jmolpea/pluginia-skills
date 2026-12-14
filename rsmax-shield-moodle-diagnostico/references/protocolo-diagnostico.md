@@ -191,6 +191,14 @@ Comprobar: última ejecución de la tarea de recálculo; el registro de cambios 
 Causas: el gráfico cuenta todas las cuentas con puntuación y el diagrama solo las recientes; las cuentas con puntuación 0 no se dibujan; la cola solo tiene las cuentas que ya se han vuelto a puntuar y cuyo caso sigue abierto.
 Acción: mirar la línea bajo el título y «Ver como tabla»; no tratar la diferencia como un error.
 
+### Resumen, Rendimiento del detector o Cuentas tardan unos segundos al abrirlos
+Causas: se cambió una regla, se cargó o retiró un modelo entrenado o se purgaron las cachés, y hay miles de casos etiquetados: la primera visita vuelve a puntuarlos todos (unos 3 s con 10.000).
+Acción: volver a abrir la página; si sigue tardando en cada visita, anotar cuántos casos etiquetados hay y si la caché de aplicación del sitio funciona.
+
+### La pestaña Accesos tarda varios segundos a 30 o 90 días
+Causas: base de datos MariaDB o MySQL con un diario de accesos grande; la consulta de orígenes recorre todos los inicios de sesión del periodo. Es un límite conocido de esta versión.
+Acción: usar 24 horas o 7 días; anotar el motor de base de datos y cuántos inicios de sesión al día tiene el sitio.
+
 ### El modelo entrenado no se puede cargar o no suma
 Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.
 Comprobar: que la huella que muestra la página es la que imprimió el entrenamiento.

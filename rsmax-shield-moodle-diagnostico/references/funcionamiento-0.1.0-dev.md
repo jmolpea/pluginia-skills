@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121317), revisada el 14-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121318), revisada el 14-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.
@@ -164,7 +164,7 @@ Estados de un gráfico de actividad: «Cargando las cifras»; «Todavía no se h
 Nada de lo que recibe el navegador para estos gráficos lleva direcciones ni sus huellas, y el nombre de una cuenta (en una alerta o en «Hora elegida») solo llega a quien puede revisar la cola. Si tras actualizar la página se ve sin formato o un gráfico no carga, hay que purgar las cachés de Moodle.
 
 ### La página de Cuentas (grupos de cuentas)
-Grupos de cuentas (pestaña Cuentas) es nueva desde la versión interna 2026121317. La ve quien tiene el permiso de ver el panel. Tiene dos gráficos, la ficha de una cuenta y dos tablas.
+Grupos de cuentas (pestaña Cuentas) es nueva desde la versión interna 2026121318. La ve quien tiene el permiso de ver el panel. Tiene dos gráficos, la ficha de una cuenta y dos tablas.
 - Agrupar: «Agrupar ahora las cuentas recientes» lanza el cálculo en segundo plano; no se repite solo. Reparte las cuentas creadas en los últimos días en grupos que se comportan de forma parecida, sin usar la puntuación. El resultado se guarda temporalmente: se sustituye en cada análisis y se pierde si se purgan las cachés del sitio («Todavía no hay resultado»).
 - El diagrama: un punto por cuenta reciente sobre dos variables que se eligen arriba («Eje horizontal», «Eje vertical», «Aplicar»). Los tres grupos con mayor puntuación media llevan color y forma propios (círculo, cuadrado, rombo); el resto son puntos grises. Una marca más grande son varias cuentas de un grupo con los mismos dos valores. Los ejes crecen por magnitudes. El título nombra el grupo que reúne más cuentas por encima del umbral de revisión. Pulsar un grupo en la leyenda lo destaca.
 - Elegir cuentas: con «Seleccionar con lazo» activado se arrastra una línea alrededor de los puntos (con Mayús se suman a los ya elegidos); sin ratón, «Ver como tabla» ofrece una casilla por fila. En pantalla táctil el lazo empieza apagado. «Enviar a la cola» abre un caso por cada cuenta elegida que no tenga uno y dice cuántos abrió, cuántas ya estaban y cuántas no se enviaron. No hace nada más con las cuentas. Con más de 50 pide confirmación.

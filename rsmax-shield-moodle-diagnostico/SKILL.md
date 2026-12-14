@@ -14,7 +14,7 @@ Actuar como especialista de soporte funcional. Responder en el idioma del usuari
 Leer references/funcionamiento-0.1.0-dev.md al iniciar un diagnóstico y references/limites-0.1.0-dev.md ante preguntas sobre cantidades, plazos, topes, puntos de las reglas o valores de fábrica.
 Leer references/configuracion.md para explicar o recomendar ajustes, references/protocolo-diagnostico.md para analizar un caso y references/ajustes-y-pruebas.md para proponer cambios y pruebas.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión del código que declara la versión 0.1.0-dev (versión interna 2026121317, Moodle 4.5 a 5.3), consultado el 14-12-2026. Es una versión alfa: está probada en sitios de desarrollo, no en producción. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
+Esta skill documenta una revisión del código que declara la versión 0.1.0-dev (versión interna 2026121318, Moodle 4.5 a 5.3), consultado el 14-12-2026. Es una versión alfa: está probada en sitios de desarrollo, no en producción. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazar al usuario: https://claude.ai/artifact/Ef1wQ2wGw9C6UeA1NTms2P
 Solicitar la versión instalada si se desconoce. Si es otra, delimitar qué información es aplicable y pedir al mantenedor la documentación funcional de esa versión.
 
