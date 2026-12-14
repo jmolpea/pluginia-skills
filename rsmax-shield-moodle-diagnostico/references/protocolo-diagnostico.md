@@ -196,8 +196,8 @@ Causas: se cambió una regla, se cargó o retiró un modelo entrenado o se purga
 Acción: volver a abrir la página; si sigue tardando en cada visita, anotar cuántos casos etiquetados hay y si la caché de aplicación del sitio funciona.
 
 ### La pestaña Accesos tarda varios segundos a 30 o 90 días
-Causas: base de datos MariaDB o MySQL con un diario de accesos grande; la consulta de orígenes recorre todos los inicios de sesión del periodo. Es un límite conocido de esta versión.
-Acción: usar 24 horas o 7 días; anotar el motor de base de datos y cuántos inicios de sesión al día tiene el sitio.
+Causas: una versión anterior a la 1.0.0-beta con MariaDB o MySQL y un diario de accesos grande (la consulta recorría todos los inicios de sesión del periodo); desde la 1.0.0-beta la actualización añade lo que lo evita.
+Acción: comprobar la versión instalada y que la actualización terminó; si ya es la 1.0.0-beta, anotar el motor de base de datos y cuántos inicios de sesión al día tiene el sitio.
 
 ### El modelo entrenado no se puede cargar o no suma
 Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.

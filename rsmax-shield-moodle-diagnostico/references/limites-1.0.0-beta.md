@@ -1,6 +1,6 @@
-# Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
+# Límites y valores de fábrica: RSMAX Shield 1.0.0-beta
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121318) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 1.0.0-beta (versión interna 2026121319) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -207,7 +207,7 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Regla del modelo | Grupo de al menos 5 casos con 70 % o más de spam |
 | Casos etiquetados que se vuelven a puntuar en Resumen, Rendimiento y Cuentas | Los 10.000 más recientes; la puntuación de cada uno se guarda en caché hasta que cambian las reglas o se purgan las cachés |
 | Tiempo medido con 200.000 cuentas y 10.000 casos etiquetados (equipo de desarrollo) | Cada gráfico del panel, menos de medio segundo en el servidor; la primera vista tras cambiar las reglas o purgar cachés, unos 3 s |
-| Pestaña Accesos con MariaDB o MySQL y un diario grande | Con 430.000 entradas en 30 días: unos 3 s a 30 y 90 días, 1 s a 7 días; con PostgreSQL, menos de 0,3 s |
+| Pestaña Accesos con un diario grande | Con 430.000 entradas en 30 días: menos de 0,4 s a 90 días en MariaDB y PostgreSQL (desde la versión interna 2026121319; antes, unos 3 s en MariaDB y MySQL) |
 
 ## Compatibilidad
 Moodle 4.5 LTS a 5.3. PHP 8.1 o posterior. PostgreSQL, MariaDB y MySQL (las pruebas se han hecho con PostgreSQL y MariaDB). Licencia GPL v3 o posterior. Sin dependencias externas.
