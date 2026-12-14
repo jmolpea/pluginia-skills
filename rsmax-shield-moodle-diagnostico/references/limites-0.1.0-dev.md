@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121315) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121316) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -176,13 +176,20 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Duración dibujada de una prueba masiva de contraseñas | Del primer intento que contó su alerta a la última vez que empeoró; un día como mucho |
 | Duración dibujada de un bloqueo de cuentas protegidas | Ninguna: una marca en el momento en que se detectó |
 | Permisos para abrir una alerta desde Accesos | Ver el panel y revisar la cola, los dos |
-| Curva de métricas | Un punto cada 5 puntos de umbral, de 0 a 100 |
 
 ## Métricas, grupos y modelo
 | Elemento | Valor |
 |---|---|
 | Etiquetas para que las métricas dejen de advertir | 50 |
 | Etiquetas que se usan en las métricas | Hasta 10.000, las más recientes |
+| Curvas de métricas | Todos los umbrales de 0 a 100; los que dan las mismas cifras se enseñan como un solo punto |
+| Curvas en gris | Con menos de 50 casos etiquetados |
+| Curva ROC | Necesita cuentas etiquetadas como spam y como legítimas |
+| Evolución semanal de las métricas | 12, 26 o 52 semanas; 12 de entrada |
+| Semana de la evolución | Empieza a medianoche en la zona horaria del sitio, el primer día de la semana de su calendario (lunes si no se configuró otro) |
+| Intervalo dibujado en la evolución | Confianza del 95 % |
+| Resumen del título de la evolución | Las cuatro últimas semanas juntas |
+| Puntuación usada en la evolución | La que tenía el caso al etiquetarlo, frente al umbral en uso ahora |
 | Grupos de cuentas | Hacen falta al menos 20 cuentas recientes; se analizan hasta 5.000 |
 | Informe Reincidentes | Hasta 200 filas; dos o más casos confirmados por rastro |
 | Archivo de modelo | Hasta 256 KB; árbol de hasta 8 niveles y 255 nodos |

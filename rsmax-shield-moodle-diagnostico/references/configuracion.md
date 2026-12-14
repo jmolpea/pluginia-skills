@@ -109,7 +109,7 @@ Página propia. Cada regla tiene sus puntos (0 la desactiva; negativos en las se
 ## Permisos (contexto del sistema)
 | Permiso (nombre en pantalla) | Para qué | De fábrica |
 |---|---|---|
-| Ver el panel de RSMAX Shield | Panel, línea base, métricas, grupos y reincidentes | Gestor |
+| Ver el panel de RSMAX Shield | Panel, línea base, métricas, grupos, reincidentes y accesos | Gestor |
 | Revisar la cola de RSMAX Shield | Ver la cola y las fichas, etiquetar, cerrar y reabrir casos; recibir avisos; abrir la ficha de una alerta y marcar alertas como vistas | Gestor |
 | Actuar sobre cuentas desde RSMAX Shield | Ejecutar, aprobar, rechazar y deshacer acciones | Gestor |
 | Configurar RSMAX Shield | Ajustes y reglas; cargar un modelo y decidir si se usa | Gestor |

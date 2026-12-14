@@ -1,6 +1,6 @@
 # Cómo funciona RSMAX Shield 0.1.0-dev
 
-Descripción funcional de la versión 0.1.0-dev (versión interna 2026121315), revisada el 14-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
+Descripción funcional de la versión 0.1.0-dev (versión interna 2026121316), revisada el 14-12-2026. Versión alfa: probada en sitios de desarrollo con Moodle 4.5 y 5.3, PostgreSQL y MariaDB; no ha funcionado todavía en un sitio de producción.
 
 ## 1. Qué es y qué no es
 Una segunda capa de seguridad dentro de Moodle. Mira lo que hacen las cuentas después de crearse y lo que publican, para encontrar pronto cuentas falsas y de spam; vigila la actividad de toda la plataforma para notar anomalías; y propone acciones que una persona aprueba tras leer las evidencias.
@@ -168,8 +168,16 @@ Por la mensajería de Moodle, a quienes pueden revisar la cola (o a las personas
 Opcionalmente, un webhook https recibe con cada aviso un JSON breve (tipo, nivel, recuento y dirección de la cola), firmado si se indica un secreto.
 
 ## 20. Medir el detector y modelo entrenado
-Métricas del detector vuelve a puntuar las copias guardadas con las etiquetas, con las reglas tal como están ahora, y muestra precisión, recall, falsos positivos y F1, dos barras con aciertos (verde) y fallos (rojo) entre las cuentas etiquetadas como spam y como legítimas, la matriz de aciertos y errores y un gráfico con el recall y los falsos positivos de cada umbral, con el umbral en uso marcado. Por debajo de 50 etiquetas lo advierte.
-«Añadir 20 cuentas a la cola como muestra de auditoría» trae cuentas recientes al azar que el detector no señaló; sin ellas, el recall parece mejor de lo que es.
+Métricas del detector (pestaña Rendimiento del detector) es nueva desde la versión interna 2026121316. La ve quien tiene el permiso de ver el panel y no nombra cuentas: enseña recuentos y porcentajes. Tiene:
+- Cuatro cifras: recall, falsos positivos, precisión y F1, con el número de casos etiquetados, cuántos vienen de la muestra de auditoría y el umbral de revisión en uso.
+- La matriz de aciertos y fallos: spam señalado, spam sin señalar, legítimas señaladas por error y legítimas dejadas en paz. Cada casilla lleva su cifra y su parte del total; cuanto más oscura, más casos; ✓ es acierto y ✗ fallo. El título dice dónde falla el detector.
+- «Precisión y recall para cada umbral»: la curva principal. Cada punto es un umbral de revisión; el umbral en uso está marcado con su número y el título dice qué parte del spam señala y qué parte de lo señalado es spam. Con el puntero, el teclado o la tabla se leen las cifras de cualquier otro umbral y cuántas cuentas señalaría.
+- «Curva ROC», más pequeña, con la diagonal de señalar al azar y el AUC en el título. Con muchas más cuentas legítimas que spam sale optimista: para decidir el umbral manda la curva principal.
+- «Precisión y recall semana a semana», de las últimas 12, 26 o 52 semanas: una fila por cifra, un punto por semana y, detrás de cada punto, una barra con el intervalo de confianza del 95 %. Con pocos casos en una semana la barra es alta y la cifra dice poco. Una semana sin punto no es un cero: no se señaló ninguna cuenta etiquetada (sin precisión) o no se etiquetó spam (sin recall). El título resume las cuatro últimas semanas juntas.
+Hay dos lecturas distintas, y la página lo explica al pie. Las cuatro cifras, la matriz y las dos curvas vuelven a puntuar las copias guardadas con las etiquetas, con las reglas tal como están ahora: cambian en cuanto cambia un peso o un umbral. El gráfico semanal usa la puntuación que tenía cada caso cuando se etiquetó, frente al umbral en uso ahora; no guarda el umbral de cada semana, así que al mover el umbral cambia toda la serie.
+Por debajo de 50 etiquetas la página lo advierte y las dos curvas se dibujan en gris. Sin etiquetas solo enseña el aviso y la muestra de auditoría. La curva ROC necesita cuentas etiquetadas de las dos clases; la curva principal, al menos una etiquetada como spam.
+Cada gráfico ofrece sus cifras como tabla y como CSV, y el dibujo como PNG.
+«Añadir 20 cuentas a la cola como muestra de auditoría» trae cuentas recientes al azar que el detector no señaló; sin ellas, el recall parece mejor de lo que es. El botón lo ve quien tiene el permiso de revisar la cola.
 Opcionalmente, con unos cientos de casos etiquetados se puede entrenar fuera de Moodle un pequeño árbol de decisión y cargarlo. El plugin valida el archivo contra un formato cerrado y no ejecuta nada de él. En uso, es una regla más (30 puntos) que suma cuando la cuenta cae en un grupo con al menos 5 casos y un 70 % o más de spam. Nunca sustituye a las reglas ni actúa solo.
 
 ## 21. Comprobaciones de seguridad

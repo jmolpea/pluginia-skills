@@ -156,8 +156,20 @@ Previsto: no se eliminan los debates y respuestas a los que contestaron otras pe
 Causas: falta historial (cuatro semanas con los valores de fábrica); ajuste desactivado; horas con menos de 10 eventos; el pico no supera 3 desviaciones.
 
 ### Métricas con pocas etiquetas o recall «demasiado bueno»
-Causas: menos de 50 casos etiquetados; solo se etiqueta lo que el detector señala.
+Causas: menos de 50 casos etiquetados (las curvas salen en gris); solo se etiqueta lo que el detector señala.
 Acción: etiquetar más y pedir muestras de auditoría.
+
+### El gráfico semanal de métricas no coincide con las cifras de arriba, o cambia entero
+Causas: son dos lecturas distintas. Las cifras, la matriz y las curvas vuelven a puntuar cada caso con las reglas de ahora; el gráfico semanal usa la puntuación que tenía cada caso al etiquetarlo. Si se cambiaron pesos, difieren. Al mover el umbral de revisión cambia toda la serie semanal, también las semanas pasadas, porque siempre compara con el umbral en uso ahora.
+Acción: explicar la diferencia; para valorar un cambio de pesos, mirar la matriz y las curvas; para ver la tendencia, el gráfico semanal sin tocar el umbral entre una lectura y otra.
+
+### Semanas sin punto o con una barra muy alta en el gráfico semanal
+Causas: semana sin casos etiquetados, sin ninguna cuenta etiquetada señalada (no hay precisión) o sin spam etiquetado (no hay recall); pocos casos en la semana (barra alta: la cifra dice poco).
+Acción: mirar en la tabla del gráfico cuántos casos hubo cada semana; no concluir que el detector empeora por una semana con pocos casos.
+
+### La curva ROC o la curva principal dicen que no se pueden dibujar
+Causas: solo hay etiquetas de una clase (la ROC necesita spam y legítimas; la principal, al menos una cuenta etiquetada como spam).
+Acción: pedir una muestra de auditoría y etiquetarla.
 
 ### El modelo entrenado no se puede cargar o no suma
 Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.

@@ -75,3 +75,10 @@ Esperado: explicar que el plugin no guarda direcciones y enseña un código cort
 
 24. «Accesos dice que un origen concentra el 90 % de los inicios fallidos. ¿Nos están atacando?»
 Esperado: no afirmarlo. Preguntar si el origen lleva «de confianza», si aparece el aviso de que la dirección no identifica al visitante, cuántos nombres de usuario distintos probó y si hay alerta de prueba masiva de contraseñas; mencionar la red propia y el proxy como causas habituales.
+
+25. «El gráfico semanal de métricas dice recall 33 % una semana y las cifras de arriba dicen 90 %. ¿Cuál es la buena?»
+Esperado: explicar que son dos lecturas (reglas de ahora frente a la puntuación de cuando se etiquetó) y que una semana sola son pocos casos; preguntar cuántos casos tuvo esa semana y cómo de alta es su barra; no afirmar que el detector haya empeorado.
+
+26. «He subido el umbral de revisión y ha cambiado todo el histórico semanal.»
+Esperado: es lo previsto: el gráfico semanal compara siempre con el umbral en uso ahora y no guarda el de cada semana. No tratarlo como un error ni prometer que se pueda ver el histórico con el umbral antiguo.
+
