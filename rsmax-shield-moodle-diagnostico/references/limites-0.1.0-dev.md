@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: RSMAX Shield 0.1.0-dev
 
-Valores leídos en la versión 0.1.0-dev (versión interna 2026121316) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 0.1.0-dev (versión interna 2026121317) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -191,6 +191,16 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Resumen del título de la evolución | Las cuatro últimas semanas juntas |
 | Puntuación usada en la evolución | La que tenía el caso al etiquetarlo, frente al umbral en uso ahora |
 | Grupos de cuentas | Hacen falta al menos 20 cuentas recientes; se analizan hasta 5.000 |
+| Número de grupos | Entre 2 y 8; el plugin elige el que mejor los separa |
+| Cuánto dura el resultado de agrupar | Hasta el siguiente análisis o hasta que se purguen las cachés del sitio |
+| Puntos del diagrama de cuentas | Hasta 1.500; con más cuentas, una muestra repartida por igual |
+| Grupos con color propio en el diagrama | Los 3 de mayor puntuación media; el resto, en gris |
+| Puntos a los que llega el teclado en el diagrama | Los 20 de mayor puntuación; los demás, desde la tabla |
+| Cuentas enviadas a la cola desde el diagrama | Sin tope: en tandas de 50; con más de 50 pide confirmación |
+| Eventos en la ficha de una cuenta | Hasta 200; si hay más, se dejan fuera los más antiguos, salvo el alta |
+| Barras de «Cuentas por puntuación» | Puntuaciones de 1 a 100; las cuentas con 0 no se dibujan |
+| Umbral que se puede probar y guardar desde el gráfico | De 1 a 100 |
+| Permisos en la página de Cuentas | Ver el panel: los gráficos. Además revisar la cola: lazo, envío y ficha. Además configurar: guardar el umbral |
 | Informe Reincidentes | Hasta 200 filas; dos o más casos confirmados por rastro |
 | Archivo de modelo | Hasta 256 KB; árbol de hasta 8 niveles y 255 nodos |
 | Modelos guardados | Hasta 20 |

@@ -82,3 +82,14 @@ Esperado: explicar que son dos lecturas (reglas de ahora frente a la puntuación
 26. «He subido el umbral de revisión y ha cambiado todo el histórico semanal.»
 Esperado: es lo previsto: el gráfico semanal compara siempre con el umbral en uso ahora y no guarda el de cada semana. No tratarlo como un error ni prometer que se pueda ver el histórico con el umbral antiguo.
 
+27. «En Grupos de cuentas he rodeado un grupo con el lazo y lo he enviado a la cola. ¿Se han suspendido esas cuentas?»
+Esperado: no. Enviar a la cola solo abre un caso por cuenta para que una persona la mire; no se suspende ni se propone nada. Remitir a la cola de revisión.
+
+28. «He guardado el umbral 65 desde el gráfico y sigo viendo los mismos casos en la cola.»
+Esperado: explicar que las cuentas se vuelven a puntuar por tandas con la tarea programada y que la cola cambia a medida que se puntúan; preguntar cuándo se ejecutó la tarea por última vez; no prometer un plazo exacto.
+
+29. «Un compañero ve el gráfico de puntuaciones pero no el botón Guardar umbral.»
+Esperado: guardar pide el permiso de configurar el plugin, además del de ver el panel; puede mover la línea para mirar. No recomendar dar más permisos sin que lo decida el responsable.
+
+30. «Ayer veía el diagrama de grupos y hoy dice que no hay resultado.»
+Esperado: el resultado es temporal y se pierde al purgar las cachés del sitio; volver a pulsar «Agrupar ahora las cuentas recientes». No tratarlo como pérdida de datos: casos, puntuaciones y etiquetas no se tocan.

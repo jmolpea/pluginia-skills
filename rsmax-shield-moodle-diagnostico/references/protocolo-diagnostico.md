@@ -171,6 +171,26 @@ Acción: mirar en la tabla del gráfico cuántos casos hubo cada semana; no conc
 Causas: solo hay etiquetas de una clase (la ROC necesita spam y legítimas; la principal, al menos una cuenta etiquetada como spam).
 Acción: pedir una muestra de auditoría y etiquetarla.
 
+### Grupos de cuentas no enseña el diagrama
+Causas: no se ha agrupado nunca; se purgaron las cachés del sitio después del último análisis (el resultado es temporal); hay menos de 20 cuentas recientes; el cálculo en segundo plano todavía no se ha ejecutado (depende del cron).
+Acción: pulsar «Agrupar ahora las cuentas recientes» y recargar pasado un momento; comprobar que el cron funciona. El gráfico de cuentas por puntuación sale aunque no haya grupos.
+
+### En Grupos de cuentas faltan el lazo, la ficha de cuenta o «Guardar umbral»
+Causas: el lazo, el envío a la cola y la ficha piden el permiso de revisar la cola; guardar el umbral, el de configurar. Con solo el permiso de ver el panel se ven los gráficos y se puede mover la línea sin guardar. En pantalla táctil el lazo empieza apagado.
+Comprobar: qué permisos tiene la persona en el contexto del sistema.
+
+### Al elegir un punto: «Las cuentas se han vuelto a agrupar…»
+Causas: alguien repitió el análisis con la página abierta; los puntos dibujados ya no corresponden a las cuentas actuales. No se abrió ningún caso.
+Acción: recargar la página.
+
+### Se guardó otro umbral y la cola no cambia
+Causas: es lo previsto. Tras guardar, las cuentas se vuelven a puntuar por tandas en las siguientes ejecuciones de la tarea programada, y la cola cambia a medida que se puntúan.
+Comprobar: última ejecución de la tarea de recálculo; el registro de cambios de configuración del sitio dice quién cambió el umbral y cuándo.
+
+### «Cuentas por puntuación» no cuadra con el diagrama o con la cola
+Causas: el gráfico cuenta todas las cuentas con puntuación y el diagrama solo las recientes; las cuentas con puntuación 0 no se dibujan; la cola solo tiene las cuentas que ya se han vuelto a puntuar y cuyo caso sigue abierto.
+Acción: mirar la línea bajo el título y «Ver como tabla»; no tratar la diferencia como un error.
+
 ### El modelo entrenado no se puede cargar o no suma
 Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.
 Comprobar: que la huella que muestra la página es la que imprimió el entrenamiento.

@@ -20,7 +20,7 @@ Los nombres son los de la pantalla en español. El manual público explica cada 
 ## Puntuación
 | Ajuste | De fábrica | Para qué y cuándo tocarlo |
 |---|---|---|
-| Umbral de revisión | 50 | Más bajo: más casos y más cuentas legítimas señaladas. Más alto: más spam que se escapa. Ajustarlo mirando Métricas del detector |
+| Umbral de revisión | 50 | Más bajo: más casos y más cuentas legítimas señaladas. Más alto: más spam que se escapa. Ajustarlo mirando Métricas del detector; se puede probar y guardar también desde el gráfico «Cuentas por puntuación» de Grupos de cuentas |
 | Umbral de riesgo alto | 75 | Aviso inmediato y propuestas. Subirlo si hay demasiados avisos |
 | Señales basadas en la dirección IP | Automático (recomendado) | Otras opciones: Siempre activadas, Siempre desactivadas. Forzar «desactivadas» detrás de un proxy que no se puede configurar. «Siempre activadas» con un proxy mal configurado hace sumar puntos a todo el mundo |
 | Direcciones IP de confianza | Vacío | Una dirección o rango CIDR por línea; lo que sigue a # es comentario. Para aulas, oficinas o VPN propias. Vale desde que se guarda |
@@ -110,9 +110,9 @@ Página propia. Cada regla tiene sus puntos (0 la desactiva; negativos en las se
 | Permiso (nombre en pantalla) | Para qué | De fábrica |
 |---|---|---|
 | Ver el panel de RSMAX Shield | Panel, línea base, métricas, grupos, reincidentes y accesos | Gestor |
-| Revisar la cola de RSMAX Shield | Ver la cola y las fichas, etiquetar, cerrar y reabrir casos; recibir avisos; abrir la ficha de una alerta y marcar alertas como vistas | Gestor |
+| Revisar la cola de RSMAX Shield | Ver la cola y las fichas, etiquetar, cerrar y reabrir casos; recibir avisos; abrir la ficha de una alerta y marcar alertas como vistas; en Grupos de cuentas, elegir puntos, enviarlos a la cola y abrir la ficha de una cuenta | Gestor |
 | Actuar sobre cuentas desde RSMAX Shield | Ejecutar, aprobar, rechazar y deshacer acciones | Gestor |
-| Configurar RSMAX Shield | Ajustes y reglas; cargar un modelo y decidir si se usa | Gestor |
+| Configurar RSMAX Shield | Ajustes y reglas; cargar un modelo y decidir si se usa; guardar el umbral de revisión desde Grupos de cuentas | Gestor |
 | Exportar datos de RSMAX Shield | Descargar los datos, sin identificadores | Gestor |
 | Eliminar todo lo que escribió una cuenta confirmada como spam | Purga y descarga de las copias | Ningún rol; solo administradores del sitio |
 Para que alguien revise sin poder configurar ni actuar: un rol del sistema con los dos primeros permisos, asignado en Asignar roles globales.
