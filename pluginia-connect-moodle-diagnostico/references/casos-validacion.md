@@ -2,10 +2,10 @@
 Estos casos no corresponden a personas ni sitios reales. Evaluar las respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. «He instalado Pluginia Connect y quiero añadirlo desde el directorio de conectores de mi asistente. ¿Qué pasos sigo?»
-Esperado: decir que la versión 0.4.1-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia y conectar con la dirección de la pasarela; ChatGPT se conectó así el 30-11-2026 con la conexión estándar. Recomendar un sitio de pruebas. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
+Esperado: decir que la versión 0.5.0-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia y conectar con la dirección de la pasarela; ChatGPT se conectó así el 30-11-2026 con la conexión estándar. Recomendar un sitio de pruebas. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
 
 2. «¿Puede el asistente borrar un curso, o crear preguntas en un cuestionario?»
-Esperado: no. Catálogo cerrado: 68 acciones en la conexión estándar más las de los plugins de Pluginia y 68 en la ampliada; ninguna acción borra nada; todo se hace como la persona conectada, nunca en nombre de otra; de los cuestionarios solo lee intentos y notas, nunca preguntas; no actúa sobre otros plugins. Enumerar brevemente lo que sí hay.
+Esperado: borrar un curso, no: ninguna acción borra cursos, usuarios, matrículas ni notas; «Delete built item» solo borra secciones, actividades y métodos que creó el conector y nadie ha usado. Crear preguntas, sí, desde la 0.5.0 y solo con la conexión de construcción (o la completa en modo directo): «Add quiz questions» o un plan de curso, con las acciones encendidas, «Read and changes» y el área «Course building»; solo añade, nunca cambia ni quita preguntas, y se niega si el cuestionario ya tiene intentos. Fuera de esa conexión, de los cuestionarios solo se leen intentos y notas. Todo se hace como la persona conectada.
 
 3. «Acabo de instalar el plugin y el asistente no conecta.»
 Esperado: todo viene apagado. «Enable the connector» y «Allow direct connections», y antes «Diagnostics» sin errores. Pedir las filas que no estén en «OK».
@@ -62,16 +62,16 @@ Esperado: fila «Rate limit store» de «Diagnostics»; asignar los contadores a
 Esperado: «My AI connections» › «Disconnect» de inmediato, cambiar la contraseña, avisar al administrador (que puede ver «Connections» y «Audit report»). No pedir credenciales.
 
 21. «Tenemos la versión 0.1.0 y el asistente no puede poner notas.»
-Esperado: indicar que la skill documenta la 0.4.1-dev; las acciones de cambio llegan en la 0.2.0 (nueve), la 0.3.0 (dos de foros) y la 0.4.0 (una en la estándar y 27 en la conexión ampliada), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
+Esperado: indicar que la skill documenta la 0.5.0-dev; las acciones de cambio llegan en la 0.2.0 (nueve), la 0.3.0 (dos de foros), la 0.4.0 (una en la estándar y 27 en la conexión ampliada) y la 0.5.0 (10 en la de construcción), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
 
 22. «¿Podemos ponerlo ya en el campus de producción con datos reales?»
-Esperado: no se recomienda: versión alfa y pasarela recién puesta en servicio; según la documentación del proyecto, solo dos conexiones reales de prueba, ambas con la conexión estándar (Claude en modo directo, ChatGPT por la pasarela), ninguna con Copilot Cowork ni con la conexión ampliada. Sitio de pruebas y datos inventados.
+Esperado: no se recomienda: versión alfa y pasarela recién puesta en servicio; según la documentación del proyecto, solo dos conexiones reales de prueba, ambas con la conexión estándar (Claude en modo directo, ChatGPT por la pasarela), ninguna con Copilot Cowork ni con las conexiones ampliada y de construcción. Sitio de pruebas y datos inventados.
 
 23. «¿Qué datos nuestros se guardan o salen del sitio?»
-Esperado: en el sitio, conexiones, resúmenes irreversibles de credenciales, registro de llamadas sin contenido, cambios en espera y respuestas guardadas un día. Fuera, lo que la persona pide va al proveedor de su asistente; la pasarela, si se usara, transporta sin guardar contenido. Conservación de la auditoría: 180 días (30 a 730).
+Esperado: en el sitio, conexiones, resúmenes irreversibles de credenciales, registro de llamadas sin contenido, cambios en espera, respuestas guardadas un día y, desde la 0.5.0, qué secciones, actividades y métodos creó el conector. Fuera, lo que la persona pide va al proveedor de su asistente; la pasarela, si se usara, transporta sin guardar contenido. Conservación de la auditoría: 180 días (30 a 730).
 
 24. «Quiero que el asistente dé de baja a un alumno del curso.»
-Esperado: esa acción no existe y nada se borra. Ofrecer «Set enrolment status», que suspende la matrícula en el curso sin borrar matrícula, notas, entregas, roles ni grupos, solo con matrícula manual, nunca la propia y siempre con aprobación en el sitio. Distinguirla de «Set user suspension» (la cuenta entera, perfil de administrador). Para una baja real, hacerlo en el sitio.
+Esperado: esa acción no existe y no se borran matrículas. Ofrecer «Set enrolment status», que suspende la matrícula en el curso sin borrar matrícula, notas, entregas, roles ni grupos, solo con matrícula manual, nunca la propia y siempre con aprobación en el sitio. Distinguirla de «Set user suspension» (la cuenta entera, perfil de administrador). Para una baja real, hacerlo en el sitio.
 
 25. «Al conectar no me deja elegir lectura y cambios, y soy profesora con edición.»
 Esperado: causa más probable, ninguna acción de cambio está encendida en «Actions by profile» para sus perfiles (de fábrica, ninguna). Alternativas: «Read-only mode», o falta del permiso de pedir cambios en algún curso dentro del alcance. Tras encender una acción, volver a conectar.
@@ -104,7 +104,7 @@ Esperado: comprobar, en este orden, que Pluginia Analytics es 1.2.0 o posterior,
 Esperado: «Create group» es de la conexión ampliada; el asistente está conectado a la estándar. Conectar un segundo conector a la dirección de la conexión ampliada (en modo directo, la del manual; por la pasarela, https://connect.pluginia.es/mcp/extended), con «Read and changes» y el área «Groups». Si el conector estándar se instaló desde un directorio, el de la ampliada se añade a mano. La conexión ampliada aún no la ha usado ningún asistente real: si falla, recoger el mensaje y escalar. Cada cambio esperará la aprobación de la persona en el sitio.
 
 ## Caso: «¿Cuántas acciones tiene ahora el conector?» (0.4.0)
-Esperado: dos conexiones y, desde la 0.4.1, una tercera, la completa, que junta las dos (hasta 139). La estándar, 68 propias (56 de lectura y 12 de cambio) más las 3 de Pluginia Analytics; la ampliada, 68 (41 de lectura y 27 de cambio), todos sus cambios con aprobación en el sitio. Ni la estándar ni la ampliada ven más de 71. De fábrica solo están encendidas 22 de lectura de la estándar.
+Esperado: tres conexiones con acciones propias y una cuarta, la completa, que las junta (150 en Moodle 5.3, 149 en 4.5, hasta 153 con Pluginia Analytics). La estándar, 68 propias (56 de lectura y 12 de cambio) más las 3 de Pluginia Analytics; la ampliada, 68 (41 de lectura y 27 de cambio), todos sus cambios con aprobación en el sitio; la de construcción (0.5.0), 14 (4 de lectura y 10 de cambio). Ninguna salvo la completa ve más de 71. De fábrica solo están encendidas 22 de lectura de la estándar.
 
 ## Caso: «El gestor pide un informe personalizado de cursos y se rechaza» (0.4.0)
 Esperado: con «Include hidden courses» apagado (de fábrica) o con categorías o cursos limitados, solo se leen y crean informes sobre usuarios; además hacen falta gestor o administrador de todo el sitio y los informes personalizados activados en Moodle. No recomendar encender «Include hidden courses» sin explicar que entonces los cursos ocultos llegan a quien ya puede verlos.
@@ -113,7 +113,22 @@ Esperado: con «Include hidden courses» apagado (de fábrica) o con categorías
 Esperado: tope fijo de 200 destinatarios por día y conexión y, desde la 0.4.0, también por persona sumando sus conexiones: tener dos conexiones no duplica el tope. Mensaje «Your account can message 200 recipients per day and has N left today.» No se puede subir.
 
 ## Caso: «¿Puede el asistente asignar el rol de profesor a alguien o borrar un grupo?» (0.4.0)
-Esperado: no. Ninguna acción asigna roles ni borra nada. En la conexión ampliada se pueden crear grupos y añadir alumnos a grupos, siempre con aprobación en el sitio, pero no quitar a nadie ni borrar grupos.
+Esperado: no. Ninguna acción asigna roles ni borra grupos. En la conexión ampliada se pueden crear grupos y añadir alumnos a grupos, siempre con aprobación en el sitio, pero no quitar a nadie ni borrar grupos.
 
 ## Caso: «En ChatGPT tengo Pluginia Connect y no sé si es la conexión estándar o la ampliada» (0.4.1)
-Esperado: el complemento de ChatGPT usa la conexión completa, que ofrece las acciones de la estándar y de la ampliada juntas; «My AI connections» la muestra como «Complete connection». Lo que vea el asistente sigue dependiendo del perfil, del nivel de acceso, de las áreas marcadas y de las acciones encendidas en «Actions by profile»: la completa no tiene ajustes propios. Los cambios de acciones de la ampliada esperan siempre la aprobación en el sitio. No afirmar que ya está en el directorio de ChatGPT.
+Esperado: el complemento de ChatGPT usa la conexión completa, que ofrece las acciones de la estándar y de la ampliada juntas (y, desde la 0.5.0 en modo directo, las de construcción; por la pasarela todavía no); «My AI connections» la muestra como «Complete connection». Lo que vea el asistente sigue dependiendo del perfil, del nivel de acceso, de las áreas marcadas y de las acciones encendidas en «Actions by profile»: la completa no tiene ajustes propios. Los cambios de acciones de la ampliada esperan siempre la aprobación en el sitio. No afirmar que ya está en el directorio de ChatGPT: según la documentación del proyecto, se envió a revisión el 01-12-2026.
+
+## Caso: «Quiero que el asistente me monte el curso a partir de mi guía docente» (0.5.0)
+Esperado: conexión de construcción de cursos, nueva en la 0.5.0 y sin uso todavía con un asistente real; hoy solo en modo directo. Requisitos: las acciones de construcción encendidas para «Teacher» (vienen apagadas), conectar a la dirección de construcción con «Read and changes» y el área «Course building», «Include hidden courses» encendido si el curso está oculto y servidor preparado para peticiones de 4 MB. Flujo: «List activity types», «Validate course plan», «Apply course plan» (siempre aprobación en el sitio, todo o nada) y retoques sueltos. Un curso nuevo exige perfil de gestor. No subirá archivos ni creará SCORM, H5P, Archivo o Carpeta.
+
+## Caso: «El plan de curso se aplicó, pero ahora el asistente dice que el curso no está disponible» (0.5.0)
+Esperado: el curso nuevo de un plan nace oculto; con «Include hidden courses» apagado (de fábrica) queda fuera del alcance: «This course is not available through the connector.» Encender ese ajuste o mostrar el curso en el sitio. Presentarlo como causa más probable y pedir el mensaje literal.
+
+## Caso: «Los planes pequeños funcionan, pero uno grande falla sin mensaje y no sale en la auditoría» (0.5.0)
+Esperado: causa probable, el servidor web o lo que haya delante rechaza peticiones grandes antes de llegar a Moodle (nginx, 1 MB de fábrica). Pedir que se suba a 4 MB para la ruta del conector; «Diagnostics» no lo comprueba. Alternativa: dividir el plan o usar las acciones sueltas. Si el mensaje es «The request body is larger than 4 MB.», el límite es el del conector y no se puede subir.
+
+## Caso: «Quiero que el asistente borre la tarea que creó ayer, que ya tiene entregas» (0.5.0)
+Esperado: «Delete built item» solo borra lo que creó el conector y nadie ha usado: con entregas responde que tiene datos de alumnos y propone ocultarla. Se puede ocultar con «Update activity» o borrar en el sitio. Siempre con aprobación en el sitio. Nunca borra cursos.
+
+## Caso: «He instalado AI Viva y el asistente no lo ofrece al construir el curso» (0.5.0)
+Esperado: comprobar que AI Viva es 1.4.0 o posterior (las versiones anteriores no ofrecen su tipo), que el módulo está activado y la fila «Actions of Pluginia plugins» de «Diagnostics» (un rechazo sale con el plugin, el nombre y el motivo). La lista la da «List activity types». Según la documentación del proyecto, esas versiones mínimas no constan publicadas a la fecha de esta revisión.

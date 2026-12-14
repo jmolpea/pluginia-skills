@@ -1,13 +1,13 @@
 # Protocolo de diagnóstico de Pluginia Connect
 
-Los mensajes entre comillas son los textos exactos de la versión 0.4.1-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
+Los mensajes entre comillas son los textos exactos de la versión 0.5.0-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
 
 ## Ficha mínima
 Pedir solo lo que haga falta para la consulta. No pedir tokens, códigos, claves ni acceso de administrador.
-- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.4.1-dev es alfa).
+- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.5.0-dev es alfa).
 - Modo de conexión que se intenta: directo o pasarela (la pasarela está en servicio desde el 24-11-2026; la única conexión real comprobada por ella es la de ChatGPT con la conexión estándar, el 30-11-2026).
 - Asistente (Claude, ChatGPT, Copilot Cowork u otro) y si es de escritorio, web o de línea de comandos.
-- Conexión: estándar o ampliada (lo dice «My AI connections» bajo el nombre de la aplicación, y la página de consentimiento en negrita).
+- Conexión: estándar, ampliada, completa o de construcción (lo dice «My AI connections» bajo el nombre de la aplicación, y la página de consentimiento en negrita).
 - Resultado de «Diagnostics»: las filas que no estén en «OK».
 - Estado de «Enable the connector», «Allow direct connections», «Read-only mode» y de los cuatro perfiles.
 - La conexión afectada, tal como la muestra «My AI connections» o «Connections»: aplicación, «Profile», «Access», «Connected on», «Last used», «Valid until».
@@ -23,8 +23,9 @@ Los datos de personas deben llegar anonimizados.
 | Requisitos del servidor | «Diagnostics» |
 | Conector, modos, perfiles, alcance, caducidades, límites | «Settings» |
 | Qué acciones tiene cada perfil y su paso adicional | «Actions by profile» |
-| Conexiones activas de todos | «Connections» (filtros por usuario y aplicación; no distingue estándar de ampliada) |
-| Si una conexión es estándar o ampliada | «My AI connections» de la persona, bajo el nombre de la aplicación |
+| Conexiones activas de todos | «Connections» (filtros por usuario y aplicación; no dice de qué tipo es cada conexión) |
+| De qué tipo es una conexión | «My AI connections» de la persona, bajo el nombre de la aplicación |
+| Qué secciones, actividades o métodos creó el conector en un curso | «Get course structure» desde el asistente (marca lo creado por el conector); en el sitio, la exportación de datos de privacidad de la persona |
 | Cada llamada, permitida o rechazada, y su motivo | «Audit report» (filtros; resumen «Refused calls and limits reached») |
 | Lo que ve la persona | «My AI connections»: asistentes, cambios en espera y últimas 50 llamadas |
 | Conexión nueva, revocación, credencial reutilizada, límite por hora | Registros de eventos de Moodle |
@@ -45,20 +46,20 @@ La columna «Reason» dice qué capa rechazó la llamada:
 | «Reason» | Capa que rechazó |
 |---|---|
 | site_unavailable | Conector o modo apagados, o sitio en mantenimiento |
-| tool_disabled | Acción apagada para ese perfil, «Read-only mode», asistente limitado, función de Moodle apagada, o acción de la otra conexión («This action does not exist.») |
+| tool_disabled | Acción apagada para ese perfil, «Read-only mode», asistente limitado, función de Moodle apagada, o acción de otra conexión («This action does not exist.») |
 | profile_not_allowed | El perfil de la conexión no alcanza, o la persona ya no cumple ese perfil |
 | scope_missing | La conexión no incluye ese grupo de permisos (típico: es de solo lectura) |
-| out_of_scope | El curso o la categoría están fuera del alcance configurado |
+| out_of_scope | El curso o la categoría están fuera del alcance configurado (incluye cursos ocultos con «Include hidden courses» apagado) |
 | permission_denied | A la persona le falta un permiso de Moodle en ese lugar, o ya no puede usar el conector |
 | not_found | No existe o no es visible para la persona (incluye cursos ocultos y actividades ocultas) |
 | validation_error | Datos no válidos, o código de confirmación caducado o que no corresponde |
 | limit_exceeded | Tope de tamaño o de cantidad (destinatarios, usuarios, cambios en espera) |
 | user_action_required | La persona tiene algo pendiente en el sitio (contraseña, políticas, perfil) |
 | conflict | El cambio choca con el estado actual o ya se está tramitando |
-Si la llamada no aparece en el informe, no llegó a identificarse en el sitio: el problema está antes (servidor, dirección, credencial).
+Si la llamada no aparece en el informe, no llegó a identificarse en el sitio: el problema está antes (servidor, dirección, credencial, o una petición demasiado grande rechazada por el servidor web).
 
 ## Árbol: el asistente no encuentra el sitio o no puede conectar
-1. Se intenta por el directorio del asistente → Pluginia Connect todavía no figura en los directorios. Por la pasarela (dirección https://connect.pluginia.es/mcp) el sitio tiene que estar registrado en «Gateway registration»; la conexión ampliada tiene su propia dirección (https://connect.pluginia.es/mcp/extended) y la completa, que junta las dos, la suya (https://connect.pluginia.es/mcp/full); desde el directorio de ChatGPT se instalará la completa y desde otros, la estándar. Constan dos conexiones reales, ambas con la conexión estándar: Claude en modo directo y ChatGPT por la pasarela; ninguna con Copilot Cowork ni, en una conversación, con la ampliada o la completa, que si fallan se escalan con el mensaje literal. Copilot Cowork no puede conectar en modo directo y la pasarela todavía no lo admite.
+1. Se intenta por el directorio del asistente → Pluginia Connect todavía no figura en los directorios. Por la pasarela (dirección https://connect.pluginia.es/mcp) el sitio tiene que estar registrado en «Gateway registration»; la conexión ampliada tiene su propia dirección (https://connect.pluginia.es/mcp/extended) y la completa, que junta las demás, la suya (https://connect.pluginia.es/mcp/full); la de construcción (https://connect.pluginia.es/mcp/build) todavía no está en servicio en la pasarela, solo en modo directo; desde el directorio de ChatGPT se instalará la completa y desde otros, la estándar. Constan dos conexiones reales, ambas con la conexión estándar: Claude en modo directo y ChatGPT por la pasarela; ninguna con Copilot Cowork ni, en una conversación, con la ampliada, la completa o la de construcción, que si fallan se escalan con el mensaje literal. Copilot Cowork no puede conectar en modo directo y la pasarela todavía no lo admite.
 2. Conector apagado → «Diagnostics»: «The connector is switched off. Its endpoints answer that the service is unavailable.» El asistente recibe «The connector is switched off on this site.»
 3. Ningún modo activado → «The connector is on but no connection mode is enabled, so no assistant can connect.»
 4. Sin HTTPS → «HTTPS is required.»; en «Diagnostics», error en «HTTPS».
@@ -68,7 +69,7 @@ Si la llamada no aparece en el informe, no llegó a identificarse en el sitio: e
 8. Sitio en mantenimiento → «The site is in maintenance mode.»
 9. El sitio no es accesible desde internet, o un cortafuegos o un filtro de aplicaciones bloquea las peticiones del asistente → no comprobable desde el plugin; lo revisa quien administra el servidor.
 10. El servidor sale por proxy y el asistente se identifica con un documento de metadatos → aviso en «Outgoing proxy».
-11. Dirección de conexión mal escrita en el asistente → comprobarla con el manual (apartado «Dos conexiones»: cada conexión tiene la suya).
+11. Dirección de conexión mal escrita en el asistente → comprobarla con el manual (apartados «Cuatro conexiones» y «La conexión de construcción de cursos»: cada conexión tiene la suya).
 12. Demasiadas peticiones desde una misma dirección → «Too many requests from this address. Try again in a minute.»
 
 ## Árbol: error en la página de autorización
@@ -93,7 +94,7 @@ Otros casos:
 - La página no llega a mostrarse y el asistente recibe un error → la petición del asistente no era válida (por ejemplo, pedía acceso para otra dirección). Recoger el texto que muestre el asistente y escalar.
 
 ## Árbol: conecta pero no ve acciones, o faltan algunas
-0. La acción es de la otra conexión → las acciones de la conexión ampliada no existen en la estándar ni al revés (en la completa están todas); al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.4.1.md y conectar el asistente a esa dirección (dos conectores si se quieren las dos). Una conexión ampliada sin ninguna acción encendida para su perfil no ofrece nada.
+0. La acción es de otra conexión → las acciones de la estándar, la ampliada y la de construcción no existen en las otras dos (en la completa están todas, aunque por la pasarela todavía sin las de construcción); al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.5.0.md y conectar el asistente a esa dirección (un conector por dirección si se quieren varias). Una conexión ampliada o de construcción sin ninguna acción encendida para su perfil no ofrece nada.
 1. El modo con el que se creó la conexión se apagó después → la lista llega vacía.
 2. El perfil elegido es más bajo que el que necesita la acción → desconectar y conectar con el perfil adecuado, si los roles lo permiten.
 3. La acción está apagada para ese perfil en «Actions by profile».
@@ -116,7 +117,7 @@ Otros casos:
 | «Your account no longer qualifies for the … profile. Reconnect and choose another profile.» | La persona perdió el rol, o el perfil se apagó |
 | «Your account may no longer use the connector on this site.» | Perdió el permiso de conectar o entró en una cohorte excluida; la conexión queda revocada |
 | «This site no longer accepts the application you connected.» | Se quitó su dirección de retorno, su dominio o su forma de registro |
-| «This course is not available through the connector.» | «Allowed categories», «Excluded categories», «Excluded courses», «Include hidden courses» |
+| «This course is not available through the connector.» | «Allowed categories», «Excluded categories», «Excluded courses», «Include hidden courses» (típico al construir: el curso nuevo de un plan nace oculto) |
 | «Course N was not found or is not visible to you.» / «The requested item was not found or is not visible to you.» | La persona no puede entrar a ese curso o no ve ese elemento; el mensaje es el mismo si no existe |
 | «Sign in to the site and change your password.» / «Your password has expired. Sign in to the site and change it.» / «Sign in to the site and accept the updated policies.» / «Sign in to the site and complete your profile.» | Algo pendiente de la persona en el sitio |
 | «The connector is switched off on this site.» / «The site is in maintenance mode.» | Interruptores y mantenimiento |
@@ -129,10 +130,10 @@ No recomendar ampliar roles sin más: primero identificar la capa (fila de «Aud
 3. El asistente confirma y recibe otra descripción → la situación cambió entre los dos pasos (otra nota, otros destinatarios); hay que confirmar la nueva.
 4. approval_pending → espera a la persona: «My AI connections» › «Changes waiting for your approval» › «Review», o el enlace de la notificación. Caduca a los 15 minutos.
 5. Estados de la página de aprobación: «The change was applied.»; «The change was rejected. Nothing was changed.»; «This request expired without being approved. Nothing was changed.»; «The change was approved but could not be applied. Nothing was changed.» (seguido del motivo); «The situation on the site changed since you opened this page. Review the change again before approving it.»; «This change can no longer be made.» (permisos o conexión ya no válidos); «This request does not exist or does not belong to you.»; «You are signed in as another user. A change can only be approved by the person it belongs to, signed in as themselves.»
-6. Se pidió aprobación donde se esperaba confirmación → es una acción de la conexión ampliada (todas exigen aprobación), es suspensión o reactivación de una matrícula o de una cuenta (siempre aprobación), el administrador eligió «Approval on this site» para esa acción, o la conexión es de un asistente que trabaja sin supervisión.
-7. «This connection already has 5 changes waiting. Complete or let them expire before requesting more.» → cuentan también las confirmaciones sin terminar; esperar a que caduquen. La conexión estándar y la ampliada cuentan por separado.
+6. Se pidió aprobación donde se esperaba confirmación → es una acción de la conexión ampliada (todas exigen aprobación), es suspensión o reactivación de una matrícula o de una cuenta (siempre aprobación), es aplicar un plan de curso, añadir o cambiar un método de matriculación o borrar algo creado por el conector (siempre aprobación), el administrador eligió «Approval on this site» para esa acción, o la conexión es de un asistente que trabaja sin supervisión.
+7. «This connection already has 5 changes waiting. Complete or let them expire before requesting more.» → cuentan también las confirmaciones sin terminar; esperar a que caduquen. Cada conexión (estándar, ampliada, completa o de construcción) cuenta por separado. Un plan entero es un solo cambio en espera.
 7b. Un mensaje que termina en «nothing to change» → lo pedido ya estaba así (el alumno ya estaba en el grupo, la persona ya tenía la insignia, la entrada ya estaba aprobada). No se crea aprobación. Es lo previsto.
-7c. Para saber cómo terminó un cambio de la conexión ampliada, el asistente usa «Get extended action status» (si está encendida); «Get pending action status» solo ve los de acciones de la conexión estándar, también en la conexión completa.
+7c. Para saber cómo terminó un cambio de la conexión ampliada, el asistente usa «Get extended action status» (si está encendida); para uno de construcción, «Get build action status»; «Get pending action status» solo ve los de acciones de la conexión estándar, también en la conexión completa.
 8. «This change is already being processed. Try again in a moment.» → dos peticiones a la vez.
 9. «This 'idempotency_key' was already used with different arguments. Use a new key for a different change.» → el asistente reutilizó una clave de repetición.
 10. El asistente dice «hecho» y no se ve el cambio → comprobar en el sitio y en la auditoría; una repetición devuelve la respuesta guardada de la primera vez (motivo replayed).
@@ -152,7 +153,7 @@ No recomendar ampliar roles sin más: primero identificar la capa (fila de «Aud
 | «Set user suspension» | «This account cannot be suspended or reactivated through the connector.»; «You cannot suspend or reactivate your own account.» |
 
 ## Árbol: «quiero dar de baja a un alumno» o «quiero borrar algo»
-1. No existe ninguna acción que dé de baja una matrícula ni que borre nada. No es un fallo ni tiene ajuste.
+1. No existe ninguna acción que dé de baja una matrícula ni que borre cursos, usuarios, matrículas, calificaciones o datos de alumnos. No es un fallo ni tiene ajuste. La única excepción es «Delete built item» (conexión de construcción, punto 9 de este árbol).
 2. Lo equivalente es «Set enrolment status»: suspende la matrícula del alumno en ese curso sin borrar la matrícula ni sus notas, entregas, roles o grupos; se reactiva con la misma acción.
 3. Requisitos: perfil de gestor, acción encendida en «Actions by profile», conexión con «Read and changes», matrícula manual y aprobación en el sitio (15 minutos). Nadie puede suspender su propia matrícula.
 4. Matrículas de otros métodos (automatrícula, cohorte, pago) → la acción no las toca; se gestionan en el sitio.
@@ -160,6 +161,29 @@ No recomendar ampliar roles sin más: primero identificar la capa (fila de «Aud
 6. Para borrar de verdad una matrícula → en el sitio, a mano.
 7. El asistente dice haber actuado «como» otro usuario o en su nombre → no es posible: todo se ejecuta y se registra como la persona conectada; comprobarlo en «Audit report».
 8. En la conexión ampliada hay acciones parecidas que tampoco borran: «Set enrolment dates» (una fecha de fin pasada equivale a suspender la matrícula manual o por autoinscripción de un alumno) y «Set enrolment method status» (desactivar un método corta el acceso de todos los matriculados por él sin quitar sus matrículas). Siempre con aprobación en el sitio.
+9. Borrar una sección, una actividad o un método de matriculación → solo con «Delete built item» (conexión de construcción, siempre con aprobación) y solo si lo creó el conector, desde cualquier conexión o persona, y nadie lo ha usado. Mensajes: «… was not created by this connection, so it cannot be deleted here. Only what the connection itself created can be deleted.» (aunque diga «this connection», se refiere a lo creado por el conector); «… holds data of students (submissions, attempts, posts, answers, grades or completion), so it cannot be deleted. It can be hidden instead.»; «… is of a type this connection cannot check for data of students, so it cannot be deleted here.»; «N people are enrolled through this enrolment method, so it cannot be deleted. …»; «The general section (number 0) can never be deleted.»; «This section belongs to a subsection activity: delete that activity instead.». Lo demás se oculta («Update activity», «Update section») o se borra en el sitio. Un curso no se borra nunca desde el asistente.
+
+## Árbol: construir un curso con la conexión de construcción
+Nueva en la 0.5.0 y sin uso todavía con un asistente real: ante un fallo que no esté descrito aquí, escalar con el mensaje literal. Recordar que hoy solo se conecta en modo directo.
+1. El asistente no tiene ninguna acción de construcción → las 14 vienen apagadas; encenderlas en «Actions by profile». La persona tiene que estar conectada a la dirección de construcción o a la completa (en la estándar y en la ampliada, «This action does not exist.»), con «Course building» marcada y, para cambiar, «Read and changes». Si la conexión es anterior al encendido, desconectar y volver a conectar. Por la pasarela no llegan todavía, tampoco por la completa.
+2. «This course is not available through the connector.» al trabajar en un curso oculto o en el curso nuevo de un plan → «Include hidden courses» apagado (de fábrica). Si está encendido, revisar categorías permitidas o excluidas y cursos excluidos.
+3. «Creating a new course needs a connection with the manager profile; plan an existing course with 'course_id' instead.» → la conexión es de docente. Un gestor de esa categoría conecta con el perfil de gestor y con permiso para crear cursos allí; o el docente trabaja sobre un curso existente.
+4. Errores con una ruta (por ejemplo, una sección, una actividad y un campo) al validar o aplicar → es lo previsto: el asistente corrige el plan y lo valida otra vez. Como mucho se devuelven 50 errores de una vez.
+5. Topes del plan: «a plan has at most 60 sections», «… at most 400 activities», «… at most 1000 questions», «… must have at most 200000 characters», «… the plan is larger than 2097152 bytes; split it and build the rest with the individual tools.» (en una acción suelta: «The arguments are larger than 2097152 bytes…») → fijos, sin ajuste. Un plan lleva además 10 métodos de matriculación como máximo. Dividir el curso en varios planes o completar con las acciones sueltas.
+6. Un plan grande falla sin explicación y no aparece en «Audit report», mientras los pequeños funcionan → el servidor web, un proxy o un cortafuegos rechazan peticiones grandes antes de llegar a Moodle. Probable mientras no se compruebe el límite del servidor (nginx: client_max_body_size; Apache: LimitRequestBody; PHP: post_max_size; lo que haya delante). Lo revisa quien administra el servidor. «Diagnostics» no lo detecta.
+7. «The request body is larger than 4 MB.» o «The request body is larger than 256 KB.» → el conector rechazó la petición por tamaño: 4 MB solo para acciones de construcción en la conexión de construcción o en la completa; 256 KB para todo lo demás.
+8. «… images may only be shown from an https address; files cannot be uploaded.» → el texto lleva una imagen que no viene de una dirección https, o un archivo incrustado. El conector no sube archivos.
+9. Falta un tipo de actividad en «List activity types» → módulo desactivado o no instalado; plugin de Pluginia anterior a la versión mínima (ver references/limites-0.5.0.md); Subsección en Moodle 4.5; Forumia sin una cuenta que pueda actuar como asistente del foro. Mirar «Actions of Pluginia plugins» en «Diagnostics»: si rechazó un tipo o un complemento, dice el plugin, el nombre y el motivo. Archivo, Carpeta, SCORM, H5P y paquete IMS no existen en esta conexión.
+10. «Activities of the type '…' cannot be changed through this connection on this site.» → el tipo no está en la lista del sitio. Se cambia en el sitio.
+11. «The quiz already has attempts by students, so questions cannot be added to it.» → deliberado.
+12. «Students have already completed this activity, so its completion settings are locked. They can only be changed on the site.» → igual que en Moodle.
+13. «… already in use by another course.» → nombre corto repetido en un curso nuevo.
+14. Matriculación: «this course already has guest access; change it with 'update_enrolment_method'.» (uno de invitados y uno de invitación por curso); «This enrolment method gives a role other than student: it can only be changed on the site.»; «… is not available on this site (not installed or switched off by the administrator).» (método desactivado en el sitio). Un método añadido queda activado; para desactivar la auto-matriculación, «Set enrolment method status» (ampliada); los demás, en el sitio.
+15. «This section belongs to a subsection activity…» → esa sección se gestiona a través de su actividad Subsección.
+16. Se pidió aprobación al aplicar un plan, añadir o cambiar un método de matriculación o borrar → es lo previsto: siempre aprobación en el sitio. Los retoques usan confirmación en dos pasos salvo que el administrador los haya endurecido o el asistente trabaje sin supervisión.
+17. Para saber cómo terminó un cambio de construcción, «Get build action status» (si está encendida). «Get pending action status» y «Get extended action status» no lo ven.
+18. La página de aprobación no muestra el texto que escribió el asistente → deliberado: muestra la estructura escrita por el sitio y, al final, «Warnings». Leer siempre los avisos de visibilidad, de curso nuevo y de matriculación sin clave o invitados sin contraseña.
+19. «The change was approved but could not be applied. Nothing was changed.» con un plan → el sitio vuelve a comprobarlo todo al aprobar y no aplica nada si una parte falla (permisos que cambiaron, nombre corto ocupado entre medias, un tipo desactivado). Leer el motivo, corregir y pedirlo otra vez.
 
 ## Árbol: no llega la notificación de aprobación
 1. El cambio era de confirmación en dos pasos → no hay notificación; solo la genera la aprobación en el sitio.
@@ -180,7 +204,7 @@ Lo mismo vale para «An AI assistant was connected to my account».
 7. Evento «Credential reuse detected»: una credencial de renovación ya usada se presentó otra vez. Puede indicar copia, o un asistente que repite una renovación más de 30 segundos después. Se revoca la conexión entera. Si se repite con el mismo asistente, escalar.
 8. Se corta cada hora o cada pocos minutos → el asistente no renueva la credencial de acceso («Access token lifetime»), o el reloj del servidor está mal. Mensaje: «The access token is invalid, expired or revoked.» Probable; revisar «Server clock».
 9. Se retiró el sitio de la pasarela (solo conexiones de pasarela).
-10. La dirección del sitio cambió → en «My AI connections» la conexión aparece como «Unrecognised connection: its address matches neither endpoint of this site» y ya no funciona. Desconectar y conectar de nuevo.
+10. La dirección del sitio cambió → en «My AI connections» la conexión aparece como «Unrecognised connection: its address matches no endpoint of this site» y ya no funciona. Desconectar y conectar de nuevo.
 Una conexión revocada desaparece de las listas de activas; su causa queda en los eventos de Moodle.
 
 ## Árbol: el asistente no ve un curso, una entrega o un dato que la persona sí ve
@@ -205,7 +229,7 @@ Una conexión revocada desaparece de las listas de activas; su causa queda en lo
 19. Un informe personalizado se rechaza → con «Include hidden courses» apagado o el alcance limitado, solo se leen informes sobre usuarios.
 
 ## Árbol: límites
-- «Too many requests. Try again in N seconds.» → lecturas o cambios por minuto o por día de esa conexión. Cuentan también las llamadas rechazadas. Mirar el resumen de «Audit report». La conexión estándar y la ampliada de una persona tienen contadores separados.
+- «Too many requests. Try again in N seconds.» → lecturas o cambios por minuto o por día de esa conexión. Cuentan también las llamadas rechazadas. Mirar el resumen de «Audit report». Cada conexión de una persona (estándar, ampliada, completa o de construcción) tiene contadores separados.
 - «Another request of this connection is still reading records about other people. Try again in 5 seconds.» → las llamadas de una conexión que devuelven datos de otras personas se atienden de una en una; una esperó más de 10 segundos a la anterior. Reintentar; pedir al asistente que no lance esas consultas en paralelo.
 - Los contadores son exactos aunque el asistente lance llamadas simultáneas.
 - Canje de credenciales bloqueado («Too many requests. Try again in a minute.») → 120 por minuto por dirección, o 20 identificaciones fallidas de la aplicación en un minuto; los códigos o renovaciones rechazados no cuentan para ese bloqueo.
@@ -224,9 +248,9 @@ Con la clave vacía no deben salir los mensajes de licencia; si salen, comprobar
 ## Cierre
 Clasificar cada causa como confirmada, probable o no comprobable. Proponer el ajuste según references/ajustes-y-pruebas.md. Si hay que escalar, redactar la solicitud al mantenedor con pasos reproducibles, el mensaje literal, el «Request ID» y sin datos personales.
 
-## Acciones nuevas de la 0.3.0 o de la 0.4.0 que no aparecen
-1. ¿Están encendidas en «Actions by profile» para el perfil de la conexión? Vienen apagadas, también tras actualizar. ¿Son de la conexión a la que está conectado el asistente (estándar o ampliada)?
-2. ¿La persona marcó el área en «Additional areas» al conectar? (En la estándar: «Course reports», «Forums» o «Pluginia plugins»; en la ampliada: «Course reports», «My notifications», «Privacy», «Groups», «Completion», «Course calendar», «Notes about students», «Administration of accounts», «My private conversations» o «Badges».) Un área concedida en una conexión no cuenta en la otra. Si la conexión es anterior o no la marcó, al llamarlas sale «This connection does not include the access this action needs. Reconnect to grant it.»: desconectar y volver a conectar marcándola.
+## Acciones nuevas de la 0.3.0, la 0.4.0 o la 0.5.0 que no aparecen
+1. ¿Están encendidas en «Actions by profile» para el perfil de la conexión? Vienen apagadas, también tras actualizar. ¿Son de la conexión a la que está conectado el asistente (estándar, ampliada, de construcción o la completa)?
+2. ¿La persona marcó el área en «Additional areas» al conectar? (En la estándar: «Course reports», «Forums» o «Pluginia plugins»; en la ampliada: «Course reports», «My notifications», «Privacy», «Groups», «Completion», «Course calendar», «Notes about students», «Administration of accounts», «My private conversations» o «Badges»; en la de construcción: «Course building».) Un área concedida en una conexión no cuenta en las otras. Si la conexión es anterior o no la marcó, al llamarlas sale «This connection does not include the access this action needs. Reconnect to grant it.»: desconectar y volver a conectar marcándola.
 3. Informes con periodo: «'from' must be an ISO 8601 date-time with a time zone…» o «The period may cover at most N days on this site. Ask for a shorter period.» El asistente tiene que pedir un periodo de 31 días como máximo (o el de «Days per log query»); en «List my calendar events», 62 días.
 4. «The standard log of this site is switched off, so there is no activity to report.»: el registro estándar de Moodle está desactivado en el sitio.
 5. Foros: «This connection has published its N forum posts for today. Try again tomorrow.» (límite «Forum posts per day»); «This is the announcements forum of the course: use …» (para avisos está «Post course announcement»); «This forum uses groups: give … with one of your groups.» (en un foro con grupos hay que indicar uno de los grupos de la persona)

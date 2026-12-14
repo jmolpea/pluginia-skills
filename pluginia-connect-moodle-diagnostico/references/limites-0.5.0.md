@@ -1,13 +1,13 @@
-# Límites y valores de fábrica de Pluginia Connect: versión 0.4.1-dev
+# Límites y valores de fábrica de Pluginia Connect: versión 0.5.0-dev
 
-Verificados leyendo el código de la versión 0.4.1-dev el 01-12-2026, sobre la revisión de la 0.4.0-dev del 30-11-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0 ni en la 0.4.1. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Verificados leyendo el código de la versión 0.5.0-dev el 14-12-2026, sobre la revisión de la 0.4.1-dev del 01-12-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0, la 0.4.1 ni la 0.5.0; la 0.5.0 añade los límites fijos de la conexión de construcción. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 ## Cómo interpretar los valores
 Distinguir tres clases:
 - Límites ajustables en «Settings»: se pueden bajar, nunca subir por encima del máximo indicado. Si se escribe un valor fuera del intervalo, la página responde «Enter a whole number between … and ….» y no lo guarda.
 - Límites fijos del plugin: no tienen ajuste.
 - Límites de la pasarela: los fija el servicio (en marcha desde el 24-11-2026, gratuito por ahora); se citan según la documentación del proyecto y pueden cambiar.
-«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador. La conexión estándar, la ampliada y la completa de una misma persona son conexiones distintas y tampoco lo comparten, salvo el tope diario de destinatarios de mensajes por persona.
+«Por conexión» significa por cada asistente conectado por cada persona: dos personas, o dos asistentes de la misma persona, no comparten contador. La conexión estándar, la ampliada, la completa y la de construcción de una misma persona son conexiones distintas y tampoco lo comparten, salvo el tope diario de destinatarios de mensajes por persona.
 Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso del servidor), no por los últimos 60 segundos. Cuentan todas las llamadas autenticadas, también las rechazadas.
 
 ## Estado de fábrica al instalar
@@ -27,8 +27,9 @@ Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso 
 | La casilla «Student» de las tres acciones de lectura de foros (nueva en la 0.4.0) | Apagada |
 | Las 68 acciones de la conexión ampliada (41 que leen y 27 que cambian algo) | Apagadas para todos los perfiles |
 | Las 11 acciones que cambian algo anteriores a la 0.4.0 | Apagadas para todos los perfiles |
+| Las 14 acciones de la conexión de construcción (4 que leen y 10 que cambian algo; nuevas en la 0.5.0) | Apagadas para todos los perfiles, también al actualizar |
 | Las acciones de los plugins de Pluginia | Apagadas para todos los perfiles |
-| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación en una conexión activa del mismo tipo (estándar o ampliada) y, por la pasarela, al mismo asistente |
+| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación en una conexión activa del mismo tipo (estándar, ampliada, completa o de construcción) y, por la pasarela, al mismo asistente |
 | Nivel de acceso propuesto al conectar | «Read only» |
 | «Permissions an assistant asks for when it connects» | «Everything switched on in this site (recommended)» |
 | «Include hidden courses» | Apagado |
@@ -97,8 +98,8 @@ Valores fijos:
 | Asunto y texto de un aviso | 255 y 4.000 caracteres |
 | Comentario de una calificación | 4.000 caracteres |
 | Nombre completo y nombre corto de un curso nuevo | 254 y 100 caracteres |
-| Tamaño de una petición al conector | 256 KB |
-| Acciones por conexión | 71 como máximo en la estándar (68 más las de los plugins de Pluginia, hoy 3) y en la ampliada (68). La completa (desde la 0.4.1) es la excepción: las de las dos, 136 en Moodle 5.3 y 135 en 4.5, más las de los plugins de Pluginia |
+| Tamaño de una petición al conector | 256 KB; 4 MB solo para acciones de construcción en la conexión de construcción y en la completa |
+| Acciones por conexión | 71 como máximo en la estándar (68 más las de los plugins de Pluginia, hoy 3), en la ampliada (68) y en la de construcción (14). La completa (desde la 0.4.1) es la excepción: las de las tres, 150 en Moodle 5.3 y 149 en 4.5, más las de los plugins de Pluginia (hasta 153) |
 | «List my calendar events» | Periodo de 62 días como máximo (fijo, no depende de «Days per log query») |
 | «List my quiz attempts» | Los 50 intentos más recientes |
 | «Get gradebook matrix» | 10 alumnos por página si el asistente no pide otro número (50 como máximo) |
@@ -113,6 +114,37 @@ Valores fijos:
 | «Add student note» | 2.000 caracteres |
 | «Update user profile fields» | Departamento e institución de 255 caracteres, ciudad de 120, país como código de dos letras |
 
+## Conexión de construcción de cursos (nueva en la 0.5.0)
+Todos fijos: no tienen ajuste. Un plan que pasa de uno se rechaza entero al validarlo o al pedir aplicarlo, con el lugar exacto y el motivo.
+| Concepto | Valor |
+|---|---|
+| Tamaño de una petición con una acción de construcción, en la conexión de construcción y en la completa | 4 MB (4.194.304 bytes). Cualquier otra petición, en cualquier conexión: 256 KB. Mensajes: «The request body is larger than 4 MB.» y «The request body is larger than 256 KB.» |
+| Contenido de un plan o de una llamada de construcción | 2 MB (2.097.152 bytes): «… the plan is larger than 2097152 bytes; split it and build the rest with the individual tools.»; en una acción suelta, «The arguments are larger than 2097152 bytes…» |
+| Secciones por plan | 60 |
+| Métodos de matriculación por plan | 10 |
+| Actividades por plan | 400 |
+| Preguntas por plan o por llamada a «Add quiz questions» | 1.000 |
+| Cada texto con formato (resumen, descripción, contenido, capítulo, página) | 200.000 caracteres |
+| Errores devueltos por una validación | 50 como máximo |
+| Actividades descritas con detalle en la página de aprobación | 40; con más, una línea por actividad |
+| Nombre de una actividad; número de identificación | 255 y 100 caracteres |
+| Libro | 100 capítulos |
+| Consulta | De 2 a 50 opciones |
+| Encuesta (feedback) | 100 preguntas |
+| Glosario | 200 entradas; 20 alias por entrada |
+| Lección | 100 páginas de contenido; 10 botones por página |
+| Tarea | 50 tipos de archivo aceptados |
+| URL | 2.048 caracteres |
+| Preguntas de opción, respuesta corta o numérica | De 1 a 20 respuestas |
+| Preguntas de emparejamiento | De 2 a 20 parejas, más 10 respuestas de relleno |
+| Puntuación de una pregunta | 100 como máximo |
+| Condiciones de una restricción de acceso (actividades o grupos) | 50; la nota mínima, en porcentaje de 0 a 100 |
+| Actividades dentro de una subsección | 100 |
+| Nombre de una categoría de calificación | 255 caracteres |
+| Mensaje de bienvenida de la auto-matriculación | 5.000 caracteres |
+| Versiones mínimas de los plugins de Pluginia para ofrecer sus tipos | AI Roleplay 1.2.0, AI Viva 1.4.0, Peer Review Studio 1.1.0, AI Live Session 1.1.0, Decision Arena 0.9.0; complementos: Forumia 1.9.0 y AI Tutor 1.9.0 |
+El servidor web tiene que admitir peticiones de 4 MB para que llegue un plan grande. Valores de fábrica que lo impiden: nginx, client_max_body_size de 1 MB; Apache, LimitRequestBody si alguien lo ha bajado; PHP, post_max_size por debajo de 4M (el valor de fábrica de PHP, 8M, basta); proxys, balanceadores, redes de distribución y cortafuegos de aplicaciones web, cada uno con su propio límite. Si el servidor rechaza la petición, Moodle no llega a verla: el asistente recibe un error sin explicación del conector y no queda fila en «Audit report». «Diagnostics» no lo comprueba.
+
 ## Cambios pendientes
 | Concepto | Valor |
 |---|---|
@@ -121,7 +153,7 @@ Valores fijos:
 | Cambios en espera por conexión (confirmaciones sin terminar y aprobaciones juntas) | 5 |
 | Resultado guardado de un cambio resuelto | 1 día |
 | Recuerdo de una clave de repetición | 1 día |
-Ninguno es ajustable. Cada conexión (estándar, ampliada o completa) cuenta por separado sus cambios en espera. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
+Ninguno es ajustable. Cada conexión (estándar, ampliada, completa o de construcción) cuenta por separado sus cambios en espera. Un plan de curso entero es un solo cambio en espera. Mensaje al llegar al tope: «This connection already has 5 changes waiting. Complete or let them expire before requesting more.»
 
 ## Auditoría y páginas
 | Concepto | Ajuste | De fábrica | Mínimo y máximo |
@@ -152,7 +184,7 @@ Mensajes: «Too many requests from this address. Try again in a minute.»; «Too
 | «Remove old records of calls» | Una vez al día |
 
 ## Pasarela (en servicio, gratuita por ahora)
-Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece tres conexiones: la estándar (https://connect.pluginia.es/mcp), la ampliada (https://connect.pluginia.es/mcp/extended) y la completa (https://connect.pluginia.es/mcp/full, desde el 01-12-2026).
+Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece tres conexiones: la estándar (https://connect.pluginia.es/mcp), la ampliada (https://connect.pluginia.es/mcp/extended) y la completa (https://connect.pluginia.es/mcp/full, desde el 01-12-2026). La de construcción (https://connect.pluginia.es/mcp/build) todavía no está en servicio. En la versión de la pasarela preparada para ella, cada petición admite 256 KB como máximo, menos que los 4 MB del modo directo: un plan grande no pasaría por la pasarela.
 
 ## Direcciones y listas de fábrica
 - «Allowed return addresses»: https://claude.ai/api/mcp/auth_callback y https://chatgpt.com/connector_platform_oauth_redirect. Coincidencia exacta, carácter a carácter, sin comodines.
