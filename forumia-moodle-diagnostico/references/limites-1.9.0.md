@@ -1,6 +1,6 @@
-# Límites y valores por defecto de Forumia: versión 1.8.5
+# Límites y valores por defecto de Forumia: versión 1.9.0
 
-Verificados leyendo el código de la versión 1.8.4 el 23-11-2026; la versión 1.8.5 (revisada el 09-12-2026) no cambia ningún límite ni valor por defecto. «Carácter» significa carácter de texto plano, una vez quitado el formato HTML.
+Verificados leyendo el código de la versión 1.8.4 el 23-11-2026; las versiones 1.8.5 (revisada el 09-12-2026) y 1.9.0 (revisada el 14-12-2026) no cambian ningún límite ni valor por defecto de la página del foro. La 1.9.0 añade los márgenes de la activación desde un asistente de IA (apartado al final). «Carácter» significa carácter de texto plano, una vez quitado el formato HTML.
 
 ## Cómo interpretar los valores
 Distinguir tres cosas: lo que Moodle guarda (el mensaje completo del foro), lo que Forumia envía a la IA (recortado) y lo que el proveedor admite o factura. Ampliar un límite de Moodle no cambia lo que Forumia envía.
@@ -76,3 +76,14 @@ Las listas son cerradas: no se puede escribir otro modelo.
 
 ## Licencia
 Ligada a la dirección exacta del sitio (se ignora la barra final). Comprobación sin conexión. Estados en pantalla: «Prueba - quedan N día(s)», «Válida — caduca el…», «Válida — licencia permanente», «Caducada el…», «No válida — la clave no coincide con este sitio», «No configurada».
+
+## Activación desde un asistente de IA (Pluginia Connect, desde 1.9.0)
+Márgenes que acepta Forumia cuando el cambio llega desde un asistente de IA; fuera de ellos lo rechaza con el motivo y no guarda nada:
+- Límite diario de peticiones para este foro: de 1 a 10.000.
+- Límite diario de peticiones por usuario: de 0 (sin límite) a 1.000.
+- Horas antes de evaluar a un estudiante: de 1 a 720.
+- Días de inactividad antes de publicar y días entre publicaciones de reactivación: de 1 a 365.
+- Fecha límite de reactivación: una fecha y hora con zona horaria, o ninguna (entonces se usa la fecha límite de entrega del foro).
+- Cada prompt y los criterios de calificación: hasta 20.000 caracteres de texto normal; se quitan las etiquetas HTML y los caracteres invisibles.
+- Calificación por IA: solo Desactivada o Sugerir.
+Además se aplican las reglas de la página: habilitar exige una cuenta del asistente que pueda elegirse sin una persona; Sugerir exige calificación del foro completo en puntos con calificación simple directa.

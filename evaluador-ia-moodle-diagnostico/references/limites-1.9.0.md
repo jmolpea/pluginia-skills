@@ -1,6 +1,6 @@
-# Límites y valores por defecto: 1.8.3
+# Límites y valores por defecto: 1.9.0
 
-Verificados en el código de la versión 1.8.3 el 10-12-2026. Cambios respecto a 1.8.2: lista de entregas sin calificar (máximo 200 mostradas) y reenvío manual, que cuenta para los topes diario y por hora pero no para las calificaciones por alumno. Cambios de 1.8.2 respecto a 1.8.1: ningún valor cambia; los topes se cumplen exactos con entregas simultáneas. Cambios de 1.8.1 respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
+Verificados en el código de la versión 1.9.0 el 14-12-2026. Cambios respecto a 1.8.3: ninguno en las entregas ni en los ajustes; se añaden los valores que acepta un asistente de IA a través de Pluginia Connect (al final). Cambios de 1.8.3 respecto a 1.8.2: lista de entregas sin calificar (máximo 200 mostradas) y reenvío manual, que cuenta para los topes diario y por hora pero no para las calificaciones por alumno. Cambios de 1.8.2 respecto a 1.8.1: ningún valor cambia; los topes se cumplen exactos con entregas simultáneas. Cambios de 1.8.1 respecto a 1.8.0: modelos GPT-6 y Claude 5.5 en los desplegables, y presupuesto de respuesta ampliado para todos los GPT desde GPT-5 y para Claude 5.5 y posteriores. Cambios de 1.8.0 respecto a 1.7.2: límite diario de pruebas por usuario, máximo de archivos de ejemplo, y presupuesto y tiempo de espera propios del análisis del prompt. Los límites de las entregas reales no cambian.
 
 ## Cómo interpretar los valores
 Distinguir cuatro cosas: límite del formulario, carga permitida por Moodle o el servidor, lectura del plugin y presupuesto del proveedor. Aumentar el máximo de subida de Moodle no aumenta lo que lee el plugin.
@@ -76,3 +76,16 @@ Confianza por defecto si la IA no la indica: 5.
 Antes de declarar ausencia de aprendizaje, localizar la evidencia: texto, tabla, fórmula, imagen, gráfico, audio o página escaneada.
 Comprobar si ese formato la transporta, si supera algún límite y si el proveedor acepta ese contenido.
 Si solo una parte no se puede leer, el plugin corrige el resto y no avisa de la omisión.
+
+## Valores que acepta un asistente de IA (Pluginia Connect, desde 1.9.0)
+| Ajuste | Valores aceptados | Si no se envía |
+|---|---|---|
+| Activar AI Tutor en esta tarea, Método de calificación (con rúbrica o sin ella), Retrasar la respuesta de la IA 1 hora, Publicar la calificación directamente, Publicar también las reentregas | Sí o no. Reentregas solo junto con publicar directamente. | Valor guardado; en una tarea nueva, no. |
+| Prompt para AI Tutor | Texto sin formato, hasta 16.000 caracteres (un salto de línea cuenta como uno). | Valor guardado; en una tarea nueva, la plantilla. |
+| Texto de aviso | Texto sin formato, hasta 4.000 caracteres; vacío = sin aviso. | Valor guardado; en una tarea nueva, el de fábrica. |
+| Umbral mínimo de confianza | Número entero de 1 a 10. | Valor guardado; en una tarea nueva, 7. |
+| Número máximo de calificaciones por alumno | Número entero de 1 a 1.000.000. | Valor guardado; en una tarea nueva, 3. |
+| Límite diario de peticiones para esta tarea | Número entero de 1 a 1.000.000. | Valor guardado; en una tarea nueva, 50. |
+| Usuario que responde como IA | No se envía: con AI Tutor activado es siempre la persona que usa el asistente. | Se conserva mientras AI Tutor quede apagado. |
+
+En la página de la tarea los dos topes numéricos no tienen máximo y el texto de aviso no tiene límite de longitud; por el asistente, 1.000.000 y 4.000 caracteres. El resto de límites no cambia.

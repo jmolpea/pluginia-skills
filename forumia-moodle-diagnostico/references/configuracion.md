@@ -1,6 +1,6 @@
-# Configuración de Forumia (versión 1.8.5)
+# Configuración de Forumia (versión 1.9.0)
 
-Nombres tal como aparecen en Moodle en español. Revisado el 09-12-2026. Manual con ejemplos y simuladores: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
+Nombres tal como aparecen en Moodle en español. Revisado el 14-12-2026. Manual con ejemplos y simuladores: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
 
 ## Ajustes del sitio
 Dónde: Administración del sitio › Extensiones › Extensiones locales › Forumia - Asistente IA para foros. Solo administradores. Una sola página, con un enlace al manual de configuración al principio.
@@ -69,3 +69,6 @@ Notas de formulario:
 
 ## Página «Forumia: sugerencias de calificación por IA»
 Columnas: Estudiante, Publicaciones evaluadas, Calificación sugerida, Justificación de la IA, Calificación actual, Acciones. Botones: Aceptar, Descartar, Aceptar todas las sugerencias. En modo Automática solo muestra lo que no pudo aplicarse. En foros con grupos separados (desde 1.8.5), quien no puede acceder a todos los grupos solo ve, acepta y descarta las evaluaciones de los estudiantes de sus propios grupos; los estudiantes sin grupo quedan para quien accede a todos los grupos (por defecto, profesor con edición y gestor).
+
+## Configuración desde un asistente de IA (Pluginia Connect, desde 1.9.0)
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción de cursos encendida, un asistente de IA puede rellenar esta misma página por el docente al crear o cambiar un foro. Puede tocar todos los campos salvo Usuario de respuestas IA (se elige sola: la guardada, la predeterminada del sitio o la única designada), Texto de aviso legal y la opción Automática de Calificación por IA. Necesita el mismo permiso que la página y cada cambio se confirma en el asistente o se aprueba en Moodle. Detalle y márgenes en las referencias de funcionamiento y de límites.

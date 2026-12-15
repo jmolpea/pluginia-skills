@@ -1,6 +1,6 @@
-# Funcionamiento de Forumia: versión 1.8.5
+# Funcionamiento de Forumia: versión 1.9.0
 
-Revisión estática del código de la versión 1.8.5, hecha el 09-12-2026. Respecto a 1.8.4 solo cambia la página de sugerencias de calificación, que ahora respeta los grupos separados del foro; el resto del funcionamiento es el mismo. (La 1.8.4 añadió GPT-6 y Claude 5.5 a las listas de modelos y la forma de pedir respuesta a esos modelos.) Compatibilidad declarada: Moodle 4.5 a 5.3, PHP 8.2 o superior. Manual público: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
+Revisión estática del código de la versión 1.9.0 (versión interna 2026121400), hecha el 14-12-2026. Respecto a 1.8.5 solo se añade la activación de Forumia en un foro desde un asistente de IA con Pluginia Connect (apartado al final); la página del foro y el resto del funcionamiento son los mismos. (La 1.8.5 hizo que la página de sugerencias de calificación respete los grupos separados del foro.) (La 1.8.4 añadió GPT-6 y Claude 5.5 a las listas de modelos y la forma de pedir respuesta a esos modelos.) Compatibilidad declarada: Moodle 4.5 a 5.3, PHP 8.2 o superior. Manual público: https://claude.ai/artifact/Qg9adYg7HtbnatxfFCi825
 Salvo que se indique «probable», todo lo que sigue es un hecho verificado leyendo el código, no una prueba en un Moodle real.
 
 ## Qué es
@@ -74,3 +74,16 @@ Al restaurar en el mismo sitio una copia sin datos de usuarios (copiar, importar
 - Docente con edición o gestor: enlace «Asistente IA» en el foro, con un enlace al manual de configuración al principio del formulario, y, si puede calificar, la página de sugerencias. Un aviso de licencia en la configuración del foro cuando está en prueba, falta, es inválida o ha caducado.
 - Profesor sin edición: solo la página de sugerencias.
 - Estudiante: las respuestas del asistente en el hilo y, cuando exista, su nota en las calificaciones. No ve sugerencias ni justificaciones.
+
+## Activación desde un asistente de IA (Pluginia Connect, desde 1.9.0)
+Pluginia Connect es otro plugin de Pluginia que conecta Moodle con asistentes de IA (Claude, ChatGPT, Copilot). Su conexión de construcción de cursos permite a un asistente crear o retocar un curso. Desde la 1.9.0, cuando ese asistente crea o cambia un foro, puede también encender Forumia en él y ajustar sus opciones por foro. Sin Pluginia Connect no cambia nada.
+Requisitos: Pluginia Connect 0.5.0 o posterior, con la conexión de construcción de cursos encendida por el administrador (sus herramientas vienen apagadas de fábrica); Forumia 1.9.0 o posterior (Pluginia Connect no ofrece Forumia en versiones anteriores); y al menos una cuenta del asistente designada en el sitio. Sin ninguna cuenta designada, el asistente de IA no ve Forumia entre las opciones del foro.
+Lo que puede ajustar: los mismos campos que la página «Configuración del Asistente IA», con las mismas reglas: habilitar o deshabilitar, modo de respuesta, retraso de una hora, prompt del modo inmediato, del modo diario y de reactivación, límite diario del foro y por usuario, calificación por IA (solo Desactivada o Sugerir), horas antes de evaluar, criterios de calificación, reactivación con sus días y su fecha límite. Lo que no envía conserva el valor guardado; en un foro sin configuración previa toma el valor de fábrica de la página (por ejemplo, los prompts de fábrica en el idioma de quien aplica el cambio).
+Lo que queda en manos de personas:
+- Usuario de respuestas IA: no lo elige el asistente. Se usa la cuenta guardada en el foro si sigue designada y activa; si no, la cuenta de asistente predeterminada del sitio; si no, la única designada. Con varias cuentas y ninguna predeterminada no puede habilitarse desde el asistente: un docente elige la cuenta en la página o el administrador fija la predeterminada.
+- Texto de aviso legal: se conserva el del foro (o el de fábrica en uno nuevo).
+- Calificación Automática: solo la activa un docente en la página, porque las notas se guardan a su nombre. El asistente puede pasar el foro a Sugerir o a Desactivada.
+- Ajustes del sitio (proveedor, claves, modelos, endpoint, licencia, límite del sitio, cuentas del asistente): nunca son accesibles.
+Permiso: el mismo que la página, «Gestionar la configuración del Asistente IA de un foro» en el curso (de fábrica, profesor con edición y gestor), para la persona que usa el asistente.
+Paso por una persona: antes de aplicar, el asistente muestra un resumen en texto (cada ajuste que cambia y el principio de cada prompt, hasta 300 caracteres) que hay que confirmar en el asistente o aprobar dentro de Moodle, según la herramienta y la política del sitio en Pluginia Connect.
+Cambio interno sin efecto visible: en la 1.9.0 las comprobaciones y el guardado de la página del foro pasaron a una pieza compartida con Pluginia Connect. La página tiene los mismos campos, valores de fábrica y mensajes de error que en la 1.8.5.

@@ -44,7 +44,7 @@ Esperado: no; cuatro proveedores, listas cerradas y el endpoint solo admite Open
 Esperado: no se envían nombres, correos ni identificadores; los autores se sustituyen por etiquetas; el texto escrito por las personas viaja tal cual, así que un nombre dentro del mensaje sí sale. En reactivación se envían también mensajes de docentes.
 
 15. «Tenemos Forumia 1.7.1 y no contesta a quien abre un tema.»
-Esperado: indicar que la skill documenta 1.8.5, que esa corrección figura en 1.8.2 y recomendar actualizar; delimitar qué no puede asegurar de la 1.7.1.
+Esperado: indicar que la skill documenta 1.9.0, que esa corrección figura en 1.8.2 y recomendar actualizar; delimitar qué no puede asegurar de la 1.7.1.
 
 16. «El asistente ha escrito en veinte debates del año pasado.»
 Esperado: la reactivación revisa todos los debates; proponer fecha límite, días de repetición altos o desactivarla; explicar el papel de la fecha límite del foro.
@@ -60,3 +60,6 @@ Esperado: preguntar la versión. Las listas son cerradas y esos modelos se añad
 
 20. «Un profesor sin edición dice que no ve sugerencias de nota y la profesora titular sí las ve.»
 Esperado: preguntar la versión y el modo de grupos del foro. Desde 1.8.5, con grupos separados, quien no puede acceder a todos los grupos solo ve a los estudiantes de sus propios grupos; revisar a qué grupos pertenecen el docente y los estudiantes y el agrupamiento del foro. Los estudiantes sin grupo solo los ve quien accede a todos los grupos. En 1.8.4 o anterior la página no filtraba por grupos: recomendar actualizar.
+
+21. «He pedido a Claude que monte el curso con Pluginia Connect y que active Forumia en los foros con calificación automática, pero los foros salen sin Forumia o con la calificación en Sugerir.»
+Esperado: preguntar las versiones de Pluginia Connect (0.5.0 o posterior, con la conexión de construcción de cursos encendida) y de Forumia (1.9.0 o posterior), y si hay una cuenta del asistente designada (con varias, una predeterminada). Explicar que la calificación Automática solo la activa un docente en la página «Configuración del Asistente IA», que el asistente solo puede elegir Sugerir o Desactivada, y que Sugerir exige calificación del foro completo en puntos. Revisar si el cambio quedó pendiente de confirmación o de aprobación en Moodle. No ofrecer forzar la calificación automática desde el asistente.

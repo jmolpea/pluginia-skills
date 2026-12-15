@@ -1,6 +1,6 @@
-# Configuración de AI Roleplay (versión 1.1.2)
+# Configuración de AI Roleplay (versión 1.2.0)
 
-Nombres tal como aparecen en pantalla en español. Entre paréntesis, el valor de fábrica. Revisado el 17-11-2026. Explicación ampliada para personas: https://claude.ai/artifact/9rrxnBoMsHAgMzhKErn92D
+Nombres tal como aparecen en pantalla en español. Entre paréntesis, el valor de fábrica. Revisado el 15-12-2026. Explicación ampliada para personas: https://claude.ai/artifact/9rrxnBoMsHAgMzhKErn92D
 
 ## Ajustes del sitio
 Ruta: Administración del sitio › Extensiones › Módulos de actividad › AI Roleplay. Una sola página con secciones; arriba hay un enlace al manual de configuración. Todo se aplica tras «Guardar cambios».
@@ -22,7 +22,7 @@ Recomendación: una clave dedicada a Moodle y un límite de gasto mensual en la 
 Recomendación: OpenAI o Gemini para calidad; navegador para coste cero; con Anthropic o DeepSeek como proveedor de chat hay que elegir aquí otra opción.
 
 ### Voz en tiempo real
-- Motor de voz (Por turnos): Por turnos, OpenAI Realtime, Gemini Live.
+- Motor de voz (Por turnos): Por turnos, OpenAI Realtime, Gemini Live. Su descripción advierte que en tiempo real la transcripción que se guarda y se evalúa, también la del avatar, la comunica el navegador del alumno y no se puede contrastar con la llamada; recomienda mantener activada la revisión del profesor.
 - Modelo de OpenAI Realtime / Modelo de Gemini Live. Visibles solo con su motor.
 - Voz en tiempo real por defecto (marin / Kore). Se usa cuando la voz del avatar no existe en el motor en directo.
 Recomendación: activar solo tras actualizar el aviso de privacidad, con actividades de un avatar y empezando por un grupo pequeño; cuesta bastante más por minuto.
@@ -43,7 +43,7 @@ Recomendación: no retirar la clave de un proveedor anterior mientras haya activ
 - Sal de anonimización (vacía). Normalmente no se toca.
 
 ### Aviso RGPD
-- Texto del aviso RGPD (texto estándar). HTML. Vacío: se muestra el estándar. Recomendación: nombrar al proveedor real, enlazar la política de privacidad y mencionar el tiempo real si se usa. Tras actualizar desde versiones antiguas, comprobar que el texto guardado no esté desfasado.
+- Texto del aviso RGPD (texto estándar). HTML. Vacío: se muestra el estándar. El estándar menciona el nombre de pila y los dos modos de voz. Debajo del texto, cada actividad añade siempre un párrafo, que no se puede quitar, con lo que envía según su motor de voz real: por turnos, nombre de pila y texto, sin voz; en tiempo real, la voz (del navegador a OpenAI o Google) y el nombre de pila. Recomendación: nombrar al proveedor real y enlazar la política de privacidad. Los sitios actualizados conservan su texto guardado: el estándar anterior decía que el audio no se envía al proveedor de IA, falso en tiempo real; si se usa el tiempo real, cambiarlo. Mientras el texto guardado sea ese y el motor sea de tiempo real, el ajuste muestra un aviso amarillo; el plugin nunca cambia el texto.
 
 ### Avanzado
 - Tiempo de espera de la solicitud API (segundos) (120).
@@ -96,6 +96,9 @@ Recomendación: lo que el alumno no debe saber va en la personalidad, no en el e
 - Entregas: lista de intentos y detalle con avisos, resumen, conversación, desglose, «Recalcular evaluación final», nota y comentario, «Publicar calificación», «Guardar cambios», «Retirar la nota y devolverla a revisión» y borrado.
 - Excepciones de usuario/grupo: Tipo de excepción, Usuario o Grupo, Intentos máximos, Apertura, Cierre.
 - Reinicio del curso: casillas para borrar intentos y evaluaciones, y para borrar excepciones (marcadas de fábrica).
+
+## Desde un asistente de IA (Pluginia Connect)
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción activada, un asistente de IA puede crear o cambiar la actividad con los ajustes del formulario, salvo la imagen personalizada de los avatares, y siempre con confirmación en el asistente o aprobación en Moodle. Los ajustes del sitio no se pueden tocar desde ahí. Detalle en la referencia de funcionamiento y de límites.
 
 ## Perfiles de configuración recomendados
 | Objetivo | Sitio | Actividad |

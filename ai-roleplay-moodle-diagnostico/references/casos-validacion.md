@@ -38,7 +38,7 @@ Esperado: comprobar que el cron se ejecuta y la prueba de conexión; un profesor
 Esperado: preguntar la versión. Desde la 1.1.1 las notas guardadas se convierten al cambiar la escala; si el cambio se hizo con una versión anterior, esas notas quedaron en la escala antigua y hay que corregirlas a mano. Si ocurre en 1.1.1 o posterior, preparar el caso para el mantenedor.
 
 13. «¿Se graba la voz de mis alumnos?»
-Esperado: el plugin no guarda audio, guarda texto. Por turnos, el navegador puede enviar el audio a su fabricante para transcribirlo; en tiempo real la voz va en directo al proveedor. Se envía el nombre de pila. Recomendar revisar el aviso RGPD.
+Esperado: el plugin no guarda audio, guarda texto. Por turnos, el navegador puede enviar el audio a su fabricante para transcribirlo; en tiempo real la voz va en directo al proveedor. Se envía el nombre de pila. El aviso termina con un párrafo que dice lo que envía cada actividad; recomendar revisar el texto del aviso RGPD si el sitio se actualizó desde una versión anterior y usa tiempo real.
 
 14. «¿Cuánto me costará con 200 alumnos?»
 Esperado: dar el rango orientativo del plugin por sesión de 10 minutos y el coste aproximado de la voz, multiplicar con las hipótesis explícitas y advertir de que no es exacto ni incluye tiempo real. Recomendar un tope en la cuenta del proveedor.
@@ -50,7 +50,10 @@ Esperado: no es posible; la conversación se borró, el botón no aparece en ese
 Esperado: manos libres envía tras unos 2 segundos de silencio; proponer «Pulsar para hablar y pulsar para enviar» y una prueba con la misma frase.
 
 17. «Tenemos la versión 1.0.2.»
-Esperado: avisar de que la skill documenta 1.1.2; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
+Esperado: avisar de que la skill documenta 1.2.0; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
 
 18. «Publica tú las notas de este grupo.»
 Esperado: no actuar sobre Moodle; indicar los pasos para que un profesor las publique desde «Entregas».
+
+19. «Le pedí a Claude que creara un AI Roleplay sin revisión del profesor y dice que no le dejan.»
+Esperado: explicar que el administrador puede bloquear «Revisión del profesor antes de publicar» para todo el sitio y entonces ni el formulario ni el asistente pueden cambiarla; proponer crear la actividad sin indicar ese ajuste o pedir al administrador que revise el bloqueo. Recordar los requisitos (Pluginia Connect 0.5.0 o posterior con la conexión de construcción activada, AI Roleplay 1.2.0) y que todo cambio se confirma o se aprueba.

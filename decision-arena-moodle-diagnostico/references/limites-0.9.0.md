@@ -1,6 +1,6 @@
-# Límites y valores por defecto: 0.8.2
+# Límites y valores por defecto: 0.9.0
 
-Valores verificados en la revisión estática del 17-11-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores verificados en la revisión estática del 15-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Ajustes del sitio (valores de fábrica)
 | Ajuste en pantalla | Valor de fábrica | Límites y notas |
@@ -76,6 +76,14 @@ Las actividades creadas antes de 0.8.0 conservan «Último intento» como métod
 - Solo conexiones seguras y sin seguir redirecciones. Espera de conexión: entre 3 y 10 segundos, la mitad del tiempo de espera configurado.
 - No hay dirección de servidor configurable ni proveedores «compatibles»: solo los cuatro citados o el subsistema de IA de Moodle.
 - No hay cuotas, topes de gasto ni límites por usuario en el plugin. El control del gasto está en el proveedor o en el subsistema de IA de Moodle.
+
+## Creación desde un asistente de IA (Pluginia Connect, desde la 0.9.0)
+- Requisitos: Pluginia Connect 0.5.0 o posterior con la conexión de construcción de cursos activada.
+- Escenario enviado por el asistente: de 2 a 60 situaciones (decisiones y finales), hasta 8 opciones por decisión, hasta 8 variables de estado y de 1 a 10 criterios. Título del escenario, de cada situación y nombre de variable o criterio: hasta 255 caracteres. Texto de una opción: hasta 500; consecuencia: hasta 2.000; descripción de un criterio: hasta 1.000; situación: hasta 20.000 caracteres después de limpiar el texto.
+- Variables: mínimo 0, máximo 100 e inicial a medio camino si no se indican; el máximo debe superar al mínimo y el inicial estar entre ambos. Efectos de una opción: entre -100.000 y 100.000. Puntos de una opción o de un final: entre -1.000 y 1.000. Puntuación máxima de un criterio: mayor que 0 y hasta 1.000.
+- Plantillas al crear: las tres del formulario o el escenario vacío; de fábrica, «Respuesta coordinada a una incidencia crítica».
+- Ajustes: «Intentos permitidos» 0 (ilimitado), 1, 2, 3, 4, 5 o 10 (de fábrica, 1); «Calificación máxima» mayor que 0 y hasta 1.000 (de fábrica, 100); «Límite de tiempo» de 0 a 1.440 minutos (de fábrica, sin límite); «Número máximo de decisiones» de 0 a 50; «Intentos a finalizar» de 0 a 100 y no más que los permitidos; peso de la IA de 1 a 100; confianza de 0 a 1; hasta 8 criterios de la IA; orientaciones para la IA hasta 4.000 caracteres. El resto de valores de fábrica, como en el formulario.
+- El «Modelo de IA» no se puede elegir: el que fije el administrador.
 
 ## Constructor y redacción con IA
 - Descripción para redactar con IA: hasta 12.000 caracteres. Decisiones aproximadas: de 2 a 8 (de fábrica, 4).

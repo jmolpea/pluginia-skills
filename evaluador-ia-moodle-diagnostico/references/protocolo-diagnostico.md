@@ -1,6 +1,6 @@
 # Protocolo de casos
 
-Revisado para la versión 1.8.3 el 10-12-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
+Revisado para la versión 1.9.0 el 14-12-2026. Las filas sobre «Analizar prompt» y «Probar corrección» solo se aplican desde 1.8.0. En versiones anteriores, los casos de la fila «no se ha podido calificar» no dejaban ninguna nota.
 
 ## Ficha mínima
 Pedir según la consulta:
@@ -33,6 +33,7 @@ No exigir todo para contestar una pregunta simple. No pedir claves ni acceso adm
 | No aparecen «Analizar prompt» ni «Probar corrección» | Casilla de activar sin marcar; licencia no válida o clave de API vacía (aviso de «no disponible»); versión anterior a 1.8.0; rol sin permiso para configurar AI Tutor | Versión instalada; estado de la casilla; aviso mostrado |
 | La prueba o el análisis devuelven un error | Tope diario de pruebas agotado; fallo o tiempo de espera del proveedor; clave rechazada; ejemplo sin contenido legible; respuesta del análisis ilegible | Texto exacto del mensaje; pruebas restantes que indica la página |
 | La prueba da una nota y la entrega real otra | Variación normal de la IA; cambios escritos pero no guardados al probar; contenido distinto; la entrega real era una reentrega o chocó con un tope | Si se guardó el formulario; contenido y formato de ambas; número de intento |
+| El asistente de IA no puede activar o cambiar el evaluador en una tarea | Pluginia Connect anterior a 0.5.0 o su conexión de construcción de cursos apagada; AI Tutor anterior a 1.9.0 (el asistente no lo ofrece); la persona conectada no tiene el permiso «Gestionar la configuración de AI Tutor en una tarea» o los de Pluginia Connect para editar actividades; rechazo con motivo: la actividad no es una tarea, licencia no válida y prueba terminada al encenderlo, reentregas sin publicación directa, persona no matriculada con permiso para calificar, valor fuera de rango o texto demasiado largo; el cambio quedó pendiente de confirmar en el asistente o de aprobar en Moodle | Versiones de los dos plugins; si la conexión de construcción está encendida; rol de la persona en el curso; motivo literal que devolvió el asistente; si hay una aprobación pendiente |
 | Aviso de autenticación a los administradores | Clave errónea, caducada, sin saldo o de otro proveedor | Proveedor elegido frente a la clave; cuenta del proveedor |
 
 Cada fila es una lista de hipótesis: ninguna queda confirmada sin su comprobación.

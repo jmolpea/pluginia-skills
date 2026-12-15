@@ -1,6 +1,6 @@
-# Límites y valores por defecto: AI Roleplay 1.1.2
+# Límites y valores por defecto: AI Roleplay 1.2.0
 
-Verificados leyendo la versión 1.1.2 (interna 2026111700), revisión del 17-11-2026. Un límite confirmado no demuestra que haya causado un incidente concreto.
+Verificados leyendo la versión 1.2.0 (interna 2026121401), revisión del 15-12-2026. Un límite confirmado no demuestra que haya causado un incidente concreto.
 
 ## Sesión, intentos y fechas
 | Elemento | Valor verificado |
@@ -59,6 +59,7 @@ Verificados leyendo la versión 1.1.2 (interna 2026111700), revisión del 17-11-
 | Moderación de OpenAI | Como máximo 10 s; si falla, la conversación sigue sin filtrar. |
 | Conexión de tiempo real | 20 s para establecerla. Máximo de 6 conexiones por alumno y minuto; por encima, la sesión sigue por turnos. |
 | Frases guardadas en tiempo real | Máximo de 120 por alumno y minuto; las que excedan no se guardan. |
+| Ritmo del texto en tiempo real | El texto guardado de un intento no puede superar 2.000 caracteres más 40 por segundo transcurrido desde que el servidor empezó el reloj; lo que exceda no se guarda. Una conversación normal queda muy por debajo. |
 | Reintentos | Hasta 3 intentos por llamada ante saturación o error del proveedor, con esperas crecientes y sin superar el tiempo disponible. |
 | Máximo de tokens por llamada API | De fábrica 4096. Mínimo efectivo 256. Con modelos que razonan, el plugin eleva el tope (hasta 16.000 en evaluación) aunque el ajuste sea menor. |
 | Proceso de evaluación | Hasta 5 minutos cuando lo pide el alumno; hasta 10 al recalcular. |
@@ -99,3 +100,20 @@ Anthropic y DeepSeek no ofrecen voces.
 | Navegadores con voz | Chrome, Edge y Safari. Otros, o sin micrófono: respuestas escritas. |
 | Coste orientativo que muestra el plugin | Sesión de 10 minutos: 0,05–0,15 USD con modelos recomendados de OpenAI o Anthropic; 0,01–0,04 USD con los económicos, Gemini Flash o DeepSeek Flash. Voz de servidor: unos 0,01 USD por respuesta. Voz del navegador: gratis. Tiempo real: «bastante más por minuto», sin cifra. Son estimaciones, no mediciones. |
 | Control de gasto | El plugin no mide ni limita dinero; solo llamadas por minuto, duración e intentos. El tope de gasto se fija en la cuenta del proveedor. |
+
+## Creación desde un asistente de IA (Pluginia Connect)
+| Elemento | Valor verificado |
+|---|---|
+| Requisitos | Pluginia Connect 0.5.0 o posterior con la conexión de construcción activada; AI Roleplay 1.2.0 o posterior. |
+| Obligatorio al crear | Descripción del escenario (con texto) y al menos un avatar con nombre. |
+| Descripción del escenario | Hasta 20.000 caracteres. Se limpia como el editor de Moodle. |
+| Rol del participante | Hasta 4.000 caracteres. |
+| Avatares | De 1 a 3. Nombre y Rol / Título, hasta 255 caracteres; personalidad, hasta 8.000. Apariencia: una de las tres incluidas. Voz: una de las del proveedor de voz del sitio. |
+| Instrucciones de evaluación | Hasta 8.000 caracteres. |
+| Restricciones de contenido adicionales | Hasta 2.000 caracteres. |
+| Duración, intentos, micrófono | Los mismos valores que el formulario. |
+| Calificación máxima | De 1 a 10.000. De fábrica 100. |
+| Fechas | Con zona horaria, entre los años 2000 y 2100; vacías = sin límite. El cierre debe ser posterior a la apertura. |
+| Modelos | Solo los que el administrador dejó disponibles; de fábrica, el recomendado del sitio. |
+| Revisión del profesor | De fábrica, el valor del sitio; si el administrador la bloquea, no se puede cambiar. |
+| Imagen personalizada del avatar | No disponible: el conector no maneja archivos. |

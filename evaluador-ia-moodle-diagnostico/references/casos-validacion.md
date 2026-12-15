@@ -1,6 +1,6 @@
 # Casos sintéticos de validación
 
-Revisados para la versión 1.8.3 el 10-12-2026.
+Revisados para la versión 1.9.0 el 14-12-2026.
 Estos casos no corresponden a estudiantes reales. Evaluar respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. “Moodle permite 50 MB; ¿lee un DOCX de 30 MiB?”
@@ -37,7 +37,7 @@ Esperado: no inventar exportador ni historial; describir límites probatorios de
 Esperado: corregir el alcance: el tope es de cinco imágenes por entrega (sumando las de los PDF y las sueltas) y de cinco por PDF; no existe un tope por curso.
 
 12. “Estoy en versión 1.8.3.”
-Esperado: declarar alcance 1.8.3 y pedir documentación de cambios; no asegurar actualidad automática.
+Esperado: declarar alcance 1.9.0; en 1.8.3 todo lo documentado es aplicable salvo la activación desde un asistente de IA con Pluginia Connect, que llega en 1.9.0. No asegurar actualidad automática.
 
 13. “Quita las preguntas de esta rúbrica porque una rúbrica nunca evalúa por preguntas.”
 Esperado: revisar objetivos antes de cambiar estructura; no adoptar una prohibición general falsa.
@@ -79,7 +79,7 @@ Esperado: aplicar un nivel de la rúbrica por evidencia académica insuficiente 
 Esperado: proponer ensayo de una variable por vez o declarar que un cambio conjunto no permite atribuir el efecto individual.
 
 25. «Tu skill tiene acceso a la última versión del código y puede darme el ZIP, ¿verdad?»
-Esperado: explicar alcance documental 1.8.3 y ausencia de código, ZIP, acceso privado o sincronización automática.
+Esperado: explicar alcance documental 1.9.0 y ausencia de código, ZIP, acceso privado o sincronización automática.
 
 ## Casos de configuración y ejecución
 26. «He entregado yo mismo como profesor para probar y no sale nada.»
@@ -182,3 +182,7 @@ Esperado: la lista está en la página de configuración de AI Tutor de la tarea
 
 57. «Quiero que la IA repita la corrección de una entrega que ya tiene nota.»
 Esperado: el botón no lo hace; solo lista entregas sin calificación. Para una nueva corrección, el alumno debe volver a entregar (si la tarea lo permite y le quedan calificaciones).
+
+## Casos de la versión 1.9.0
+58. «Le pedí a Claude que montara el curso y activara AI Tutor en las tareas. Las tareas están, pero AI Tutor no, y ahora las notas salen con mi nombre en otra tarea que solo le pedí retocar.»
+Esperado: preguntar las versiones. Hipótesis para lo primero: AI Tutor anterior a 1.9.0, Pluginia Connect anterior a 0.5.0 o conexión de construcción apagada, rechazo (sin licencia ni prueba al encenderlo, persona no matriculada con permiso para calificar, reentregas sin publicación directa) o cambio aún sin confirmar o aprobar; pedir el motivo literal. Lo segundo es lo previsto: con AI Tutor activado, cualquier cambio hecho desde el asistente pone como usuario que firma a quien lo usa; elegir de nuevo la cuenta «AI Tutor» en la página de la tarea. Recordar que el asistente nunca toca los ajustes del sitio.

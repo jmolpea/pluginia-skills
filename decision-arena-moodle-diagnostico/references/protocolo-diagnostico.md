@@ -23,7 +23,7 @@ Comprobación: ajustes de la actividad, justificaciones en la ruta de decisiones
 Causa probable: el cron de Moodle no se ejecuta o las tareas puntuales están atascadas. Comprobación por el administrador en la lista de tareas ad hoc y en el estado del cron. No es un fallo del proveedor mientras no cambie de estado.
 
 ### «Fallback aplicado» o incidencia «Crítica»
-Leer el mensaje de error (requiere el permiso de ver detalles de la IA; por defecto, profesor con edición y gestor).
+Leer el mensaje de error (requiere el permiso de ver detalles de la IA; por defecto, profesor con edición y gestor). Si el docente solo ve «El proveedor de IA devolvió un error. Solo los administradores del sitio pueden ver el detalle», pedir al administrador del sitio el texto completo, que él ve en el mismo sitio, o que lo reproduzca con la prueba de conexión.
 - Falta la clave de API: escribirla o cambiar de proveedor.
 - Ningún proveedor del sitio ofrece generación de texto: configurar uno en la IA de Moodle.
 - Error con código 401: clave incorrecta. 404: modelo inexistente o retirado. 429: saldo o límite de peticiones. 400: el modelo rechaza la petición; probar otro.
@@ -93,6 +93,16 @@ No comprobable: falta evidencia decisiva; explicar qué dato permitiría avanzar
 
 ### La página «Actividades» del curso dice que la información de Decision Arena no está disponible
 Causa: Moodle 5.0 o posterior con una versión del plugin anterior a la 0.8.2, que no aportaba resumen. No es un fallo de configuración. Solución: actualizar a la 0.8.2 o posterior. Si con la 0.8.2 un docente ve ceros, comprobar el modo de grupos separados y si pertenece a algún grupo.
+
+### El asistente de IA no puede crear o cambiar la actividad
+Comprobar en este orden:
+1. Versión de Pluginia Connect: hace falta la 0.5.0 o posterior.
+2. Conexión de construcción de cursos: el administrador debe activarla en Pluginia Connect (sus herramientas vienen apagadas) y el asistente debe estar conectado a ella o a la completa. Si el asistente no ofrece Decision Arena entre los tipos de actividad, suele ser esto o el punto 3.
+3. Versión de Decision Arena: con una anterior a la 0.9.0, el tipo no existe para el asistente.
+4. Permisos de la persona que conectó el asistente: los mismos del formulario («Añadir una nueva actividad Decision Arena» y gestionar las actividades del curso). Con la cuenta de esa persona, comprobar si puede crear la actividad a mano.
+5. Rechazos con motivo: el escenario ya tiene intentos de alumnos (no se puede sustituir; editarlo en el constructor); escenario incompleto (situaciones inalcanzables, decisiones sin camino a un final, entrada que es un final, claves repetidas); plantilla en una actividad ya creada; ajustes de IA con la IA del plugin desactivada en el sitio; «Intentos finalizados» sin finalización automática o mayor que los intentos permitidos; IA con «Sin justificación»; calificación máxima 0.
+6. Cambio pendiente: si la operación requiere aprobación en Moodle, no se aplica hasta que alguien la apruebe.
+Pedir el mensaje literal que devuelve el asistente: indica el ajuste afectado.
 
 ## Escalamiento
 Entregar una ficha breve: versiones, síntoma, comportamiento esperado, configuración relevante, reproducción anonimizada, resultados observados, hipótesis descartadas y evidencia faltante.

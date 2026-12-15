@@ -1,6 +1,6 @@
-# Configuración de Decision Arena 0.8.2
+# Configuración de Decision Arena 0.9.0
 
-Nombres tal como se ven en pantalla en español. Valores y límites: ver limites-0.8.2.md. Manual público con explicaciones y simuladores: https://claude.ai/artifact/LWRnWzs6sxsFBc3Nx2AD3K
+Nombres tal como se ven en pantalla en español. Valores y límites: ver limites-0.9.0.md. Manual público con explicaciones y simuladores: https://claude.ai/artifact/LWRnWzs6sxsFBc3Nx2AD3K
 
 ## Ajustes del sitio
 Ubicación: Administración del sitio › Extensiones › Módulos de actividad › Decision Arena. Todos tratan de la IA, que es opcional. Si no se usa IA, no hay nada que configurar.
@@ -51,9 +51,12 @@ Ubicación: actividad › Configuración.
 - **Confianza necesaria para liberar automáticamente** (avanzado): solo si no se exige aprobación.
 
 ### Avanzado y finalización
-- **Editar a mano el JSON del escenario** y **JSON del escenario**: solo usuarios avanzados; sustituye el escenario. Preferir importar y exportar en el constructor.
+- **Editar a mano el JSON del escenario** y **JSON del escenario**: solo usuarios avanzados; sustituye el escenario. Solo aparece a quien puede editar escenarios en el constructor. Preferir importar y exportar en el constructor.
 - **Intentos finalizados / Intentos a finalizar**: condición de finalización propia. El formulario no deja pedir más intentos de los permitidos.
 - Grupos y restricciones de acceso: estándar de Moodle. Para abrir o cerrar por fecha, usar restricciones de acceso.
+
+### Desde un asistente de IA (Pluginia Connect, desde la 0.9.0)
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción de cursos activada, un asistente de IA puede rellenar los ajustes de esta página y el escenario completo, con los mismos permisos y comprobaciones que el formulario. No puede elegir el «Modelo de IA» ni tocar ajustes del sitio o archivos, ni sustituir el escenario si ya hay intentos. Detalle en funcionamiento-0.9.0.md y límites en limites-0.9.0.md.
 
 ## Constructor de escenarios
 - Variables: nombre, «Qué es bueno», valor inicial, mínimo y máximo. Dos a cuatro variables suelen bastar.

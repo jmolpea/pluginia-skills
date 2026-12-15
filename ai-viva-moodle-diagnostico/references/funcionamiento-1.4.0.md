@@ -1,6 +1,6 @@
-# Funcionamiento de AI Viva 1.3.2
+# Funcionamiento de AI Viva 1.4.0
 
-Documentación funcional derivada de una revisión estática de la versión 1.3.2 (versión interna 2026111700), revisada el 17-11-2026. Todo lo que sigue es «hecho verificado en el código» salvo que se marque como hipótesis. No se ha ejecutado en un Moodle para escribir este documento.
+Documentación funcional derivada de una revisión estática de la versión 1.4.0 (versión interna 2026121401), revisada el 15-12-2026. Todo lo que sigue es «hecho verificado en el código» salvo que se marque como hipótesis. No se ha ejecutado en un Moodle para escribir este documento.
 Manual público: https://claude.ai/artifact/RckemidnHhdYikr8HM2XHQ
 
 ## Qué es
@@ -14,7 +14,7 @@ La clave está ligada a la dirección web exacta del sitio y se valida sin conex
 Sin licencia válida (evaluación terminada, clave caducada o de otra dirección) la actividad muestra un mensaje de bloqueo en lugar de la defensa y no se hace ninguna llamada a la IA, tampoco desde tareas en segundo plano. Los datos ya guardados no se borran.
 
 ## Flujo del alumno
-1. Aviso de privacidad. Se muestra antes de cada intento. Al marcar la casilla y pulsar el botón de inicio se crea el intento. Sin consentimiento no se puede subir nada.
+1. Aviso de privacidad. Se muestra antes de cada intento. Al marcar la casilla y pulsar el botón de inicio se crea el intento. Sin consentimiento no se puede subir nada. El aviso incluido dice qué se envía a OpenAI (documento, audio, capturas y, de vuelta, las transcripciones y los análisis que escribe la IA). Al final, también con un aviso propio del sitio, se añaden solos dos datos de la actividad: cuándo se borran las grabaciones (días después de publicarse la nota; se guardan mientras la nota espera revisión) y si un docente revisa la nota de la IA antes de publicarla o se publica sola.
 2. Paso 1, documento. Sube un PDF y confirma; no puede cambiarlo en ese intento. El análisis se hace nada más subirlo; si el servidor no puede hacerlo en ese momento o falla, queda en cola para el cron. Además, desde 1.3.1 queda programada una tarea de respaldo que repite el análisis a los 30 minutos si se interrumpió sin dar error (lo mismo en la presentación); si el intento ya avanzó, no hace nada. La página consulta el estado cada pocos segundos y avanza sola.
 3. Paso 2, presentación. El navegador pide micrófono y después la pantalla o ventana a compartir. Cuenta atrás de 5 segundos, grabación con cronómetro y avisos cuando quedan 2 minutos y 1 minuto; al agotarse el tiempo se detiene sola. El alumno revisa la grabación y la envía o vuelve a grabar. Se suben tres cosas: el vídeo (para el docente), el audio en partes de 4 minutos (para transcribir) y capturas de pantalla periódicas (para el análisis visual). No se graba la cámara.
 4. Paso 3, tribunal. Pantalla previa con prueba de micrófono obligatoria. Al iniciar, el presidente (miembro 1) da la bienvenida y pide un resumen. Después los examinadores preguntan por turnos en orden 1, 2, 3, 1… El alumno responde pulsando un botón, hablando y volviéndolo a pulsar. Cada respuesta se transcribe, se muestra en pantalla y genera la siguiente pregunta, que se oye con la voz del examinador. Si el audio no llega se reintenta y, si sigue sin llegar, la pregunta se muestra solo como texto.
@@ -57,11 +57,12 @@ Al libro de calificaciones solo llegan notas publicadas; con varios intentos, la
 Un intento nuevo solo puede empezar cuando el anterior está calificado y publicado, la actividad está abierta para ese alumno y no se ha alcanzado su máximo de intentos.
 
 ## Qué puede hacer el profesorado (página de entregas)
-Ver cada intento: PDF, vídeo, transcripción, análisis, conversación con el audio de cada respuesta, puntuación por paso y alertas.
-Guardar una nota y comentarios editados (queda marcada como editada), publicar, retirar una nota publicada, eliminar el intento.
+Ver cada intento: PDF, vídeo, transcripción, análisis, conversación con el audio de cada respuesta, puntuación por paso y alertas. El PDF se descarga, no se abre dentro de Moodle (medida de seguridad); el vídeo y los audios se reproducen en la página. El documento se guarda siempre con extensión .pdf, aunque el alumno lo subiera con otro nombre, y solo se acepta si su contenido es un PDF.
+Guardar una nota y comentarios editados (queda marcada como editada), publicar, retirar una nota publicada. Eliminar el intento solo puede hacerlo quien además puede gestionar la actividad (profesor con edición y gestor, de fábrica); el profesor sin edición no ve el botón.
 Regenerar: solo el análisis del documento, solo el de la presentación, solo la evaluación final, o todo. Cualquier opción termina repitiendo la evaluación final. Solo en intentos ya entregados.
 Efectos de regenerar: no se notifica al alumno; una nota o comentarios editados por un docente se conservan (solo se actualizan la propuesta de la IA y el desglose); el estado de revisión no cambia nunca (desde 1.3.1 una regeneración no publica por sí sola una nota retenida o retirada: la publica un docente, y entonces se avisa al alumno).
-Con grupos separados, un docente sin acceso a todos los grupos solo ve, descarga y regenera intentos de alumnos de sus grupos.
+Con grupos separados, un docente sin acceso a todos los grupos solo ve, descarga y regenera intentos de alumnos de sus grupos, y en las excepciones solo ve, crea, cambia y borra las de sus grupos y las de los alumnos de sus grupos.
+Registros de Moodle: quedan anotados la consulta del detalle de un intento, guardar una nota, publicarla, retirarla, regenerar el análisis, la evaluación de la IA (a nombre de quien la lanzó: el alumno, el docente que regenera o el sistema), eliminar un intento y crear, cambiar o borrar una excepción.
 
 ## Tareas programadas
 Cierre de tribunales abandonados: cada 10 minutos.
@@ -77,12 +78,12 @@ No se guarda un historial de las instrucciones enviadas a la IA ni de cada llama
 «Añadir una actividad AI Viva»: profesor con edición y gestor.
 «Ver la actividad AI Viva»: alumno, profesores y gestor; invitados no.
 «Enviar una presentación»: solo alumno; denegado a profesores y gestores, que por eso no pueden hacer la defensa con su cuenta.
-«Ver todas las entregas» y «Calificar entregas»: profesores (con y sin edición) y gestor. Calificar incluye publicar, retirar, regenerar y eliminar.
+«Ver todas las entregas» y «Calificar entregas»: profesores (con y sin edición) y gestor. Calificar incluye publicar, retirar y regenerar. Eliminar un intento exige además el permiso general de Moodle «Gestionar actividades», que de fábrica tienen el profesor con edición y el gestor.
 «Gestionar anulaciones de usuario y grupo»: profesor con edición y gestor.
 «Gestionar la configuración del plugin»: gestor; solo sirve para ver el aviso del periodo de evaluación. La página de ajustes del sitio la controla el permiso general de administración de Moodle.
 
 ## Privacidad, copias de seguridad y finalización
-Implementa la API de privacidad de Moodle: exporta y borra intentos, conversaciones, archivos y excepciones de usuario; de un docente exporta las notas que editó y, al borrar sus datos, la nota se conserva marcada como editada.
+Implementa la API de privacidad de Moodle: declara todos los datos que guarda y lo que se envía a OpenAI (incluidos los análisis que la IA escribe, que se le vuelven a enviar); exporta y borra intentos (con sus fechas de tribunal, de último cambio y de calificación), conversaciones, archivos y excepciones de usuario; de un docente exporta las notas que editó y, al borrar sus datos, la nota se conserva marcada como editada.
 Copia de seguridad: la configuración de la actividad, los avatares personalizados y las excepciones de grupo viajan siempre; intentos, archivos y excepciones de usuario solo si se incluyen datos de usuario. Las claves de API y la licencia no viajan.
 Finalización: condición propia «completar los tres pasos», que se cumple al terminar el tribunal aunque la nota no esté publicada. También admite las condiciones estándar por calificación.
 Notificaciones: «Calificación de AI Viva publicada» (alumno) y «Entrega de AI Viva pendiente de revisión» (docentes); cada usuario las gestiona en sus preferencias.
@@ -99,6 +100,16 @@ Profesores y gestor (quien tiene «Ver todas las entregas»): «Fecha de cierre�
 Alumnos: «Fecha de cierre» (la suya, con excepciones), «Tu estado» (estado de su último intento: «Sin empezar» si no tiene ninguno, el paso en que está, «Pendiente de evaluación», «Evaluándose», «En revisión» si hay nota sin publicar, o «Calificada» si está publicada) e «Intentos» («usados de máximo», con «Ilimitado» si no hay límite; cuenta todos los intentos empezados).
 Moodle añade por su cuenta las columnas de calificación y finalización. Con grupos separados, un docente sin acceso a todos los grupos solo cuenta a los alumnos de los grupos que puede ver; si no está en ningún grupo, los contadores salen a cero.
 
-## Lo que la versión 1.3.2 no hace
+## Crear o cambiar la actividad desde un asistente de IA (nuevo en 1.4.0)
+Si el sitio tiene Pluginia Connect 0.5.0 o posterior (otro plugin de Pluginia que conecta Moodle con asistentes como Claude, ChatGPT o Copilot) y el administrador ha encendido su conexión de construcción de cursos, que viene apagada, un asistente puede crear una actividad AI Viva dentro de un curso o cambiar una existente. Sin Pluginia Connect no cambia nada.
+Requisitos: AI Viva 1.4.0 o posterior (con una versión anterior el asistente no ofrece este tipo de actividad) y, para la persona conectada, los mismos permisos que el formulario: gestionar actividades en el curso y «Añadir una actividad AI Viva». El asistente actúa como esa persona.
+Control: cada cambio se confirma en el asistente o se aprueba dentro de Moodle, según el tipo de cambio y la política del sitio, viendo antes un resumen de los ajustes que se van a poner.
+Qué puede poner: los mismos ajustes que el formulario de la actividad (ver configuracion.md y los valores admitidos en limites-1.4.0.md). Lo que no indique toma el valor de fábrica del formulario en una actividad nueva, o conserva el actual en una existente. Nombre, descripción, visibilidad, restricciones de acceso y modo de finalización los pone Pluginia Connect como en cualquier actividad; la condición «El estudiante debe completar los tres pasos» solo cuenta con finalización automática.
+Qué no puede: ningún ajuste del sitio (licencia, claves, modelos permitidos, máximo global de vídeo, aviso RGPD, moderación, tokens), ninguna clave; no sube archivos, así que no puede poner una imagen personalizada de avatar (sí conservar una ya subida; si se elige imagen personalizada sin archivo, se ve un avatar incluido); no gestiona excepciones, entregas, notas ni su publicación.
+Reglas: las mismas comprobaciones que el formulario, con sus mismos motivos, más unos techos propios de esta vía (ver límites). Cambiar la calificación máxima con intentos calificados convierte las notas igual que al guardar el formulario.
+Borrado: Pluginia Connect solo puede borrar una actividad que creó él mismo y que no tenga intentos ni notas de alumnos, siempre con aprobación en Moodle.
+Formulario: sus comprobaciones se trasladaron a una pieza compartida con el asistente, sin cambios: mismos valores admitidos y mismos mensajes de error que en 1.3.2.
+
+## Lo que la versión 1.4.0 no hace
 No tiene entregas en grupo, ni eventos de calendario para las fechas, ni informe de costes o de uso, ni exportación de evaluaciones.
 No detecta plagio ni compara trabajos entre alumnos: las alertas de integridad salen solo de incoherencias entre el documento y lo dicho.

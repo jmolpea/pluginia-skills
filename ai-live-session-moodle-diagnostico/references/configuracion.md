@@ -1,6 +1,6 @@
-# Configuración de AI Live Session 1.0.3
+# Configuración de AI Live Session 1.1.0
 
-Nombres tal como aparecen en pantalla (idioma español). Revisado el 17-11-2026. Detalle visual y simuladores en el manual: https://claude.ai/artifact/J58N9JJybXxofoznCsvqro
+Nombres tal como aparecen en pantalla (idioma español). Revisado el 15-12-2026. Detalle visual y simuladores en el manual: https://claude.ai/artifact/J58N9JJybXxofoznCsvqro
 
 ## Ajustes del sitio
 Dónde: Administración del sitio › Extensiones › Módulos de actividad › AI Live Session. Solo administradores.
@@ -54,6 +54,9 @@ Dónde: barra «Tutor» de la actividad › Diseñador › Editar.
 | Evaluación | Criterio, Peso, Excelente, Suficiente, Insuficiente; Instrucciones adicionales para la IA evaluadora; Pesos de la nota | Plantillas: Defender un trabajo, Hablar con un cliente. Criterios observables en lo que dice el alumno |
 
 Borradores con IA: preguntas y misión necesitan el «Texto del vídeo»; avatar y rúbrica necesitan la misión. Las preguntas se añaden; lo demás sustituye. Nada cambia hasta pulsar «Usar este borrador».
+
+## Desde un asistente de IA (Pluginia Connect)
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción de cursos encendida por el administrador, un asistente de IA puede crear o cambiar la sesión con los mismos ajustes de la actividad y del diseñador, y con los permisos del docente que lo conecta (para los bloques, también el del diseñador, «Gestionar las interacciones del vídeo»). Cada cambio se confirma en el asistente o se aprueba en Moodle. No sube vídeos ni imágenes del avatar (solo conserva los ya subidos), no toca ajustes del sitio, no cambia la revisión por un tutor si el administrador la bloqueó, solo elige modelos habilitados y voces del sitio, y no usa borradores con IA ni crea excepciones. No quita bloques con trabajo de alumnos ni sustituye preguntas ya respondidas. Detalle en funcionamiento y límites.
 
 ## Excepciones
 Barra «Tutor» › Excepciones. Por usuario o por grupo: Intentos, Apertura, Cierre. La del usuario manda sobre las de sus grupos; entre varios grupos se aplica lo más generoso.

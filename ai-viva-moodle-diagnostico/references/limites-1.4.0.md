@@ -1,6 +1,6 @@
-# Límites y valores por defecto de AI Viva 1.3.2
+# Límites y valores por defecto de AI Viva 1.4.0
 
-Verificados en una revisión estática de la versión 1.3.2, revisada el 17-11-2026. «Fijo» significa que no hay ajuste para cambiarlo. Que un límite exista no demuestra que haya causado un incidente concreto.
+Verificados en una revisión estática de la versión 1.4.0, revisada el 15-12-2026. «Fijo» significa que no hay ajuste para cambiarlo. Que un límite exista no demuestra que haya causado un incidente concreto.
 
 ## Licencia
 | Concepto | Valor |
@@ -70,6 +70,25 @@ Verificados en una revisión estática de la versión 1.3.2, revisada el 17-11-2
 | Duración indicada de una regeneración | 1 a 3 minutos |
 | Borrado nocturno de grabaciones | 02:30 |
 
+## Valores que admite un asistente de IA (Pluginia Connect, desde 1.4.0)
+Lo que no se indica toma el valor de fábrica del formulario (actividad nueva) o conserva el actual (actividad existente).
+| Ajuste (nombre en pantalla) | Admitido por el asistente | Diferencia con el formulario |
+|---|---|---|
+| Número máximo de intentos | 1, 2, 3 o ilimitado | Igual |
+| Apertura · Cierre | Fecha y hora con zona horaria, o sin fecha; cierre posterior a la apertura; entre los años 2000 y 2100 | Igual regla de orden |
+| Tamaño máximo del PDF (MB) | 1 a 100 | El formulario no pone techo |
+| Duración máxima de la presentación | 5, 10, 15 o 30 minutos | Igual |
+| Tamaño máximo del archivo de video (MB) | 1 hasta el máximo global del sitio | Igual |
+| Duración de la sesión del tribunal (minutos) | 1 a 120 | El formulario no pone techo |
+| Modelos de IA (tres) | Solo los permitidos por el administrador | Igual |
+| Voz TTS | Las trece voces del formulario | Igual |
+| Avatar | Uno de los tres incluidos, o conservar la imagen ya subida | No puede subir imagen |
+| Nombre y Rol / Cargo del examinador | Hasta 255 caracteres, una línea | Igual tamaño |
+| Instrucciones y prompts | Hasta 200 000 caracteres las instrucciones, 20 000 cada prompt | El formulario no fija este tope |
+| Calificación máxima | 1 a 1000 | El formulario no pone techo |
+| Pesos (%) | Los tres juntos, de 0 a 100 y sumando 100 | En el formulario se guardan siempre los tres |
+| Conservar las grabaciones (días) | 0 a 3650 | El formulario no pone techo |
+
 ## Llamadas a la IA
 | Concepto | Valor |
 |---|---|
@@ -98,4 +117,4 @@ Si la excepción lleva apertura y cierre, el cierre debe ser posterior a la aper
 
 ## Precios orientativos que muestra el plugin
 Por millón de tokens de entrada / salida: GPT-6.1 Sol 2 $ / 10 $; GPT-6 Astra 10 $ / 50 $; GPT-6 Luna 0,10 $ / 0,50 $. Transcripción: unos 0,0045 $ por minuto. Las voces se facturan aparte.
-Son los precios de lista que conocía la versión 1.3.2; los vigentes son los de OpenAI. El plugin no calcula ni muestra el gasto real.
+Son los precios de lista que conocía la versión 1.4.0 (los mismos que en 1.3.2); los vigentes son los de OpenAI. El plugin no calcula ni muestra el gasto real.

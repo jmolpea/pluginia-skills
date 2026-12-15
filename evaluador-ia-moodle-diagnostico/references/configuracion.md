@@ -1,6 +1,6 @@
-# Configuración de RSMAX AI Tutor 1.8.3: todos los ajustes
+# Configuración de RSMAX AI Tutor 1.9.0: todos los ajustes
 
-Nombres tal como se ven en pantalla en español. Valores de fábrica verificados el 23-11-2026.
+Nombres tal como se ven en pantalla en español. Valores de fábrica verificados el 23-11-2026 y revisados de nuevo para la versión 1.9.0 el 14-12-2026.
 Manual público con explicaciones, maquetas y simuladores: https://claude.ai/artifact/FsE6HtPSgw77e3w7uVcKsk
 Para el diseño de prompts y rúbricas, ver configuracion-pedagogica.md.
 
@@ -75,6 +75,9 @@ Junto a los botones se indica cuántas pruebas le quedan hoy al docente. Las dos
 
 Mensajes del formulario: «La configuración de AI Tutor se ha guardado correctamente»; errores si falta usuario, o si alguno de los dos topes es menor que 1.
 
+## Desde un asistente de IA (Pluginia Connect, desde 1.9.0)
+Si el sitio tiene Pluginia Connect 0.5.0 o posterior con la conexión de construcción de cursos encendida, un asistente de IA que crea o cambia una tarea puede activar AI Tutor y poner los ajustes de esta página, salvo el «Usuario que responde como IA»: con AI Tutor activado firma la persona que usa el asistente, que debe estar matriculada con permiso para calificar. Mismo permiso que la página. Nunca toca los ajustes del sitio. Detalle en funcionamiento-1.9.0.md y valores en limites-1.9.0.md.
+
 ## Combinaciones habituales
 | Situación | Configuración |
 |---|---|
@@ -86,7 +89,7 @@ Mensajes del formulario: «La configuración de AI Tutor se ha guardado correcta
 | Entregas habladas | Transcripción activada con clave de OpenAI; audios de menos de 25 MB. |
 | Fecha límite masiva | Límite diario de la tarea y tope por hora del sitio por encima del número de alumnos. |
 
-## Lo que no existe en 1.8.3
+## Lo que no existe en 1.9.0
 No hay ajustes por curso ni por categoría, ni configuración por defecto para tareas nuevas.
 No hay reintentos automáticos ni botón para reiniciar contadores. Desde 1.8.3 sí hay botón para volver a calificar: la lista «Entregas sin calificar por la IA», al final de la página de AI Tutor de la tarea, recoge los trabajos entregados sin calificación (también los entregados antes de activar AI Tutor) y permite reenviarlos de uno en uno o todos a la vez. No sirve para repetir la corrección de una entrega que ya tiene nota.
 No hay panel de uso, de coste ni de historial; solo el evento en los registros de Moodle. Las pruebas y los análisis del prompt no se guardan ni se pueden consultar después.

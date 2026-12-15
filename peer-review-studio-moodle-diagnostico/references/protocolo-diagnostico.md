@@ -58,6 +58,15 @@ Mismo origen que el feedback no publicado, o suma de máximos igual a 0.
 5. Fallo o límite del proveedor: reintentos en curso o abandonados; pedir al administrador la prueba de IA y las tareas en segundo plano.
 6. Respaldo: solo actúa con cero revisiones y tras el escalado.
 
+### El asistente de IA no puede crear o cambiar la actividad (Pluginia Connect)
+1. Pluginia Connect anterior a 0.5.0, o la conexión de construcción de cursos apagada por el administrador: el asistente no ve herramientas para crear actividades.
+2. Peer Review Studio anterior a 1.1.0: el tipo no aparece entre los que puede crear; actualizar.
+3. Permisos: quien conectó el asistente no puede gestionar actividades en el curso o no tiene «Añadir una nueva actividad Peer Review Studio».
+4. Rechazo de validación (el asistente recibe el ajuste afectado y el motivo): falta el modo de flujo de trabajo o la rúbrica al crear; Programado sin cierre o sin fecha límite de revisión, o con fechas en mal orden; reasignación igual o menor que el recordatorio; calificación para aprobar mayor que la suma de máximas; IA activada con la IA desactivada en el curso o sin proveedor; criterio con menos de 2 niveles o sin nivel por encima de 0; valores fuera de los topes del asistente; quitar criterios o niveles de una rúbrica ya usada.
+5. Cambio pendiente: la acción espera la confirmación en el asistente o la aprobación en Moodle.
+6. Se quiere cambiar algo que el asistente no alcanza (proveedor de IA, modo de grupo, ficheros, acciones del panel): hacerlo a mano.
+Pedir: versiones de Pluginia Connect y del plugin, el mensaje literal que devolvió el asistente y qué se intentaba.
+
 ### El profesor no puede entregar ni revisar al probar
 Esperado: usar una cuenta con rol de estudiante.
 

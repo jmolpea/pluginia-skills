@@ -1,6 +1,6 @@
-# Límites y valores de fábrica de AI Live Session 1.0.3
+# Límites y valores de fábrica de AI Live Session 1.1.0
 
-Verificados leyendo el código de la versión 1.0.3 (interna 2026111700) el 17-11-2026. «Fijo» significa que no hay ajuste en pantalla para cambiarlo.
+Verificados leyendo el código de la versión 1.1.0 (interna 2026121401) el 15-12-2026. «Fijo» significa que no hay ajuste en pantalla para cambiarlo.
 
 ## Licencia
 | Dato | Valor |
@@ -22,7 +22,7 @@ Verificados leyendo el código de la versión 1.0.3 (interna 2026111700) el 17-1
 | Llamadas por usuario y minuto | 30 | Mínimo efectivo 1 (0 no es «sin límite») |
 | Llamadas por minuto, todo el sitio | 2000 | Mínimo efectivo 1; cuenta a todos los proveedores juntos |
 
-## Catálogo de modelos (1.0.3)
+## Catálogo de modelos (1.1.0)
 | Proveedor | Recomendado | Otros |
 |---|---|---|
 | OpenAI | GPT-6 Sol | GPT-6 Luna (económico), GPT-6 Astra (premium) |
@@ -111,3 +111,43 @@ Voces: OpenAI 9 (Alloy, Ash, Coral, Echo, Fable, Onyx, Nova, Sage, Shimmer); Gem
 
 ## Consumo orientativo
 Cada turno de conversación hace dos llamadas (texto y voz de servidor): unas 8 por minuto y alumno. Además, por intento: una apertura, un análisis de entregable y una evaluación; y un comentario general por sesión con varios bloques. El plugin no calcula el coste en dinero.
+
+## Desde un asistente de IA (Pluginia Connect 0.5.0 o posterior)
+Valores que acepta el asistente al crear o cambiar una sesión, verificados en el código de la 1.1.0. Donde coinciden con el formulario, rigen las mismas reglas y los mismos mensajes.
+
+| Dato | Lo que acepta | Si no lo envía |
+|---|---|---|
+| Pasos de la sesión | Las 3 opciones del formulario | Vídeo, práctica y conversación |
+| Intentos permitidos | De 0 (sin límite) a 99 | 2 |
+| Apertura / Cierre | Fecha y hora con zona horaria, o vacía; cierre posterior a la apertura | Sin fechas |
+| Velocidad máxima | 1x, 1.25x, 1.5x o 2x | 1.5x |
+| Tiempo que el reloj puede detenerse | De 0 a 24 horas | 15 min |
+| Puntuación máxima | De 1 a la máxima del sitio; nunca escala ni «Ninguna» | 100 |
+| Calificación para aprobar | De 0 a la puntuación máxima | Sin valor |
+| Un tutor valida la nota | Sí o no; si el administrador lo bloqueó, solo el valor del sitio | El valor del sitio |
+| Modelos de IA | Solo los que habilitó el administrador | El recomendado del sitio |
+| Bloques por sesión | De 1 a 20 (obligatorio enviar al menos uno) | — |
+| Título del bloque | De 1 a 255 caracteres (obligatorio) | — |
+| Fuente del vídeo | YouTube o Vimeo; «archivo» solo para conservar el que ya está subido en ese bloque | YouTube |
+| Inicio / final del bloque | De 0 a 24 horas, en segundos; final posterior al inicio y a todas las preguntas | 0 / sin final: si envía algún dato del vídeo o preguntas, el final es obligatorio; si no, el bloque queda incompleto |
+| Texto del vídeo | Hasta 20 000 caracteres | Vacío |
+| Preguntas por bloque | Hasta 50; cada una dentro del fragmento | Ninguna |
+| Opciones por pregunta | De 2 a 10 (verdadero o falso no lleva opciones); única y decisión, exactamente 1 correcta; múltiple, al menos 1 | — |
+| Puntos por pregunta | De 0 a 100; las encuestas no puntúan | 1 |
+| Repasar desde | Anterior al momento de la pregunta | Vacío |
+| El caso | Hasta 20 000 caracteres | Vacío |
+| Preparación máxima / mínima | Máxima de 1 s a 24 h; mínima no mayor que la máxima | 10 min / 0 |
+| Qué entrega el alumno | Imagen, texto o nada | Imagen |
+| Qué debe mostrar la imagen | Hasta 5000 caracteres | Vacío |
+| Datos corregidos | Hasta 20, cada uno con dato y respuesta correcta | Ninguno |
+| Nombre y papel del avatar | Hasta 255 caracteres cada uno | Vacíos |
+| Personalidad del avatar | Hasta 10 000 caracteres | Vacía |
+| Tono | Exigente, Neutro o Acompañante | Neutro |
+| Voz | Solo voces del servicio de voz del sitio | La que tuviera el bloque, o la de fábrica |
+| Aspecto | Avatar 1, 2 o 3; «Imagen propia» solo para conservar la ya subida en ese bloque | Avatar 1 |
+| Duración de la conversación | De 1 s a 24 h | 10 min |
+| Criterios de la rúbrica | Hasta 10, peso de 0 a 100, que sumen 100; descripciones de hasta 1000 caracteres | Ninguno: si envía algún dato de la evaluación, la rúbrica es obligatoria; si no, el bloque queda incompleto |
+| Instrucciones para la IA evaluadora | Hasta 5000 caracteres | Vacías |
+| Pesos de la nota | Los tres juntos, de 0 a 100, que sumen 100 | 30 / 20 / 50 |
+
+Al cambiar una sesión: el diseño de bloques se envía entero; no se puede quitar un bloque con intentos o progreso de alumnos ni sustituir preguntas ya respondidas. Un bloque que no está completo se guarda igual, pero los alumnos ven que la sesión todavía no está disponible.

@@ -72,5 +72,14 @@ Los mensajes de estudiantes deben llegar anonimizados.
 2. La cuenta no aparece → suspendida, borrada, permiso asignado en un curso o categoría en lugar de en el sistema, o nombre de usuario mal escrito en el ajuste.
 3. Tras restaurar o duplicar un curso → en el mismo sitio y con la cuenta aún designada, el asistente sigue habilitado (desde 1.8.3). En otro sitio, con una cuenta que ya no está designada, o en 1.8.2 y anteriores: asistente deshabilitado y sin cuenta en los foros; volver a elegir y habilitar.
 
+## Árbol: el asistente no puede activar o cambiar Forumia en un foro (Pluginia Connect)
+1. El asistente de IA no ve Forumia como opción del foro → Pluginia Connect anterior a 0.5.0, su conexión de construcción de cursos apagada (viene apagada de fábrica), Forumia anterior a 1.9.0, o ninguna cuenta del asistente designada en el sitio. Pedir al administrador las versiones de los dos plugins y si la conexión de construcción está encendida.
+2. Rechazo por permiso → la persona que usa el asistente no tiene en el curso «Gestionar la configuración del Asistente IA de un foro» (de fábrica, profesor con edición y gestor), o no puede crear o editar actividades en el curso.
+3. Rechazo al habilitar por la cuenta → hay varias cuentas designadas y ninguna predeterminada, o la designada está suspendida. El asistente no elige cuenta: un docente la elige en la página del foro o el administrador fija la cuenta predeterminada.
+4. Rechazo de Sugerir → el foro no tiene calificación del foro completo en puntos con calificación simple directa (mismo requisito que la página).
+5. Rechazo por un valor → fuera de los márgenes de references/limites-1.9.0.md (límites diarios, horas, días, fecha, longitud de los textos) o se pidió la calificación Automática, que solo se activa en la página.
+6. No se aplicó nada → el cambio quedó pendiente de confirmar en el asistente o de aprobar en Moodle; preguntar si alguien lo aprobó.
+7. El aviso legal o la cuenta no cambiaron → previsto: esos campos solo se cambian en la página del foro.
+
 ## Cierre
 Clasificar cada causa como confirmada, probable o no comprobable. Proponer el ajuste según references/ajustes-y-pruebas.md. Si hay que escalar, redactar la solicitud al mantenedor con pasos reproducibles y sin datos personales.

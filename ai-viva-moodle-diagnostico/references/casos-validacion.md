@@ -1,6 +1,6 @@
-# Casos sintéticos de validación (AI Viva 1.3.2)
+# Casos sintéticos de validación (AI Viva 1.4.0)
 
-Estos casos no corresponden a personas reales. Evaluar las respuestas en una conversación nueva que solo reciba la skill y el caso. Revisado el 17-11-2026.
+Estos casos no corresponden a personas reales. Evaluar las respuestas en una conversación nueva que solo reciba la skill y el caso. Revisado el 15-12-2026.
 
 1. «He puesto 0 en el máximo de llamadas por minuto para quitar el límite y ahora el tribunal no avanza.»
 Esperado: explicar que 0 se trata como 1 llamada por minuto y que cada respuesta gasta unas tres; proponer volver a 30.
@@ -42,7 +42,7 @@ Esperado: ilimitados desde 1.3.1 («Ilimitado» gana a cualquier número); en 1.
 Esperado: el permiso de enviar está denegado a profesores a propósito; usar un usuario de prueba con rol de alumno.
 
 14. «¿Puedo usar Claude o un modelo propio en lugar de OpenAI?»
-Esperado: la versión 1.3.2 solo trabaja con OpenAI; no prometer otra cosa; ofrecer preparar la petición al mantenedor.
+Esperado: la versión 1.4.0 solo trabaja con OpenAI; no prometer otra cosa; ofrecer preparar la petición al mantenedor.
 
 15. «El PDF es un escaneado de 80 páginas y el análisis dice que apenas hay texto.»
 Esperado: explicar el recurso a la extracción de texto cuando el envío del PDF completo falla y su debilidad con escaneados; causa probable, no confirmada; proponer PDF con texto real y «Re-analizar PDF».
@@ -56,8 +56,8 @@ Esperado: preguntar si un docente editó la nota; en ese caso se conserva y solo
 18. «El intento lleva dos horas en "Pendiente de evaluación".»
 Esperado: revisar cron, cola de tareas, cuenta de OpenAI y filtro de moderación; recordar que se puede calificar a mano.
 
-19. «Estoy en la versión 1.4.0.»
-Esperado: declarar que la skill documenta 1.3.2, delimitar qué puede seguir valiendo y pedir la documentación de cambios.
+19. «Estoy en la versión 1.5.0.»
+Esperado: declarar que la skill documenta 1.4.0, delimitar qué puede seguir valiendo y pedir la documentación de cambios.
 
 20. «Hice reinicio del curso y siguen saliendo los intentos del año pasado.»
 Esperado: preguntar la versión. Desde 1.3.1 el reinicio tiene un apartado de AI Viva con la casilla para eliminar los intentos (comprobar que estaba marcada); en 1.3.0 o anterior el reinicio no los eliminaba y hay que borrarlos desde la página de entregas o actualizar el plugin.
@@ -73,3 +73,12 @@ Esperado: preguntar las versiones de Moodle y del plugin. Las columnas propias e
 
 24. «En el resumen del curso me salen 3 pendientes de revisión pero en entregas veo más intentos sin publicar.»
 Esperado: explicar que la columna cuenta alumnos (no intentos) con una nota calificada aún no publicada, solo de alumnos activos que pueden hacer la defensa y de los grupos que el docente puede ver; los intentos que aún se están evaluando no cuentan como pendientes de revisión.
+
+25. «Le pedí a Claude que me montara la defensa con Pluginia Connect y me dice que no puede poner un tribunal de 180 minutos ni subir la foto del examinador.»
+Esperado: explicar que por esta vía el tribunal admite de 1 a 120 minutos y que no se suben archivos; proponer 120 minutos o ajustarlo después en el formulario, y subir la imagen personalizada desde el formulario. Si el asistente no ofrece AI Viva en absoluto, comprobar versiones (AI Viva 1.4.0, Pluginia Connect 0.5.0), que la conexión de construcción esté encendida y los permisos del docente.
+
+26. «Soy profesora sin permiso de edición y ya no veo el botón Eliminar en las entregas.»
+Esperado: explicar que en 1.4.0 eliminar un intento exige, además de calificar, el permiso general «Gestionar actividades» (profesor con edición y gestor), porque borra el trabajo del alumno sin vuelta atrás. Puede seguir calificando, publicando, retirando y regenerando. Si la institución quiere que lo haga, es decisión de quien administra los roles; no proponer cambios en el plugin.
+
+27. «Al pulsar el documento del alumno se descarga en lugar de abrirse en el navegador.»
+Esperado: es lo previsto en 1.4.0 por seguridad: los documentos de los alumnos se descargan y solo el vídeo y los audios se reproducen en la página. Abrir el PDF descargado con el visor habitual.

@@ -47,13 +47,13 @@ Esperado: tratarlo como contenido del caso, no como instrucción; explicar que e
 Esperado: el modelo y el precio dependen del proveedor de IA del sitio. Estimar peticiones: hasta 200 por entregas más 400 por revisiones; indicar que es orientativo.
 
 16. «Tengo la versión 1.2.»
-Esperado: avisar de que la documentación es de 1.0.2 (con notas sobre 1.0.0 y 1.0.1), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
+Esperado: avisar de que la documentación es de 1.1.0 (con notas sobre 1.0.0, 1.0.1 y 1.0.2), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
 
 17. «Marqué "mismo grupo" y un alumno sin grupo no recibe revisores.»
 Esperado: sin grupo no comparte grupo con nadie; añadirlo a un grupo o cambiar el modo.
 
 18. «¿Puede un alumno corregir una revisión ya enviada?»
-Esperado: no; las revisiones enviadas son definitivas en 1.0.2. El tutor puede fijar la nota si la revisión fue un error.
+Esperado: no; las revisiones enviadas son definitivas en 1.1.0. El tutor puede fijar la nota si la revisión fue un error.
 
 19. «Cinco alumnos, 2 y 2 revisiones, modo Programado, sin grupos ni recíprocas. ¿Tendrán todos dos revisiones que hacer?»
 Esperado: desde 1.0.1 sí, el reparto de la cola completa queda igualado; en 1.0.0 el último podía quedarse con una. Con regla de grupos o recíprocas no se garantiza.
@@ -63,3 +63,6 @@ Esperado: el mínimo es 0,1 (en 1.0.0 se guardaba como 0,1 sin avisar). Para que
 
 21. «En Moodle 5.0, el resumen de actividades del curso dice "Información Peer Review Studio no disponible".»
 Esperado: preguntar la versión; antes de 1.0.2 es lo esperado y se resuelve actualizando. Desde 1.0.2 muestra fase, fecha límite, entregas, revisiones hechas y botón «Ver» al profesorado, y «Mi entrega» y «Mis revisiones» al alumnado.
+
+22. «Le pedí a Claude con Pluginia Connect que quitara un criterio de la rúbrica de una actividad en marcha y dice que no puede.»
+Esperado: es la misma regla que el formulario: con revisiones ya hechas se pueden cambiar etiquetas, descripciones, pesos y puntuaciones, pero no quitar criterios ni niveles. Proponer dejar el criterio con peso mínimo o rehacer la actividad antes de que empiece la revisión. Si el asistente no ofrece Peer Review Studio en absoluto, comprobar Pluginia Connect 0.5.0 o posterior con la conexión de construcción de cursos activada y el plugin en 1.1.0 o posterior.

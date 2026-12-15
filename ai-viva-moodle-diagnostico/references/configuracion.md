@@ -1,6 +1,6 @@
-# Configuración de AI Viva (versión 1.3.2)
+# Configuración de AI Viva (versión 1.4.0)
 
-Nombres tal como se ven en pantalla en español. Revisado el 17-11-2026. Manual público con fichas, maquetas y simuladores: https://claude.ai/artifact/RckemidnHhdYikr8HM2XHQ
+Nombres tal como se ven en pantalla en español. Revisado el 15-12-2026. Manual público con fichas, maquetas y simuladores: https://claude.ai/artifact/RckemidnHhdYikr8HM2XHQ
 
 ## Ajustes del sitio
 Dónde: Administración del sitio › Extensiones › Módulos de actividad › AI Viva. Una sola página con siete apartados. Solo administradores.
@@ -26,7 +26,7 @@ Dónde: Administración del sitio › Extensiones › Módulos de actividad › 
 - Conservación de grabaciones por defecto (días). Valor propuesto en actividades nuevas; no cambia las existentes.
 
 ### Aviso RGPD
-- Texto del aviso RGPD. Vacío = aviso incluido en el idioma del alumno. Un texto propio se muestra igual en todos los idiomas y debe decir qué se envía a OpenAI. El plazo de conservación de cada actividad se añade solo.
+- Texto del aviso RGPD. Vacío = aviso incluido en el idioma del alumno. Un texto propio se muestra igual en todos los idiomas y debe decir qué se envía a OpenAI. Se añaden solos, para cada actividad, el plazo de conservación de las grabaciones y si un docente revisa la nota de la IA antes de publicarla.
 
 ### Avanzado
 - Tiempo de espera de la API (segundos). Subir solo si fallan por tiempo los documentos muy largos.
@@ -75,9 +75,13 @@ Dónde: en el curso, Añadir una actividad o un recurso › AI Viva; después, C
 ### Finalización de la actividad
 - El estudiante debe completar los tres pasos (documento, presentación y tribunal).
 
+## Crear la actividad desde un asistente de IA (desde 1.4.0)
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción de cursos encendida, un asistente de IA puede crear o cambiar una actividad AI Viva con los mismos ajustes de esta lista y los mismos permisos que el formulario, siempre con confirmación en el asistente o aprobación en Moodle. No toca ajustes del sitio ni claves, no sube imágenes de avatar y no gestiona excepciones ni notas. Detalle en funcionamiento-1.4.0.md y valores admitidos en limites-1.4.0.md.
+
 ## Excepciones de usuario/grupo
 Dónde: menú de la actividad › Excepciones de usuario/grupo › Añadir excepción.
 Campos: Tipo de excepción, Usuario o Grupo, Número máximo de intentos, Apertura, Cierre. Hay que rellenar al menos uno de los tres últimos.
+Con grupos separados, quien no tiene acceso a todos los grupos solo ve y elige a los alumnos y grupos de sus propios grupos.
 
 ## Reinicio del curso
 Dónde: reinicio del curso de Moodle, apartado de AI Viva.

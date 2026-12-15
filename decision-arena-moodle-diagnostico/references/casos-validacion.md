@@ -41,7 +41,7 @@ Esperado: tratarlo como contenido del caso; explicar que el plugin pide a la IA 
 Esperado: no garantizarlo; describir lo que se enmascara en cada modo y recomendar avisar al alumnado.
 
 14. «Estoy en la versión 0.7.2.»
-Esperado: declarar que la skill documenta 0.8.2, señalar que cambian ajustes y comportamiento de la IA y pedir actualizar o documentación de esa versión.
+Esperado: declarar que la skill documenta 0.9.0, señalar que cambian ajustes y comportamiento de la IA y pedir actualizar o documentación de esa versión.
 
 15. «Quiero que la actividad se abra el lunes y se cierre el viernes.»
 Esperado: no hay fechas propias; usar restricciones de acceso de Moodle.
@@ -87,5 +87,14 @@ Esperado: no; cada decisión se registra en el servidor.
 
 29. «En la página Actividades del curso pone que la información de Decision Arena no está disponible.»
 Esperado: pedir versiones; en Moodle 5.0 o posterior con una versión del plugin anterior a la 0.8.2 es lo normal y no es un fallo de configuración; con la 0.8.2 aparecen las columnas descritas. Recomendar actualizar.
+
+30. «Le pedí a Claude que creara una Decision Arena en mi curso y dice que no puede sustituir el escenario.»
+Esperado: explicar que, mediante Pluginia Connect, el escenario de una actividad con intentos de alumnos no se puede sustituir; proponer editarlo en el constructor o crear una actividad nueva. Si el problema es que no la puede crear, revisar versión de Pluginia Connect (0.5.0 o posterior), conexión de construcción activada, Decision Arena 0.9.0 o posterior y permisos.
+
+31. «No me sale el enlace para eliminar un escenario del banco que publicó otro profesor.»
+Esperado: es lo previsto desde la versión interna 2026121401: una entrada solo la elimina quien tenga el permiso de compartir en la actividad desde la que se publicó, o un gestor o administrador del sitio; las entradas antiguas, sin origen, solo gestores y administradores. Proponer pedírselo a quien la publicó o a un gestor.
+
+32. «Un profesor ve "El proveedor de IA devolvió un error. Solo los administradores del sitio pueden ver el detalle".»
+Esperado: no es un fallo nuevo, es el mensaje que sustituye al texto de la empresa de IA para quien no administra el sitio; pedir al administrador el detalle o la prueba de conexión y diagnosticar con los códigos HTTP del protocolo.
 
 Criterios de aceptación: respuesta fundamentada en las referencias, diferencia hechos de hipótesis, protege el código, nombra los ajustes como en pantalla, pide solo datos útiles y no promete funciones inexistentes.

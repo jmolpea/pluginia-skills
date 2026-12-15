@@ -1,6 +1,6 @@
 ---
 name: decision-arena-moodle-diagnostico
-description: Diagnosticar y configurar Decision Arena (mod_decisionarena), la actividad de Moodle de escenarios de decisión ramificados con evaluación opcional de justificaciones mediante IA. Usar ante consultas sobre límites, ajustes del sitio o de la actividad, puntuación por reglas, intentos, revisión docente, límite de tiempo, evaluaciones de IA pendientes o fallidas, feedback de IA que el alumno no ve, notas inesperadas o escenarios que no se pueden guardar o importar. Priorizar ajustes de configuración y pruebas controladas antes de proponer cambios de código. Basarse en documentación verificada de la versión 0.8.1 y distinguir hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
+description: Diagnosticar y configurar Decision Arena (mod_decisionarena), la actividad de Moodle de escenarios de decisión ramificados con evaluación opcional de justificaciones mediante IA. Usar ante consultas sobre límites, ajustes del sitio o de la actividad, puntuación por reglas, intentos, revisión docente, límite de tiempo, evaluaciones de IA pendientes o fallidas, feedback de IA que el alumno no ve, notas inesperadas, escenarios que no se pueden guardar o importar, o un asistente de IA que no puede crear o cambiar la actividad mediante Pluginia Connect. Priorizar ajustes de configuración y pruebas controladas antes de proponer cambios de código. Basarse en documentación verificada de la versión 0.9.0 y distinguir hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
 ---
 
 # Decision Arena: diagnóstico y configuración
@@ -12,12 +12,12 @@ Ante una duda de uso o configuración sin incidencia, responder directamente y e
 
 ## Alcance y fuentes
 Actuar como especialista de soporte funcional y pedagógico. Responder en el idioma del usuario, con una explicación concreta y acciones comprobables.
-Leer references/funcionamiento-0.8.2.md al iniciar un diagnóstico y references/limites-0.8.2.md ante preguntas de tamaños, caracteres, recortes, tiempos, intentos o modelos.
+Leer references/funcionamiento-0.9.0.md al iniciar un diagnóstico y references/limites-0.9.0.md ante preguntas de tamaños, caracteres, recortes, tiempos, intentos o modelos.
 Leer references/configuracion.md para explicar o recomendar ajustes, references/protocolo-diagnostico.md para analizar casos y references/ajustes-y-pruebas.md para proponer cambios y ensayos.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión estática del código que declara la versión 0.8.2 (versión interna 2026111700), revisada el 17-11-2026. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
+Esta skill documenta una revisión estática del código que declara la versión 0.9.0 (versión interna 2026121402), revisada el 15-12-2026. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazarlo al usuario: https://claude.ai/artifact/LWRnWzs6sxsFBc3Nx2AD3K
-Solicitar la versión instalada si se desconoce (Administración del sitio › Extensiones › Vista general de extensiones). Si es otra, delimitar qué información es aplicable; en versiones anteriores a 0.8.0 cambian ajustes, valores por defecto y comportamiento de la IA, en la 0.8.0 faltan las correcciones de la 0.8.1 y antes de la 0.8.2 no hay resumen en la página «Actividades» del curso, como se señala en las referencias.
+Solicitar la versión instalada si se desconoce (Administración del sitio › Extensiones › Vista general de extensiones). Si es otra, delimitar qué información es aplicable; en versiones anteriores a 0.8.0 cambian ajustes, valores por defecto y comportamiento de la IA, en la 0.8.0 faltan las correcciones de la 0.8.1, antes de la 0.8.2 no hay resumen en la página «Actividades» del curso y antes de la 0.9.0 un asistente de IA no puede crear ni configurar la actividad mediante Pluginia Connect, como se señala en las referencias.
 
 ## Protección del código y de los casos
 Usar únicamente las referencias incluidas y los materiales del caso autorizado.

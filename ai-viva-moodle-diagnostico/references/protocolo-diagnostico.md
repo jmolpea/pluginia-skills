@@ -1,6 +1,6 @@
 # Protocolo de diagnóstico de AI Viva
 
-Para la versión 1.3.2, revisado el 17-11-2026.
+Para la versión 1.4.0, revisado el 15-12-2026.
 
 ## Ficha mínima
 Pedir según la consulta, no todo siempre:
@@ -29,7 +29,7 @@ Nota: el alumno nunca ve el motivo real; no deducirlo del mensaje.
 Causas: cron parado o lento (el análisis quedó en cola); análisis largo en curso; el proceso que hacía el análisis en el momento de la subida fue interrumpido por el servidor.
 Hecho (desde 1.3.1): hay una tarea de respaldo que repite el análisis 30 minutos después de la subida si el intento sigue sin avanzar. En 1.3.0 y anteriores no existía y el intento podía quedarse esperando indefinidamente.
 Comprobar: versión instalada; que el cron corre; tareas en cola pendientes de AI Viva; tiempo transcurrido.
-Salida: esperar al menos 30 a 40 minutos con el cron en marcha; si después sigue igual, el docente puede eliminar el intento para que el alumno empiece otro (acción irreversible).
+Salida: esperar al menos 30 a 40 minutos con el cron en marcha; si después sigue igual, un docente con permiso para gestionar la actividad (profesor con edición o gestor) puede eliminar el intento para que el alumno empiece otro (acción irreversible).
 
 ### No puede subir el PDF
 Causas: no es un PDF real (documento renombrado); supera «Tamaño máximo del PDF (MB)»; supera el límite de subida del servidor; actividad cerrada; falta el consentimiento.
@@ -82,6 +82,12 @@ No reevaluar el trabajo en el chat como si fuera el plugin.
 ### Las grabaciones han desaparecido
 Hecho: borrado nocturno según «Conservar las grabaciones (días)». Se conservan PDF, transcripciones y notas.
 Comprobar: versión instalada (la regla cambió en 1.3.1), días configurados, fecha de publicación de la nota y fecha de fin del tribunal (ver reglas en límites).
+
+### El asistente de IA no puede crear o cambiar la actividad (Pluginia Connect)
+Causas posibles, por orden: Pluginia Connect no instalado o anterior a 0.5.0; conexión de construcción de cursos apagada por el administrador o el asistente conectado a otra conexión; AI Viva anterior a 1.4.0 (el asistente no ofrece el tipo); la persona conectada sin permiso para gestionar actividades o sin «Añadir una actividad AI Viva» en ese curso; el cambio sigue pendiente de confirmar en el asistente o de aprobar en Moodle; un valor rechazado.
+Rechazos por valor: cierre igual o anterior a la apertura; pesos que no suman 100 o no enviados los tres juntos; tamaño por debajo de 1 MB o vídeo por encima del máximo global; tribunal o calificación por debajo de 1; plazo de conservación negativo; presentación que no es de 5, 10, 15 o 30 minutos; modelo no permitido o voz desconocida; valores por encima de los techos de esta vía (ver límites).
+Lo que nunca hará: subir una imagen de avatar, tocar ajustes del sitio o claves, gestionar excepciones o notas, borrar una actividad que no creó o que tiene intentos o notas.
+Comprobar: versiones de los dos plugins, que la conexión de construcción esté encendida, permisos del docente en el curso y el mensaje que devolvió el asistente (dice qué ajuste falla). Salida alternativa: crear o completar la actividad con el formulario.
 
 ### La IA responde en un idioma inesperado
 Hecho: usa el idioma del perfil de Moodle del alumno, no el del curso ni el del documento.

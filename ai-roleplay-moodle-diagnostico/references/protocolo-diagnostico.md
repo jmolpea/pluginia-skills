@@ -84,5 +84,8 @@ Idioma: el de Moodle del alumno en ese momento (o el forzado del curso). Papel: 
 ### Un profesor no ve a un alumno en «Entregas»
 Grupos separados sin acceso a todos los grupos, o filtro de grupo activo.
 
+### El asistente de IA no puede crear o cambiar la actividad (Pluginia Connect)
+Comprobar en orden: Pluginia Connect es 0.5.0 o posterior y el administrador activó su conexión de construcción de cursos; AI Roleplay es 1.2.0 o posterior (si no, el asistente no lo ofrece como tipo de actividad); la persona puede gestionar actividades en el curso y añadir AI Roleplay; la acción se confirmó en el asistente o se aprobó en Moodle. Si el asistente recibe un error de validación, cita el campo: escenario sin texto, avatar sin nombre, más de 3 avatares, cierre no posterior a la apertura, nota fuera de 1 a 10.000, duración o intentos fuera de la lista, modelo o voz no permitidos en el sitio, finalización por sesión sin finalización automática, revisión del profesor bloqueada por el administrador o texto por encima de su máximo. Una imagen personalizada de avatar se sube a mano en el formulario. Si la actividad se creó pero los alumnos ven un aviso, revisar la licencia.
+
 ## Cierre del diagnóstico
 Indicar causa confirmada, probable o no comprobable; el ajuste propuesto; la prueba y quién la ejecuta. Si se sospecha un defecto del plugin, redactar para el mantenedor: versión, pasos exactos, resultado esperado y obtenido, mensajes literales y capturas sin datos personales.
