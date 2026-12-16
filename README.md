@@ -25,7 +25,7 @@ Contienen documentación funcional, no código: no necesitan acceso a su Moodle 
 | Registro por email con retorno al curso (`auth_coursereturn`) | 1.1.2 | [coursereturn-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/coursereturn-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/S9nVg3PK3GW412ms6GScy9) |
 | Pluginia Connect (`local_pluginiaconnect`) | 0.5.0-dev (alfa) | [pluginia-connect-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/pluginia-connect-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y) |
 | RSMAX Shield (`local_rsmaxshield`) | 1.0.0-beta | [rsmax-shield-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/rsmax-shield-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/Ef1wQ2wGw9C6UeA1NTms2P) |
-| Pluginia Exam Guard (`quizaccess_pluginiaguard`) | 0.9.0-beta | [exam-guard-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/exam-guard-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/Mov34EiZsihohVW6RaRELf) |
+| Pluginia Exam Guard (`quizaccess_pluginiaguard`) | 0.10.0-beta | [exam-guard-moodle-diagnostico](https://github.com/jmolpea/pluginia-skills/raw/main/dist/exam-guard-moodle-diagnostico.zip) | [Manual](https://claude.ai/artifact/Mov34EiZsihohVW6RaRELf) |
 
 Los enlaces de descarga no cambian: siempre bajan la última versión de la skill.
 

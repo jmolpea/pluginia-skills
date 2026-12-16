@@ -9,9 +9,11 @@ Pedir según la consulta, nunca todo de golpe:
 - Para un caso ya ocurrido: el estado de la sesión en el informe, cuántas sesiones tiene ese estudiante en ese cuestionario y los textos de la cronología con su nivel y su hora, sin nombres.
 - Para una puntuación: los recuentos del «Resumen» de la página de evidencias, el tiempo fuera del examen y la frase con el número de imágenes.
 - Para la segunda cámara: qué mensaje muestra el móvil.
+- Para una advertencia de la vigilancia en vivo (cara, cabeza, móvil, otra persona, voz): el texto del evento, su hora, su duración y su columna «Detalles»; qué se ve en la imagen que lo acompaña, descrito con palabras; y si el cuestionario tiene marcada «Avisar al estudiante cuando se registra algo».
+- Para la revisión con IA: si el sitio tiene marcada «Permitir la revisión con IA», qué servicio y qué modelo usa, si hay una clave escrita (sí o no, nunca la clave), el modo del cuestionario, lo que dice la columna «Opinión de la IA» y el texto exacto de «La revisión con IA falló: …» si lo hay.
 - Para problemas del profesorado: su rol en el curso, el modo de grupos del cuestionario y qué ve exactamente (sin enlaces, acceso denegado, lista incompleta).
-- Para todo el sitio a la vez: si el sitio va por HTTPS, si hubo cambios recientes en el servidor web o en un proxy, y cuándo se ejecutó por última vez la tarea «Cerrar las sesiones de Exam Guard sin actividad y eliminar las evidencias antiguas».
-No pedir imágenes de la cámara, de la pantalla ni de la segunda cámara, fotos de identidad, nombres, correos, direcciones IP ni el código QR de una sesión.
+- Para todo el sitio a la vez: si el sitio va por HTTPS, si hubo cambios recientes en el servidor web o en un proxy, y cuándo se ejecutaron por última vez el cron y la tarea «Cerrar las sesiones de Exam Guard sin actividad y eliminar las evidencias antiguas».
+No pedir imágenes de la cámara, de la pantalla ni de la segunda cámara, fotos de identidad, nombres, correos, direcciones IP, el código QR de una sesión ni la clave de API del servicio de IA.
 
 ## Árbol síntoma → causas → comprobación → acción
 
@@ -26,7 +28,7 @@ Causa: comportamiento previsto. Las páginas del intento solo se sirven dentro d
 Acción: volver a la pestaña de la página segura si sigue abierta. Si se abre la página segura de nuevo y se pulsa «Continuar», la sesión anterior termina y la primera pestaña dirá «Sesión finalizada»; el intento continúa en la nueva y queda anotado como vuelta a un intento sin terminar.
 
 ### «Tu navegador no permite hacer este examen…» y no se puede aceptar
-Causas: el navegador no puede hacer algo que el cuestionario pide: abrir una cámara, compartir la pantalla, decir cuántas pantallas hay conectadas o ponerse en pantalla completa. También ocurre si el sitio no va por HTTPS: en una página no segura el navegador no ofrece la cámara ni la pantalla compartida, y la página lo trata como navegador no válido.
+Causas: el navegador no puede hacer algo que el cuestionario pide: abrir una cámara, abrir el micrófono y medir el sonido, compartir la pantalla, decir cuántas pantallas hay conectadas o ponerse en pantalla completa. También ocurre si el sitio no va por HTTPS: en una página no segura el navegador no ofrece la cámara, el micrófono ni la pantalla compartida, y la página lo trata como navegador no válido. «Buscar un móvil u otra persona» nunca es el motivo: donde no puede funcionar se apaga sola y el examen se abre.
 Comprobar: navegador y dispositivo; qué opciones tiene el cuestionario; si le pasa a un estudiante o a todos. «Bloquear pantallas adicionales» viene marcada de fábrica y es el motivo más probable en navegadores distintos de Chrome y Edge; «Imágenes de la pantalla», en móviles y tabletas.
 Acción: usar una versión reciente de Chrome o Edge en un ordenador. Si la institución quiere admitir otros navegadores, el profesor tiene que desmarcar las opciones que esos navegadores no pueden cumplir, sabiendo que esa protección deja de existir para todos en ese cuestionario.
 No afirmar que un navegador concreto funcionará sin haberlo probado.
@@ -56,6 +58,16 @@ Acción: permitir la cámara para el sitio en el navegador, cerrar otros program
 Causas: con las opciones de caras, la foto debe mostrar exactamente una cara (mala luz, cara fuera de plano, otra persona o un retrato detrás). El envío falla sin conexión, si se repite antes de 2 segundos o si la sesión ya tiene 5 fotos de identidad.
 Acción: mejorar la luz, quedarse a solas frente a la cámara y repetir. Tras muchas repeticiones, recargar la página empieza una sesión nueva.
 
+### Micrófono: «No se ha podido abrir el micrófono…» o el paso se queda en «Di unas palabras para comprobar que el micrófono te oye.»
+Causas del primero: permiso denegado en el navegador o en el sistema; no hay micrófono; la cabecera `Permissions-Policy` del servidor no permite `microphone` (entonces le pasa a todos).
+Causas del segundo: el paso no se da por hecho hasta que llega sonido. El micrófono está silenciado, con el volumen de entrada a cero, o el navegador ha elegido otro micrófono (hipótesis a comprobar en el equipo).
+Acción: permitir el micrófono para el sitio, quitar el silencio, elegir el micrófono correcto en el navegador y hablar; la barra de nivel debe moverse hasta «El micrófono funciona.».
+
+### En la foto de identidad sale «En la imagen hay algo que parece un móvil…»
+Es un consejo de «Buscar un móvil u otra persona», no un error: no impide continuar ni queda registrado. Avisa de que algo en la imagen parecerá un móvil durante el examen.
+Acción: guardar el móvil; si no hay ninguno, retirar de la imagen lo que se le parezca (un mando, una calculadora, una funda).
+
+
 ### Pantalla: «La pantalla no se está compartiendo. Pulsa el botón y acepta la petición del navegador.»
 Causas: se canceló el diálogo del navegador; el sistema no da permiso al navegador para grabar la pantalla; la cabecera `Permissions-Policy` no permite `display-capture`.
 Acción: pulsar «Compartir mi pantalla» y aceptar. Si el diálogo no llega a salir en ningún equipo, revisar el servidor.
@@ -80,8 +92,9 @@ El plugin muestra un código QR; no muestra el enlace escrito. No pedir al estud
 
 ### «Empezar el examen» sigue desactivado
 Causa: algún paso de «Antes de empezar» no está en verde.
-Comprobar paso por paso: «Cámara y foto de identidad» necesita dos pulsaciones, «Permitir la cámara» y después «Hacerme la foto», hasta «Foto de identidad guardada.»; «Compartir pantalla» necesita «Se está compartiendo toda la pantalla.»; «Una sola pantalla», «Solo hay una pantalla conectada.»; «Segunda cámara (tu móvil)», «La segunda cámara está enviando imágenes.».
-Un paso puede volver atrás: si se deja de compartir la pantalla o la cámara se corta antes de empezar, o si el móvil deja de enviar imágenes.
+Comprobar paso por paso: «Cámara y foto de identidad» necesita dos pulsaciones, «Permitir la cámara» y después «Hacerme la foto», hasta «Foto de identidad guardada.»; «Micrófono» necesita «Activar el micrófono» y que se oiga algo, hasta «El micrófono funciona.»; «Compartir pantalla» necesita «Se está compartiendo toda la pantalla.»; «Una sola pantalla», «Solo hay una pantalla conectada.»; «Segunda cámara (tu móvil)», «La segunda cámara está enviando imágenes.».
+Un paso puede volver atrás: si se deja de compartir la pantalla o la cámara o el micrófono se cortan antes de empezar, o si el móvil deja de enviar imágenes.
+Con las opciones de caras, de cabeza o de móvil, el paso de la cámara muestra un rato «Preparando la comprobación de la cara…»: la primera vez el navegador descarga los modelos del sitio (unos 9 MB el de móvil y personas). Con una conexión lenta tarda; no es un bloqueo.
 
 ### «Todavía no se ha podido abrir el examen…» al pulsar «Empezar el examen»
 Causas: el navegador no concedió la pantalla completa (ajuste del navegador o cabecera `Permissions-Policy` sin `fullscreen`); no hay conexión con el servidor; al servidor no le ha llegado alguna imagen exigida; la sesión terminó entretanto (por ejemplo, se abrió otra en otra pestaña).
@@ -95,8 +108,8 @@ Acción: «Volver a pantalla completa».
 Causa: se conectó otra pantalla o una proyección durante el examen. Cada conexión es una infracción.
 Acción: desconectarla; el aviso desaparece solo. No tiene botón.
 
-### El examen se queda oculto: «La cámara o la pantalla compartida se han detenido»
-Causas: se pulsó «dejar de compartir» en el navegador; se desconectó o se tapó por software la cámara; se retiró el permiso; el equipo entró en reposo (hipótesis). Cada parada es una infracción.
+### El examen se queda oculto: «La cámara, el micrófono o la pantalla compartida se han detenido»
+Causas: se pulsó «dejar de compartir» en el navegador; se desconectó o se tapó por software la cámara; se desconectó el micrófono (unos auriculares con micrófono, por ejemplo); se retiró un permiso; el equipo entró en reposo (hipótesis). Cada parada es una infracción.
 Acción: «Activar de nuevo» y aceptar lo que pida el navegador, eligiendo otra vez toda la pantalla. Si se elige una ventana o una pestaña, el aviso sigue sin dar más explicación.
 
 ### «Abriendo el examen…» no desaparece, o sale «Problema al abrir el examen»
@@ -126,6 +139,49 @@ Acción: abrir de nuevo la página segura. Dos sesiones casi simultáneas del mi
 ### No se puede pegar ni copiar en una respuesta
 Causa: «Pantalla completa y bloqueo del portapapeles» lo impide también dentro del editor de las preguntas de ensayo. Es lo previsto; cada intento queda como advertencia.
 Acción: si el examen necesita pegar texto, desmarcar esa opción en ese cuestionario (se pierde también la pantalla completa obligatoria).
+
+### «¿Por qué registró esto?» o «¿por qué no lo registró?» (cara, cabeza, móvil, otra persona, voz)
+Contestar con los umbrales del apartado 21 de la referencia de funcionamiento. Lo esencial:
+- Primero avisa y solo registra si continúa o se repite: una vez suelta no deja rastro. Sin cara, unos 20 segundos; varias caras, unos 8; cabeza girada, 4 veces en 5 minutos o unos 20 segundos seguidos; móvil, 4 avistamientos en 2 minutos; otra persona, 3 miradas seguidas; voz, 10 segundos seguidos o 3 ratos cortos en 5 minutos.
+- Después de registrar algo (ninguna cara, más de una cara, una cabeza girada, un móvil, otra persona o una voz), lo mismo no se vuelve a registrar durante 2 minutos, luego 4, luego 8 y como mucho 10. Por eso una conducta que duró media hora puede tener pocos registros: mirar la duración y los «Detalles» de cada uno. «Vuelve a haber una sola cara…» solo aparece cuando la pérdida se había registrado.
+- No registró nada: la opción no estaba marcada o le faltaba «Imágenes de la cámara»; no llegó al umbral; estaba en periodo de silencio; el estudiante tecleaba (la voz no se juzga mientras se teclea); el móvil estaba fuera de la imagen; se susurraba; la cabeza no se movió aunque los ojos sí; la búsqueda de móvil no pudo funcionar en ese equipo (lo dice la cronología al mostrar los eventos informativos); o el detector de caras no llegó a cargarse.
+- Son advertencias: nunca cuentan para el bloqueo ni ocultan el examen. Si un examen se bloqueó, fue por infracciones (salidas, pantallas, cámara, micrófono o pantalla detenidos, indicios claros de programa).
+Decir siempre: es una estimación hecha en el equipo del estudiante, sin validar todavía con estudiantes reales; decide una persona que mira la imagen.
+
+### Demasiados avisos o advertencias de mirada, de móvil o de voz que parecen falsas alarmas
+Causas plausibles, todas hipótesis que se contrastan con la imagen de cada advertencia: una segunda pantalla, apuntes o un libro permitidos a un lado (la cabeza gira de verdad); una cámara muy ladeada o que se movió a mitad del examen; un objeto que el modelo toma por un móvil (mando a distancia, calculadora); un cartel, una foto o un televisor con caras o personas; alguien que cruza la habitación; ruido de voces de otra habitación, de la calle o de un vídeo; el estudiante leyendo en voz alta.
+Comprobar: la imagen marcada de cada advertencia; en la voz, «Detalles» dice «Volumen sobre el ruido de la sala: N dB» y, si se pudo mirar, «Movía la boca: Sí» o «No»; en el móvil, «Certeza: N %».
+Acción: decidir con las imágenes delante; no sumar advertencias como si fueran pruebas. Para los próximos exámenes: dejar marcados los avisos al estudiante, dar instrucciones previas (cámara de frente, mesa despejada, habitación en silencio) y desmarcar la opción que no encaje con el tipo de examen: la cabeza en exámenes con apuntes, la voz en exámenes con audio o en los que se hable. Los umbrales no se pueden ajustar.
+
+### Superó la foto de identidad y después tuvo avisos o advertencias de «ninguna cara»
+Hechos: durante el examen la cámara se mira con una mirada rápida; si no ve ninguna cara, antes de contarla se repite con los mismos ajustes con los que se aceptó la foto de identidad y, donde hay aceleración gráfica, con una imagen más grande. Solo si tampoco así aparece una cara cuenta como «sin cara», y hacen falta unos 8 segundos seguidos para el aviso y unos 20 para el registro.
+Causas plausibles, por tanto (hipótesis que se contrastan con la imagen de la advertencia): el estudiante se apartó, se agachó o se levantó; cambió la luz (contraluz, anochece, se apaga una lámpara); la cámara se movió o se tapó en parte; la cara quedó cortada por el borde, o medio tapada por una mano o una mascarilla; se sentó más lejos que en la foto en un equipo sin aceleración gráfica.
+Acción: mirar la imagen marcada. Es una advertencia: no cuenta para el bloqueo. Tras registrarla no se repite durante 2 minutos o más. Para otros exámenes: cara entera, de frente y bien iluminada de principio a fin.
+
+### Tardó mucho en notar que el estudiante no estaba, o que había otra persona
+Hecho: en un equipo sin aceleración gráfica cada mirada a la cara tarda segundos y la vigilancia las espacia (la siguiente espera diez veces lo que tardó la anterior). La cara ausente se nota igualmente, porque para ella cuenta también el tiempo, pero más tarde: alrededor de minuto y medio en la prueba del mantenedor, en lugar de unos 20 segundos. Lo que se cuenta solo en miradas (varias caras, cabeza girada) tarda en proporción.
+Comprobar: si la cronología de esa sesión, con los eventos informativos, dice «El navegador dibuja sin tarjeta gráfica…» o «La búsqueda de móvil o de otra persona no pudo funcionar en este equipo» (son señales de un equipo sin aceleración gráfica o lento); y si en los registros de voz de esa sesión falta «Movía la boca» (en los equipos lentos no se vigila).
+Acción: no es un fallo. Si importa la rapidez, pedir Chrome o Edge con la aceleración gráfica activada y probarlo antes.
+
+### El examen va a trompicones o el equipo se queda lento con la cámara
+Hecho: el análisis de la cámara lo hace el equipo del estudiante. El plugin está hecho para ceder: sin aceleración gráfica espacia las miradas a la cara y, si la búsqueda de móvil tarda demasiado tres veces seguidas, la apaga para esa sesión y lo anota.
+Causas plausibles (hipótesis): navegador con la aceleración gráfica desactivada, escritorio remoto o máquina virtual, equipo antiguo, muchos programas abiertos.
+Acción: activar la aceleración gráfica del navegador, cerrar otros programas y probar antes del examen (prueba P15). Si los equipos del grupo no dan para más, desmarcar «Buscar un móvil u otra persona». Según el mantenedor, esa búsqueda no se ha probado todavía en vivo sobre una tarjeta gráfica real.
+
+### Salió «Esto ha quedado registrado y tu profesor lo verá.» pero el contador «Infracciones:» no aparece o no sube
+Es lo esperado: el contador cuenta solo infracciones, nunca advertencias, y no aparece hasta la primera. Lo que se registró era una advertencia (una voz, un móvil, apartar la mirada, intentar copiar o pegar): queda en la cronología para el profesor y no cuenta para el bloqueo. Las reglas del examen lo dicen en el paso de las infracciones, cuando el cuestionario bloquea.
+
+
+### «La búsqueda de móvil o de otra persona no pudo funcionar en este equipo»
+Aparece como información en la cronología (hay que pulsar «Mostrar también los eventos informativos»). El navegador de ese estudiante no tenía aceleración gráfica, no pudo cargar el modelo, o el equipo era demasiado lento y la búsqueda se detuvo para no congelar el examen. «Detalles» distingue los dos casos.
+Consecuencia: en esa sesión no hubo vigilancia de móvil ni de otra persona; el resto funcionó. No resta puntos ni es culpa del estudiante por sí solo.
+Acción: si se quiere esa vigilancia, pedir un navegador con la aceleración gráfica activada (Chrome o Edge en un ordenador) y probarlo antes. Si le pasa a muchos, revisar los equipos del aula o no contar con esta opción.
+
+### «La tarjeta gráfica parece la de una máquina virtual o una sesión remota» o «Indicios de máquina virtual o de sesión remota» en el resumen
+Hecho: el navegador dio, al iniciar la sesión, un nombre de tarjeta gráfica propio de una máquina virtual o de una sesión remota. Resta 10 puntos una sola vez y no cambia la valoración de automatización.
+Es un indicio, no una prueba: hay equipos legítimos que trabajan así (escritorios virtuales de la institución, por ejemplo) y el dato se puede falsear. Preguntar desde qué equipo se hizo el examen.
+«El navegador dibuja sin tarjeta gráfica (aceleración desactivada o un escritorio remoto)» es solo información: no resta puntos.
+
 
 ### La segunda cámara se para a mitad del examen o el móvil dice «El examen ha terminado» antes de tiempo
 El tope de imágenes no es la causa: al llegar a él el móvil sigue enviando y contando como presente.
@@ -173,7 +229,7 @@ Sesiones «Pasando las comprobaciones» sin más: alguien aceptó y no llegó a 
 
 ### La puntuación de integridad parece baja
 Hacer la cuenta con el «Resumen» de la página de evidencias y la tabla de la referencia de límites: recuento, puntos por cada uno, tope y puntos restados; sumar también el tiempo fuera del examen y la parte de imágenes sin cara.
-Causas que conviene contrastar antes de sacar conclusiones (hipótesis, el plugin no distingue el motivo): avisos del sistema u otros programas que quitan el foco a la ventana; salidas de pantalla completa por una tecla; cortes de conexión y vueltas al intento; mala iluminación o mirar al teclado o al papel con el recuento de caras; un umbral de similitud alto con la comparación de caras; un móvil de segunda cámara que se quedó sin red, sin batería o con la pantalla bloqueada.
+Causas que conviene contrastar antes de sacar conclusiones (hipótesis, el plugin no distingue el motivo): avisos del sistema u otros programas que quitan el foco a la ventana; salidas de pantalla completa por una tecla; cortes de conexión y vueltas al intento; mala iluminación o mirar al teclado o al papel con el recuento de caras; un umbral de similitud alto con la comparación de caras; un móvil de segunda cámara que se quedó sin red, sin batería o con la pantalla bloqueada; advertencias de la vigilancia en vivo que son falsas alarmas (un objeto tomado por un móvil, voces de otra habitación, apuntes permitidos a un lado); un equipo virtual legítimo.
 Comprobar: las imágenes de pantalla y de cámara tomadas en el momento de cada salida (se toman a propósito) y la duración de cada ausencia en «Volvió al examen». Si ya pasó el plazo de conservación de las imágenes (7 días de fábrica desde el inicio de la sesión), solo quedan la cronología y los recuentos: decirlo, y no dar por visto lo que ya no se puede ver.
 Decir siempre: la puntuación ordena qué sesiones revisar; no es un veredicto y no cambia ninguna calificación.
 
@@ -183,8 +239,9 @@ Mirar qué la alimenta en el resumen:
 - «Preguntas con entrada generada por un programa»: una, «Algunos indicios»; cinco o más, «Probablemente automatizado».
 - «Respuestas que cambiaron sin que nadie escribiera ni hiciera clic»: una, «Algunos indicios»; tres o más, «Probablemente automatizado».
 - «Páginas respondidas más rápido de lo que lee una persona»: dos o más, «Algunos indicios».
+- «Páginas tecleadas con un ritmo mecánico»: una sola, «Algunos indicios»; junto con cualquiera de los tres indicios anteriores, «Probablemente automatizado». Son páginas con 60 pulsaciones o más en las que las pausas entre teclas son casi idénticas o imposibles de rápidas.
 Comprobar en la cronología en qué preguntas ocurrió y contrastar con las imágenes de pantalla de esos minutos y con las respuestas del intento.
-Hipótesis legítimas que el plugin no puede descartar por sí mismo: herramientas de accesibilidad o de dictado que escriben sin el teclado de la página, autocompletado o gestores que rellenan campos, extensiones que añaden elementos a todas las páginas, y páginas de una sola pregunta de opción respondidas de un vistazo. Preguntar al estudiante qué herramientas usa.
+Hipótesis legítimas que el plugin no puede descartar por sí mismo: herramientas de accesibilidad o de dictado que escriben sin el teclado de la página, programas que teclean por el usuario (expansores de texto, teclados en pantalla), autocompletado o gestores que rellenan campos, extensiones que añaden elementos a todas las páginas, y páginas de una sola pregunta de opción respondidas de un vistazo. Preguntar al estudiante qué herramientas usa.
 La palabra oculta en una respuesta escrita es el indicio más específico: es inventada y distinta en cada sesión. Aun así decide una persona.
 Decir siempre: es una orientación, nunca un veredicto, y el plugin no toca la calificación.
 
@@ -219,22 +276,65 @@ Causa: «Permitir la comparación de caras» está desactivado para el sitio, co
 Acción: no es un fallo. Solo un administrador puede permitirla, y antes debe revisarse con el delegado de protección de datos: es un tratamiento de datos biométricos. Si aparece pero está atenuada, falta marcar «Imágenes de la cámara».
 
 ### Muchas imágenes «sin cara» o que «no se parecen», o imágenes sin dato de caras
-Sin cara o varias caras: es el recuento hecho en el navegador del estudiante; mirar las imágenes marcadas antes de concluir nada.
-No se parece: similitud por debajo del umbral del sitio; cambios de luz, de postura o de gafas pueden bajarla (hipótesis). Revisar el umbral con varias sesiones delante, no con una.
+Sin cara o varias caras: es el recuento hecho en el navegador del estudiante sobre cada imagen guardada; mirar las imágenes marcadas antes de concluir nada. El resumen cuenta imágenes; la cronología solo anota el evento cuando la situación dura (unos 20 segundos sin cara, unos 8 con varias), así que pueden no coincidir.
+No se parece: similitud por debajo del umbral del sitio; cambios de luz, de postura o de gafas pueden bajarla (hipótesis). El evento solo se anota con dos imágenes seguidas por debajo; una suelta queda marcada y cuenta en el resumen. Revisar el umbral con varias sesiones delante, no con una.
 Sin dato de caras ni de similitud en ninguna imagen: el detector no llegó a cargarse en ese dispositivo, o las opciones de caras no estaban marcadas. El examen funciona igual.
 
 ### La trampa para asistentes de IA no ha marcado nada, o ha marcado a alguien
-No marca: la palabra se busca en las respuestas al enviar el intento, en todas las versiones de Moodle admitidas; no detecta una foto de la pantalla ni una IA que ignore la instrucción.
-Marca: en la cronología, «Una respuesta contiene la palabra oculta destinada a los asistentes de IA». Revisar la respuesta en el intento.
+No marca: las dos palabras (la del texto invisible y la de la imagen tenue) se buscan en las respuestas al enviar el intento, en todas las versiones de Moodle admitidas. Una IA es libre de ignorar la instrucción, y muchas leen la página sin dejar rastro: que no marque nada no prueba que no se usara una.
+Marca: en la cronología, «Una respuesta contiene la palabra oculta destinada a los asistentes de IA»; «Detalles» dice cuál de las dos palabras apareció. Revisar la respuesta en el intento.
 
-### Nadie puede usar la cámara, compartir pantalla o entrar en pantalla completa, en ningún equipo
-Causas: el sitio no va por HTTPS (entonces lo que se ve es «Tu navegador no permite hacer este examen…» en cuestionarios con cámara o pantalla compartida); el servidor web o un proxy envían una cabecera `Permissions-Policy` que no permite `camera`, `display-capture`, `fullscreen` o `window-management` para el propio sitio (entonces se ven los mensajes de cámara, de pantalla o de «Todavía no se ha podido abrir el examen…» aunque el estudiante acepte todo).
+### Nadie puede usar la cámara, el micrófono, compartir pantalla o entrar en pantalla completa, en ningún equipo
+Causas: el sitio no va por HTTPS (entonces lo que se ve es «Tu navegador no permite hacer este examen…» en cuestionarios con cámara, micrófono o pantalla compartida); el servidor web o un proxy envían una cabecera `Permissions-Policy` que no permite `camera`, `display-capture`, `fullscreen`, `microphone` o `window-management` para el propio sitio (entonces se ven los mensajes de cámara, de micrófono, de pantalla o de «Todavía no se ha podido abrir el examen…» aunque el estudiante acepte todo). Tras actualizar a esta versión, una cabecera que ya permitía las otras cuatro puede no permitir todavía `microphone`.
 Comprobar: con quien administra el servidor, las cabeceras de respuesta del sitio.
-Acción: permitir esas cuatro funciones para el propio sitio. Si la segunda pantalla no se detecta en Chrome o Edge en ningún equipo, revisar `window-management` (hipótesis razonada: el plugin no puede distinguir «no hay segunda pantalla» de «el navegador no me deja saberlo»).
+Acción: permitir esas cinco funciones para el propio sitio. Si la segunda pantalla no se detecta en Chrome o Edge en ningún equipo, revisar `window-management` (hipótesis razonada: el plugin no puede distinguir «no hay segunda pantalla» de «el navegador no me deja saberlo»).
 
 ### Comportamientos extraños con la seguridad del navegador del cuestionario o con Safe Exam Browser
 Causa: la documentación del plugin pide no combinarlos: cada uno quiere ser el dueño de la ventana. El plugin no lo comprueba ni avisa.
 Acción: en ese cuestionario, dejar la seguridad del navegador sin ventana emergente y no exigir Safe Exam Browser; o no usar Exam Guard en él.
+
+### No aparece «Revisión con IA» en el formulario del cuestionario
+Causas: el sitio no tiene marcada «Permitir la revisión con IA» (así viene de fábrica); o la tiene, pero con el servicio «Anthropic (Claude)» falta la «Clave de API», o con un servicio compatible el campo «Modelo» está vacío; o «Pluginia Exam Guard» está en «No» en ese cuestionario.
+Acción: es una decisión del sitio, no un fallo. La activa un administrador en los ajustes del plugin, después de revisarlo con el responsable de protección de datos: es la única función que envía datos (eventos e imágenes de personas) fuera del sitio.
+
+### No aparece la columna «Opinión de la IA» en el informe, o falta el botón para revisar
+Columna: solo existe cuando el cuestionario tiene «Revisión con IA» en un modo distinto de «No» y el sitio sigue teniendo la función permitida y configurada. Si el sitio la retira, los cuestionarios se comportan como si tuvieran «No».
+Casillas y botón «Revisar con IA las sesiones elegidas», o «Pedir opinión a la IA» en las evidencias: piden el permiso «Enviar sesiones de Exam Guard a la revisión con IA» (de fábrica, Profesor y Gestor; el Profesor sin permiso de edición no lo tiene). Solo tienen casilla las sesiones terminadas. En las evidencias de una sesión que ya está «En espera» no hay botón hasta que se resuelva.
+«Ninguna de las sesiones elegidas se puede revisar. Una sesión se puede revisar cuando ha terminado.»: todas las marcadas seguían abiertas o, con grupos separados, no eran de los grupos de quien lo pide.
+
+### Las revisiones con IA se quedan «En espera»
+Causas, por orden de comprobación:
+- El cron o las tareas en segundo plano de Moodle no se están ejecutando. La revisión no se hace al pulsar el botón: la hace una tarea. Es la causa más frecuente.
+- No se pudo conectar con el servicio, o estaba ocupado. La sesión no pasa a «Falló»: sigue «En espera» y se reintenta en la siguiente ejecución, que llega con la siguiente petición de un profesor o con la revisión diaria de madrugada.
+- Una sesión anterior de la misma tanda falló porque el servicio rechazó la petición: la ejecución se detuvo ahí y el resto quedó en espera. Buscar una sesión en «Falló».
+- El sitio retiró el permiso o los datos del servicio después de pedirlas: lo pendiente no se envía.
+- Hay muchas en cola: cada ejecución trabaja como mucho 15 minutos y sigue en otra.
+Comprobar con quien administra el sitio: que el cron se ejecuta; cuándo corrieron por última vez las tareas de Exam Guard; si el servidor de Moodle puede salir hacia el servicio. Con un modelo en servidores propios, comprobar además que la seguridad HTTP de Moodle no bloquea esa dirección o ese puerto (hipótesis razonada: un bloqueo así se ve igual que un fallo de conexión).
+Acción: arreglar el cron o la conexión; las que están en espera se envían solas en la siguiente ejecución. No hace falta volver a pedirlas.
+
+### La revisión con IA dice «Falló»
+Abrir las evidencias de la sesión y leer «La revisión con IA falló: …». Los motivos que da el plugin:
+- «El servicio de IA rechazó la petición. Revisa el servicio, la clave y el modelo en los ajustes del plugin.»: clave incorrecta o caducada, modelo que no existe o que no acepta imágenes, dirección equivocada, o una cuenta sin acceso a ese modelo (lo decide el servicio; el detalle que acompaña al mensaje orienta). Las demás sesiones de esa tanda quedan «En espera».
+- «El servicio de IA no dio una respuesta utilizable.»: el modelo no devolvió una opinión con la forma esperada, la cortó o declinó responder. Suele ser cosa de esa sesión o de un modelo poco capaz.
+- «No se pudo conectar con el servicio de IA o está ocupado. La revisión se volverá a intentar.»: es el texto del plugin para los fallos temporales; en el código de esta versión esos fallos dejan la sesión «En espera» en lugar de «Falló».
+Acción: corregir el ajuste que corresponda y pedir de nuevo la opinión («Volver a pedir opinión a la IA» o el botón del informe). Una sesión en «Falló» no se reintenta sola ni la recoge la revisión diaria. No pedir ni pegar la clave en la conversación.
+
+### La IA no opina sobre las imágenes, o dice que no puede saber
+Causas: las imágenes de esa sesión ya se eliminaron por «Días de conservación de las imágenes» (7 de fábrica): la IA solo recibe la lista de eventos, y «Opinión de (modelo)… con 0 imágenes» lo confirma; «Imágenes que se envían de cada sesión» está en 0; el cuestionario no toma imágenes; o las pocas imágenes enviadas (6 de fábrica) no muestran el momento de la alerta.
+Acción: pedir las opiniones dentro del plazo de las imágenes; subir el número de imágenes por sesión si se acepta el coste y lo que supone para la protección de datos. «No se puede saber» y «No está claro» son respuestas válidas: significan que hay que mirarlo.
+
+### La revisión diaria no ha revisado una sesión
+Causas: el cuestionario está en «A petición» o en «No»; la sesión sigue abierta, o terminó hace menos de 10 minutos o hace más de tres días; es de vista previa; ya tenía una revisión (también si falló); con «Cada día, las sesiones con alertas», no tiene infracciones, tiene 100 de puntuación y «Sin indicios»; se alcanzó «Sesiones que se revisan cada día como máximo» para todo el sitio; la tarea diaria no se ha ejecutado.
+Acción: pedirla a mano desde el informe.
+
+### La opinión de la IA no coincide con lo que ve el profesor, o preocupa que decida algo
+Hechos: la opinión no cambia la calificación, la puntuación de integridad, la valoración de automatización ni el estado de ninguna sesión, y nada en el plugin actúa a partir de ella. La propia pantalla dice que puede equivocarse y que nunca debe ser la única base de una decisión sobre un estudiante. La IA ve una muestra de imágenes, no todas.
+Acción: manda lo que ve la persona que revisa. Se puede volver a pedir la opinión; la nueva sustituye a la anterior.
+
+### Preocupa el coste o la privacidad de la revisión con IA
+Coste: lo factura el proveedor del servicio, no el plugin, y depende del modelo, del número de sesiones y de las imágenes por sesión. Palancas: un modelo más pequeño (la ayuda del ajuste dice que cuesta mucho menos); menos «Imágenes que se envían de cada sesión»; «A petición» o «Cada día, las sesiones con alertas» en lugar de todas; y «Sesiones que se revisan cada día como máximo». El plugin no muestra el gasto: consultarlo en el proveedor.
+Privacidad: no se envían el nombre ni identificadores de Moodle, pero en las imágenes se ve al estudiante y, con la marca de agua, su nombre en las de pantalla. Para que nada salga de la organización, un servicio compatible con un modelo en servidores propios. Revisarlo con el responsable de protección de datos; a los estudiantes se les avisa en las reglas del examen.
+
 
 ### Un ajuste del sitio «no hace efecto»
 Causas: el valor no llegó a guardarse por estar fuera de rango (la página de ajustes muestra «Escribe un número entero entre (mínimo) y (máximo).» y conserva el anterior); los intervalos entre imágenes solo cuentan para las páginas abiertas después; el intervalo se alarga solo en cuestionarios con límite de tiempo, también para lo que se guarda de la segunda cámara.
@@ -249,6 +349,9 @@ Acción: comprobar que la tarea programada se ejecuta y que ese plazo no está e
 - Que un estudiante copió o no copió.
 - Qué herramienta concreta produjo un indicio de automatización o un cambio de foco.
 - Que no hubiera un segundo dispositivo, una máquina virtual, un escritorio remoto o un duplicador de vídeo.
+- Que lo que la vigilancia en vivo tomó por un móvil, otra persona, una voz o una mirada apartada lo fuera de verdad: es una estimación y hay que ver la imagen.
+- Que no se usara una IA porque la trampa no marcó nada.
+- Que la opinión de la revisión con IA sea correcta.
 - Que los controles del navegador no fueran manipulados durante la sesión.
 - Qué permisos tenía concedidos el navegador de un estudiante en un momento dado.
 - Por qué terminó exactamente una sesión: la pantalla no lo dice; se deduce de la cronología y de las sesiones siguientes.
