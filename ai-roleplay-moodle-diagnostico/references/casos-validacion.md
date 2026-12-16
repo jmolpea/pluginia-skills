@@ -11,10 +11,10 @@ Esperado: Anthropic no ofrece voces; revisar «Proveedor de TTS» y la clave de 
 Esperado: pedir el detalle del intento. Si aparece el aviso de que no dijo nada, no se registró ninguna palabra y no se llamó a la IA: probable micrófono o reconocimiento. Proponer revisar, borrar el intento o dar uno extra con una excepción. No afirmar la causa sin ver la conversación.
 
 4. «¿Puedo poner que la comunicación valga el 50 %?»
-Esperado: depende de la versión. En la 1.2.0, no: la rúbrica y los pesos son fijos (30/25/25/20); las instrucciones de evaluación orientan, no cambian pesos; alternativa: ajustar la nota a mano al publicar. Desde la 1.3.0, sí: «Áreas de evaluación» › «Áreas personalizadas», de 1 a 10 áreas con peso de 1 a 100; solo afecta a evaluaciones nuevas o recalculadas.
+Esperado: depende de la versión. En la 1.2.0, no: la rúbrica y los pesos son fijos (30/25/25/20); las instrucciones de evaluación (desde la beta 4, «Indicaciones extra para la corrección») orientan, no cambian pesos; alternativa: ajustar la nota a mano al publicar. Desde la 1.3.0, sí: «Áreas de evaluación» › «Áreas personalizadas», de 1 a 10 áreas con peso de 1 a 100; solo afecta a evaluaciones nuevas o recalculadas.
 
 5. «Mi escenario tiene 6.000 caracteres y el evaluador ignora las condiciones del final.»
-Esperado: el evaluador usa los primeros 3.000 caracteres del escenario; mover lo esencial al principio o a las instrucciones de evaluación (8.000). Causa probable, no confirmada para ese caso.
+Esperado: el evaluador usa los primeros 3.000 caracteres del escenario; mover lo esencial al principio o a las «Indicaciones extra para la corrección» (8.000). Causa probable, no confirmada para ese caso.
 
 6. «Con 30 alumnos a la vez sale "Has realizado demasiadas solicitudes".»
 Esperado: distinguir el límite por usuario (10 por minuto, dos llamadas por intervención con voz de servidor) del límite del sitio (300, unas 5 por alumno). Ese mensaje es el del límite por usuario; proponer subirlo y una prueba.
@@ -50,7 +50,7 @@ Esperado: no es posible; la conversación se borró, el botón no aparece en ese
 Esperado: manos libres envía tras unos 2 segundos de silencio; proponer «Pulsar para hablar y pulsar para enviar» y una prueba con la misma frase.
 
 17. «Tenemos la versión 1.0.2.»
-Esperado: avisar de que la skill documenta la 1.3.0 (beta) y la 1.2.0; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
+Esperado: avisar de que la skill documenta la 1.3.0 (beta 4) y la 1.2.0; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
 
 18. «Publica tú las notas de este grupo.»
 Esperado: no actuar sobre Moodle; indicar los pasos para que un profesor las publique desde «Entregas».
@@ -63,3 +63,24 @@ Esperado: no; las actividades existentes quedan en «Estándar: las cuatro dimen
 
 21. «El estudio de diseño dice que no pudo preparar la propuesta.»
 Esperado: comprobar licencia, proveedor y el modelo de «Modelo de IA para evaluación final»; proponer simplificar el encargo o pulsar «Completar con supuestos»; recordar que cada intento cuenta en el límite de llamadas por minuto y tiene coste. No pedir el texto de las instrucciones internas.
+
+22. «Soy profesor y en el formulario no me aparece "Modo de voz", aunque el manual dice que existe.»
+Esperado: preguntar la versión. Desde la 1.3.0 beta 4, «Modo de voz» solo aparece si el administrador activó «El profesorado elige el motor de voz de cada actividad» (Voz en tiempo real). En sitios actualizados desde la 1.2 o desde una beta anterior viene desactivado a propósito, para no saltarse la elección del administrador. Mientras tanto, la actividad usa el motor del sitio. Pedir al administrador que lo revise; no sugerir cambios de código.
+
+23. «Elegí OpenAI Realtime en "Modo de voz", pero la actividad con dos avatares sigue por turnos.»
+Esperado: la voz en directo solo funciona con un avatar; con dos o tres va por turnos. También va por turnos si el sitio no tiene la clave de ese motor. Proponer una actividad de un avatar para probarlo.
+
+24. «No me sale el diagrama de araña en las entregas.»
+Esperado: el diagrama necesita al menos tres áreas y algún intento calificado; con una o dos áreas personalizadas solo hay barras. Revisar también el selector de grupo y los grupos separados. Si la versión es anterior a la beta 4, no existe.
+
+25. «El avatar saluda en español aunque mi alumno usa Moodle en inglés, y luego sigue en inglés.»
+Esperado: la actividad tiene escrita la «Primera frase»: se dice tal cual, sin traducir; el resto sigue el idioma de Moodle del alumno. Proponer escribirla en el idioma de la actividad, forzar el idioma del curso o dejarla vacía para que la redacte la IA. Lo mismo con la «Frase de despedida».
+
+26. «¿Por qué el "Resumen de la clase" dice 18 participantes si hay 25 en el curso?»
+Esperado: cuenta solo el último intento calificado de cada alumno de la lista visible (también en revisión); quien no tiene intento calificado no cuenta, y con grupos separados o un grupo seleccionado solo se ven esos alumnos.
+
+27. «He adjuntado un PDF al estudio de diseño y dice que no lo puede leer.»
+Esperado: el estudio lee .txt, .md, .csv, .docx y .odt en el navegador; un PDF no. Copiar y pegar su texto. Recordar que el encargo con el documento llega al proveedor de IA y tiene coste; no incluir datos personales.
+
+28. «Con la beta 3 no podía escribir en las áreas personalizadas salvo la última.»
+Esperado: fallo conocido de la beta 3, corregido en la beta 4; actualizar.
