@@ -1,0 +1,14 @@
+interface:
+  display_name: Pluginia Exam Guard · Ayuda y diagnóstico
+  short_description: Diagnostica exámenes supervisados, sesiones, evidencias y ajustes del plugin
+  default_prompt: Usa $exam-guard-moodle-diagnostico para analizar este caso y
+    proponer primero ajustes de configuración con una prueba controlada.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
