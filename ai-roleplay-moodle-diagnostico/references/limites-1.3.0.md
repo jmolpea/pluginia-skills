@@ -1,6 +1,6 @@
-# Límites y valores por defecto: AI Roleplay 1.2.0
+# Límites y valores por defecto: AI Roleplay 1.3.0
 
-Verificados leyendo la versión 1.2.0 (interna 2026121401), revisión del 15-12-2026. Un límite confirmado no demuestra que haya causado un incidente concreto.
+Verificados leyendo la versión 1.3.0 beta 3 (interna 2026121602)), revisión del 16-12-2026. Lo marcado «desde la 1.3.0» no existe en la 1.2.0. Un límite confirmado no demuestra que haya causado un incidente concreto.
 
 ## Sesión, intentos y fechas
 | Elemento | Valor verificado |
@@ -36,7 +36,8 @@ Verificados leyendo la versión 1.2.0 (interna 2026121401), revisión del 15-12-
 ## Evaluación y notas
 | Elemento | Valor verificado |
 |---|---|
-| Rúbrica | Comunicación 30 %, adherencia al rol 25 %, manejo del escenario 25 %, calidad del lenguaje 20 %. Fija. |
+| Rúbrica estándar | Comunicación 30 %, adherencia al rol 25 %, manejo del escenario 25 %, calidad del lenguaje 20 %. Única en la 1.2.0; de fábrica desde la 1.3.0. |
+| Áreas personalizadas (desde la 1.3.0) | De 1 a 10. Nombre hasta 80 caracteres y distinto en cada área; forma de puntuar obligatoria, hasta 800; peso entero de 1 a 100, convertido a porcentaje sobre la suma. |
 | Puntuación por parte | 0 a 100; la nota global se recalcula en el servidor con dos decimales. |
 | Calificación máxima | Entero de 1 a 10000. De fábrica 100. Al cambiarla, las notas ya guardadas se convierten a la nueva escala (desde la 1.1.1). |
 | Participación mínima | Menos de 20 palabras del alumno: aviso y revisión obligatoria. 0 palabras: nota 0 sin llamar a la IA. |
@@ -90,7 +91,7 @@ Anthropic y DeepSeek no ofrecen voces.
 | Elemento | Valor verificado |
 |---|---|
 | Imagen personalizada del avatar | Un archivo por avatar; PNG, JPG, JPEG, GIF o WebP; hasta 2 MB. Se muestra fija. |
-| Avatares incluidos | Tres, animados (en reposo y hablando). |
+| Avatares incluidos | Tres en vídeo (en reposo y hablando). Desde la 1.3.0, además 40 retratos animados, fijos con «reducir movimiento». |
 | Sin imagen subida con «Imagen personalizada» | Se muestra el avatar incluido que corresponde a su número. |
 
 ## Otros
@@ -104,11 +105,11 @@ Anthropic y DeepSeek no ofrecen voces.
 ## Creación desde un asistente de IA (Pluginia Connect)
 | Elemento | Valor verificado |
 |---|---|
-| Requisitos | Pluginia Connect 0.5.0 o posterior con la conexión de construcción activada; AI Roleplay 1.2.0 o posterior. |
+| Requisitos | Pluginia Connect 0.5.0 o posterior con la conexión de construcción activada; AI Roleplay 1.2.0 o posterior (1.3.0 para los campos de diseño guiado y las áreas). |
 | Obligatorio al crear | Descripción del escenario (con texto) y al menos un avatar con nombre. |
 | Descripción del escenario | Hasta 20.000 caracteres. Se limpia como el editor de Moodle. |
 | Rol del participante | Hasta 4.000 caracteres. |
-| Avatares | De 1 a 3. Nombre y Rol / Título, hasta 255 caracteres; personalidad, hasta 8.000. Apariencia: una de las tres incluidas. Voz: una de las del proveedor de voz del sitio. |
+| Avatares | De 1 a 3. Nombre y Rol / Título, hasta 255 caracteres; personalidad, hasta 8.000. Apariencia: una de las tres incluidas (43 desde la 1.3.0). Voz: una de las del proveedor de voz del sitio. |
 | Instrucciones de evaluación | Hasta 8.000 caracteres. |
 | Restricciones de contenido adicionales | Hasta 2.000 caracteres. |
 | Duración, intentos, micrófono | Los mismos valores que el formulario. |
@@ -117,3 +118,15 @@ Anthropic y DeepSeek no ofrecen voces.
 | Modelos | Solo los que el administrador dejó disponibles; de fábrica, el recomendado del sitio. |
 | Revisión del profesor | De fábrica, el valor del sitio; si el administrador la bloquea, no se puede cambiar. |
 | Imagen personalizada del avatar | No disponible: el conector no maneja archivos. |
+| Campos guiados (desde la 1.3.0) | Escenario, hasta 500 caracteres cada uno; personaje, hasta 400. Fondo del retrato: uno de los siete de la lista. |
+| Áreas de evaluación (desde la 1.3.0) | Lista de 0 a 10. Vacía = estándar. Mismos límites que en el formulario; rechaza nombres repetidos sin distinguir mayúsculas. |
+
+## Diseño guiado y estudio de diseño (desde la 1.3.0)
+| Elemento | Valor verificado |
+|---|---|
+| Campos guiados del escenario | Cuatro, hasta 500 caracteres cada uno. Vacíos de fábrica. |
+| Campos guiados del personaje | Cinco por avatar, hasta 400 caracteres cada uno. Vacíos de fábrica. |
+| Encargo al estudio | De 1 a 12.000 caracteres; con «Incluir los campos actuales», el conjunto del formulario hasta 40.000. Por encima: «Revisa la extensión del texto: de 1 a 12 000 caracteres». |
+| Preguntas del estudio | Como máximo tres por respuesta. |
+| Propuesta del estudio | De 1 a 3 personajes con nombre y como máximo 10 áreas; si no hay ningún personaje válido: «No se pudo preparar la propuesta…». |
+| Coste del estudio | Una llamada al proveedor por petición; cuenta en «Máx. llamadas API por usuario por minuto». |

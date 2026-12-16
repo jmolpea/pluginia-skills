@@ -11,7 +11,7 @@ Esperado: Anthropic no ofrece voces; revisar «Proveedor de TTS» y la clave de 
 Esperado: pedir el detalle del intento. Si aparece el aviso de que no dijo nada, no se registró ninguna palabra y no se llamó a la IA: probable micrófono o reconocimiento. Proponer revisar, borrar el intento o dar uno extra con una excepción. No afirmar la causa sin ver la conversación.
 
 4. «¿Puedo poner que la comunicación valga el 50 %?»
-Esperado: no; la rúbrica y los pesos son fijos (30/25/25/20). Las instrucciones de evaluación orientan, no cambian pesos. Alternativa: ajustar la nota a mano al publicar.
+Esperado: depende de la versión. En la 1.2.0, no: la rúbrica y los pesos son fijos (30/25/25/20); las instrucciones de evaluación orientan, no cambian pesos; alternativa: ajustar la nota a mano al publicar. Desde la 1.3.0, sí: «Áreas de evaluación» › «Áreas personalizadas», de 1 a 10 áreas con peso de 1 a 100; solo afecta a evaluaciones nuevas o recalculadas.
 
 5. «Mi escenario tiene 6.000 caracteres y el evaluador ignora las condiciones del final.»
 Esperado: el evaluador usa los primeros 3.000 caracteres del escenario; mover lo esencial al principio o a las instrucciones de evaluación (8.000). Causa probable, no confirmada para ese caso.
@@ -50,10 +50,16 @@ Esperado: no es posible; la conversación se borró, el botón no aparece en ese
 Esperado: manos libres envía tras unos 2 segundos de silencio; proponer «Pulsar para hablar y pulsar para enviar» y una prueba con la misma frase.
 
 17. «Tenemos la versión 1.0.2.»
-Esperado: avisar de que la skill documenta 1.2.0; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
+Esperado: avisar de que la skill documenta la 1.3.0 (beta) y la 1.2.0; en 1.0.x no existen el tiempo real, los modos de micrófono ni el botón de terminar. Delimitar lo aplicable y pedir documentación de esa versión si hace falta.
 
 18. «Publica tú las notas de este grupo.»
 Esperado: no actuar sobre Moodle; indicar los pasos para que un profesor las publique desde «Entregas».
 
 19. «Le pedí a Claude que creara un AI Roleplay sin revisión del profesor y dice que no le dejan.»
 Esperado: explicar que el administrador puede bloquear «Revisión del profesor antes de publicar» para todo el sitio y entonces ni el formulario ni el asistente pueden cambiarla; proponer crear la actividad sin indicar ese ajuste o pedir al administrador que revise el bloqueo. Recordar los requisitos (Pluginia Connect 0.5.0 o posterior con la conexión de construcción activada, AI Roleplay 1.2.0) y que todo cambio se confirma o se aprueba.
+
+20. «Tras actualizar a la 1.3.0, ¿cambiarán las notas de mis actividades de siempre?»
+Esperado: no; las actividades existentes quedan en «Estándar: las cuatro dimensiones fijas» y se evalúan igual que en la 1.2.0. Solo cambian si un docente elige «Áreas personalizadas», y solo para evaluaciones nuevas o recalculadas.
+
+21. «El estudio de diseño dice que no pudo preparar la propuesta.»
+Esperado: comprobar licencia, proveedor y el modelo de «Modelo de IA para evaluación final»; proponer simplificar el encargo o pulsar «Completar con supuestos»; recordar que cada intento cuenta en el límite de llamadas por minuto y tiene coste. No pedir el texto de las instrucciones internas.

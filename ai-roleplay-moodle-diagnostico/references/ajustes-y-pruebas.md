@@ -3,7 +3,7 @@
 ## Regla de intervención
 Buscar primero una solución con la configuración del sitio, la de la actividad, la redacción (escenario, rol, personalidad, instrucciones de evaluación, restricciones), las excepciones o las condiciones del alumno. Cambiar solo el elemento que explique el problema.
 Conservar los objetivos de aprendizaje y la exigencia de la actividad. No proponer desactivar la revisión del profesor ni subir límites para ocultar un problema.
-Explicar las limitaciones que ninguna configuración resuelve: rúbrica y pesos fijos, profesores sin acceso a la sesión, tiempo real solo con un avatar, reconocimiento de voz dependiente del navegador, sin pausa del reloj.
+Explicar las limitaciones que ninguna configuración resuelve: rúbrica y pesos fijos en la 1.2.0 (desde la 1.3.0 se personalizan con «Áreas de evaluación»), profesores sin acceso a la sesión, tiempo real solo con un avatar, reconocimiento de voz dependiente del navegador, sin pausa del reloj.
 
 ## Lista de revisión
 | Elemento | Revisar | Ajuste que se puede probar |
@@ -25,7 +25,7 @@ Explicar las limitaciones que ninguna configuración resuelve: rúbrica y pesos 
 - Escenario: lugar, antecedentes, objetivo de cada parte y cómo acaba bien. Lo esencial al principio, porque el evaluador usa los primeros 3.000 caracteres.
 - Rol del participante: qué puede y qué no puede hacer el alumno; es la base de la «adherencia al rol».
 - Personalidad del avatar: carácter, tono, lo que oculta y cuándo cede. No repetir normas que el plugin ya impone (idioma, brevedad, no salirse del personaje).
-- Instrucciones de evaluación: comportamientos observables en lo que dice el alumno, redactados como «valora…» y «penaliza…». No pedir cambiar pesos ni añadir criterios: no tiene efecto garantizado.
+- Instrucciones de evaluación: comportamientos observables en lo que dice el alumno, redactados como «valora…» y «penaliza…». No pedir cambiar pesos ni añadir criterios: no tiene efecto garantizado. Desde la 1.3.0, para eso se usa «Áreas personalizadas», probándolo en una copia de la actividad y recalculando un intento de prueba.
 - Restricciones adicionales: normas breves y concretas; primeros 2.000 caracteres.
 
 ## Pruebas controladas
@@ -51,4 +51,4 @@ No comparar notas de dos recálculos como si debieran coincidir: la evaluación 
 ## Cuándo y cómo escalar al mantenedor
 Escalar solo si, con la configuración correcta y las pruebas hechas, el comportamiento contradice las referencias o no hay ajuste que cumpla el requisito.
 Entregar: versión del plugin y de Moodle, navegador, configuración relevante, pasos numerados, resultado esperado y obtenido, mensajes literales, capturas sin datos personales, ajustes ya probados y su resultado, y el criterio con el que se daría por resuelto.
-Peticiones habituales que no son defectos sino límites del diseño actual: rúbrica o pesos personalizados, pausa del reloj, que un profesor haga la sesión con su rol, tiempo real con varios avatares, informe de gasto en dinero.
+Peticiones habituales que no son defectos sino límites del diseño actual: rúbrica o pesos personalizados (solo en la 1.2.0; resuelto en la 1.3.0), pausa del reloj, que un profesor haga la sesión con su rol, tiempo real con varios avatares, informe de gasto en dinero.

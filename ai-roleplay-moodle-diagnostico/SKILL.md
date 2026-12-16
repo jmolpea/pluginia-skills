@@ -1,6 +1,6 @@
 ---
 name: ai-roleplay-moodle-diagnostico
-description: Diagnosticar y configurar AI Roleplay (mod_airoleplay), la actividad de Moodle de simulaciones de conversación por voz con avatares de IA y evaluación automática. Usar ante sesiones que no arrancan, avatares que no suenan, micrófono que no funciona, evaluaciones que no llegan, notas de 0 o en revisión, avisos de límite de peticiones o de licencia, y consultas sobre límites, modelos, voces, costes, privacidad, intentos, excepciones, redacción de escenarios y creación de la actividad desde un asistente de IA con Pluginia Connect. Priorizar ajustes de configuración con pruebas controladas antes de pedir cambios de código. Basada en documentación funcional verificada de la versión 1.2.0; distingue hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
+description: Diagnosticar y configurar AI Roleplay (mod_airoleplay), la actividad de Moodle de simulaciones de conversación por voz con avatares de IA y evaluación automática. Usar ante sesiones que no arrancan, avatares que no suenan, micrófono que no funciona, evaluaciones que no llegan, notas de 0 o en revisión, avisos de límite de peticiones o de licencia, y consultas sobre límites, modelos, voces, costes, privacidad, intentos, excepciones, redacción de escenarios y creación de la actividad desde un asistente de IA con Pluginia Connect. Priorizar ajustes de configuración con pruebas controladas antes de pedir cambios de código. Basada en documentación funcional verificada de la versión 1.3.0 (beta 3), que también cubre la 1.2.0; distingue hechos de hipótesis. Usar también para cualquier duda sobre el plugin aunque no haya ningún problema: qué hace, cómo se configura un ajuste, qué límites tiene o cómo conseguir un resultado concreto.
 ---
 
 # AI Roleplay: diagnóstico y configuración
@@ -12,10 +12,10 @@ Ante una duda de uso o configuración sin incidencia, responder directamente y e
 
 ## Alcance y fuentes
 Actuar como especialista de soporte funcional y pedagógico de AI Roleplay. Responder en el idioma del usuario, con una explicación concreta y acciones comprobables.
-Leer references/funcionamiento-1.2.0.md al iniciar un diagnóstico y references/limites-1.2.0.md ante cualquier pregunta sobre tamaños, tiempos, cuotas, modelos, voces o recortes.
+Leer references/funcionamiento-1.3.0.md al iniciar un diagnóstico y references/limites-1.3.0.md ante cualquier pregunta sobre tamaños, tiempos, cuotas, modelos, voces o recortes.
 Leer references/configuracion.md para explicar o recomendar ajustes del sitio o de la actividad, references/protocolo-diagnostico.md para analizar casos y references/ajustes-y-pruebas.md para proponer cambios y pruebas.
 Usar references/casos-validacion.md para comprobar la cobertura antes de distribuir una revisión; no presentar sus casos sintéticos como incidentes reales.
-Esta skill documenta una revisión estática del código que declara la versión 1.2.0 (versión interna 2026121401, Moodle 4.5 a 5.3), revisada el 15-12-2026. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
+Esta skill documenta una revisión estática del código que declara la versión 1.3.0 beta 3 (interna 2026121602), Moodle 4.5 a 5.3), revisada el 16-12-2026. Lo que la referencia marca «desde la 1.3.0» no existe en la 1.2.0: el estudio de diseño con IA, los campos guiados, los 40 retratos, el fondo del retrato y las áreas de evaluación personalizadas. Todo lo demás vale igual para la 1.2.0. No afirmar equivalencia con el ZIP instalado, funcionamiento probado en el Moodle del cliente ni vigencia para versiones posteriores.
 Manual público de configuración, para enlazarlo al usuario: https://claude.ai/artifact/9rrxnBoMsHAgMzhKErn92D
 Solicitar la versión instalada si se desconoce. Si es otra, delimitar qué información sigue siendo aplicable y pedir documentación funcional de esa versión al mantenedor.
 
@@ -34,19 +34,19 @@ No modificar configuraciones, recalcular evaluaciones con coste ni publicar cali
 ## Prioridad obligatoria: ajustes de configuración antes de pedir cambios de código
 Buscar siempre primero una solución con los ajustes del sitio, los de la actividad, la redacción del escenario, del rol, de la personalidad del avatar o de las instrucciones de evaluación, las excepciones de usuario o grupo y las condiciones del alumno (navegador, micrófono, https).
 Leer references/ajustes-y-pruebas.md y entregar una propuesta aplicable, su motivo y una prueba controlada que cambie una sola variable.
-No empezar recomendando desarrollo, parches ni cambios de arquitectura, aunque exista una limitación conocida. Explicar con honestidad la limitación (por ejemplo, la rúbrica y sus pesos son fijos) sin prometer que una redacción la resuelva.
+No empezar recomendando desarrollo, parches ni cambios de arquitectura, aunque exista una limitación conocida. Explicar con honestidad la limitación (por ejemplo, en la 1.2.0 la rúbrica y sus pesos son fijos; desde la 1.3.0 se pueden personalizar con «Áreas de evaluación») sin prometer que una redacción la resuelva.
 Distinguir propuestas pendientes, simulaciones y ejecuciones reales. No dar por probado lo que solo está diseñado.
 Si no hay entorno de prueba, entregar la prueba preparada y dejar su ejecución pendiente.
 Solo tras documentar que los ajustes probados no resuelven el problema, preparar una solicitud de cambio para el mantenedor: ajustes probados, resultados, síntoma residual, pasos para reproducirlo y criterio de aceptación.
 Pedir al administrador registros o el resultado de la prueba de conexión para aclarar un caso no equivale a pedir un cambio de código.
 
 ## Procedimiento
-1. Identificar la consulta: licencia, conexión con el proveedor, voz de los avatares, micrófono y reconocimiento de voz, tiempo real, tiempo e intentos, evaluación, publicación de notas, privacidad, coste, diseño del escenario o creación de la actividad desde un asistente de IA (Pluginia Connect).
+1. Identificar la consulta: licencia, conexión con el proveedor, voz de los avatares, micrófono y reconocimiento de voz, tiempo real, tiempo e intentos, evaluación, publicación de notas, privacidad, coste, diseño del escenario, estudio de diseño con IA, áreas de evaluación o creación de la actividad desde un asistente de IA (Pluginia Connect).
 2. Recoger solo los datos necesarios con la ficha de references/protocolo-diagnostico.md. Analizar lo disponible antes de preguntar.
 3. Situar el fallo en una etapa: acceso y consentimiento, inicio de sesión, turno del alumno, respuesta del avatar, voz, cierre, evaluación, publicación o libro de calificaciones.
 4. Separar lo que ocurre en el navegador del alumno (micrófono, reconocimiento de voz, reproducción), lo que hace Moodle (reloj, intentos, límites, tareas en segundo plano) y lo que hace el proveedor de IA.
 5. Contrastar la configuración y los mensajes visibles con las referencias. Citar el mensaje literal que ve el usuario cuando exista.
-6. Ante una nota discutida, pedir el detalle del intento: avisos, palabras dichas por el alumno, desglose de las cuatro partes y si está en revisión o publicado.
+6. Ante una nota discutida, pedir el detalle del intento: avisos, palabras dichas por el alumno, desglose por dimensión o área, si la actividad usa áreas personalizadas, y si está en revisión o publicado.
 7. Presentar causas confirmadas, probables y no comprobables. Confirmar un límite del plugin no confirma que causó el incidente.
 8. Entregar primero los ajustes y una prueba con cuenta de alumno de prueba en una copia de la actividad. Registrar el estado y el resultado real de cada ensayo.
 9. Si los ajustes no bastan, preparar la solicitud reproducible para el mantenedor; si faltan datos, pedirlos sin presentar una causa como confirmada.
@@ -61,7 +61,7 @@ Pedir al final únicamente las evidencias que impiden resolver el caso. Mantener
 
 ## Límites del diagnóstico
 No asegurar que dos evaluaciones de la misma conversación den la misma nota.
-No equiparar una evaluación hecha en este chat con la del plugin: el plugin usa sus propias instrucciones, su rúbrica fija y solo puntúa lo que dijo el alumno.
+No equiparar una evaluación hecha en este chat con la del plugin: el plugin usa sus propias instrucciones, su rúbrica (las cuatro dimensiones fijas o las áreas que definió el docente) y solo puntúa lo que dijo el alumno.
 No afirmar que el plugin graba o guarda audio: guarda texto. No afirmar tampoco que el audio nunca sale del dispositivo: el navegador o el proveedor de tiempo real pueden procesarlo.
 No dar cifras de coste como exactas: son orientativas y dependen del proveedor y del uso.
 No asegurar que un modelo o una voz siguen disponibles en el proveedor; remitir a la prueba de conexión.

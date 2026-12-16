@@ -1,4 +1,4 @@
-# Configuración de AI Roleplay (versión 1.2.0)
+# Configuración de AI Roleplay (versión 1.3.0; lo marcado «desde la 1.3.0» no existe en la 1.2.0)
 
 Nombres tal como aparecen en pantalla en español. Entre paréntesis, el valor de fábrica. Revisado el 15-12-2026. Explicación ampliada para personas: https://claude.ai/artifact/9rrxnBoMsHAgMzhKErn92D
 
@@ -65,15 +65,20 @@ Ruta: en el curso, Añadir una actividad o un recurso › AI Roleplay. Arriba de
 - Cerrar sesiones a partir de (desactivado).
 
 ### Escenario y rol del participante
-- Descripción del escenario (vacía). La ven el alumno, los avatares y el evaluador. Poner lo esencial al principio.
+- Desde la 1.3.0, campos guiados del escenario (vacíos): ¿Dónde ocurre y qué ha pasado?, ¿Qué debe conseguir el participante?, Datos, recursos y límites, ¿Cómo debe cerrar la conversación? Los ven el alumno, los avatares y el evaluador.
+- Descripción del escenario (vacía; desde la 1.3.0 se llama «Detalles adicionales (opcional)»). La ven el alumno, los avatares y el evaluador. Poner lo esencial al principio.
 - Rol del participante (vacío). Se muestra como «Tu rol en este escenario».
 - Duración de la sesión (minutos) (10).
 - Micrófono (Manos libres (envío tras una pausa)); otras: Pulsar para hablar y pulsar para enviar; Mantener pulsado para hablar. Las actividades anteriores a 1.1.0 conservan «Mantener pulsado».
 - Instrucciones de evaluación (vacías). Orientan al evaluador; no cambian la rúbrica ni los pesos. El alumno no las ve.
 
+### Evaluación por áreas (desde la 1.3.0)
+- Áreas de evaluación (Estándar: las cuatro dimensiones fijas). «Áreas personalizadas» muestra Número de áreas y, por área, Nombre del área, ¿Cómo se califica? y Peso relativo (1–100). Las actividades anteriores siguen en Estándar.
+
 ### Avatares
 - Número de avatares (1).
-- Por avatar: Nombre (Alex, Jordan, Morgan); Rol / Título (Interlocutor); Personalidad y estilo de interacción (vacía; el alumno no la ve); Voz TTS; Apariencia del avatar (el avatar incluido de su número); Subir imagen personalizada del avatar.
+- Por avatar: Nombre (Alex, Jordan, Morgan); Rol / Título (Interlocutor); desde la 1.3.0, cinco campos guiados del personaje (vacíos; solo los recibe la IA del personaje); Personalidad y estilo de interacción (vacía; el alumno no la ve; desde la 1.3.0, «Detalles adicionales (opcional)»); Voz TTS; Apariencia del avatar (el avatar incluido de su número; desde la 1.3.0, también 40 retratos en galería); Fondo del retrato (Original; desde la 1.3.0); Subir imagen personalizada del avatar.
+- Estudio de diseño con IA (desde la 1.3.0), arriba del formulario: propone un diseño que se aplica al formulario solo al pulsar «Aplicar al formulario» y se guarda a mano. «Incluir los campos actuales de diseño» viene desmarcado.
 Recomendación: lo que el alumno no debe saber va en la personalidad, no en el escenario. Nombres distintos y fáciles de pronunciar si hay varios avatares.
 
 ### Modelos de IA
@@ -98,7 +103,7 @@ Recomendación: lo que el alumno no debe saber va en la personalidad, no en el e
 - Reinicio del curso: casillas para borrar intentos y evaluaciones, y para borrar excepciones (marcadas de fábrica).
 
 ## Desde un asistente de IA (Pluginia Connect)
-Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción activada, un asistente de IA puede crear o cambiar la actividad con los ajustes del formulario, salvo la imagen personalizada de los avatares, y siempre con confirmación en el asistente o aprobación en Moodle. Los ajustes del sitio no se pueden tocar desde ahí. Detalle en la referencia de funcionamiento y de límites.
+Con Pluginia Connect 0.5.0 o posterior y su conexión de construcción activada, un asistente de IA puede crear o cambiar la actividad con los ajustes del formulario, salvo la imagen personalizada de los avatares (desde la 1.3.0, también campos guiados, retratos, fondo y áreas de evaluación), y siempre con confirmación en el asistente o aprobación en Moodle. Los ajustes del sitio no se pueden tocar desde ahí. Detalle en la referencia de funcionamiento y de límites.
 
 ## Perfiles de configuración recomendados
 | Objetivo | Sitio | Actividad |
