@@ -294,7 +294,7 @@ Causa: la documentación del plugin pide no combinarlos: cada uno quiere ser el 
 Acción: en ese cuestionario, dejar la seguridad del navegador sin ventana emergente y no exigir Safe Exam Browser; o no usar Exam Guard en él.
 
 ### No aparece «Revisión con IA» en el formulario del cuestionario
-Causas: el sitio no tiene marcada «Permitir la revisión con IA» (así viene de fábrica); o la tiene, pero con el servicio «Anthropic (Claude)» falta la «Clave de API», o con un servicio compatible el campo «Modelo» está vacío; o «Pluginia Exam Guard» está en «No» en ese cuestionario.
+Causas: el sitio no tiene marcada «Permitir la revisión con IA» (así viene de fábrica); o la tiene, pero con un servicio con nombre (Claude, ChatGPT, Gemini o DeepSeek) falta la «Clave de API»; o con «Otro servicio o servidor propio (formato de OpenAI)» falta la «Dirección del otro servicio» o el «Modelo» (ahí la clave puede faltar, pero esos dos no); o «Pluginia Exam Guard» está en «No» en ese cuestionario.
 Acción: es una decisión del sitio, no un fallo. La activa un administrador en los ajustes del plugin, después de revisarlo con el responsable de protección de datos: es la única función que envía datos (eventos e imágenes de personas) fuera del sitio.
 
 ### No aparece la columna «Opinión de la IA» en el informe, o falta el botón para revisar
@@ -319,6 +319,24 @@ Abrir las evidencias de la sesión y leer «La revisión con IA falló: …». L
 - «No se pudo conectar con el servicio de IA o está ocupado. La revisión se volverá a intentar.»: es el texto del plugin para los fallos temporales; en el código de esta versión esos fallos dejan la sesión «En espera» en lugar de «Falló».
 Acción: corregir el ajuste que corresponda y pedir de nuevo la opinión («Volver a pedir opinión a la IA» o el botón del informe). Una sesión en «Falló» no se reintenta sola ni la recoge la revisión diaria. No pedir ni pegar la clave en la conversación.
 
+### «Falló» justo después de cambiar de servicio
+Causas: sigue escrita la clave del servicio anterior (cada servicio tiene la suya; no vale la contraseña de una suscripción de chat); o el campo «Modelo» sigue nombrando un modelo del otro servicio.
+Acción: escribir la clave del servicio nuevo y vaciar «Modelo» (vacío usa el modelo elegido por el plugin para ese servicio) o escribir un modelo del servicio nuevo. Después, pedir de nuevo la opinión de las sesiones en «Falló»; las que quedaron «En espera» se envían solas.
+
+### «Falló» y el detalle dice que el modelo no existe o no se encuentra
+Causa: el proveedor ha retirado o renombrado ese modelo, o el identificador está mal escrito, o es de otro servicio. Los identificadores cambian con el tiempo, también los que el plugin usa con el campo vacío.
+Acción: escribir en «Modelo» el identificador vigente, tal como lo nombra el servicio (tiene que aceptar imágenes), y pedir de nuevo la opinión. Si el campo estaba vacío y aun así el servicio rechaza el modelo, escribir uno vigente y preparar un aviso para el mantenedor.
+
+### DeepSeek rechaza las revisiones con imágenes
+Causa: en DeepSeek solo el modelo que el plugin usa con el campo vacío (`deepseek-flash`) acepta imágenes. Con otro modelo escrito en «Modelo», el servicio rechaza las imágenes y la revisión queda en «Falló».
+Acción: vaciar «Modelo», o poner «Imágenes que se envían de cada sesión» en 0 (entonces la IA solo recibe la lista de eventos).
+
+### Con ChatGPT, Gemini o DeepSeek algo no cuadra con lo documentado
+Hecho: Según la documentación del plugin, solo las peticiones a Claude se han hecho contra el servicio real, y solo por el camino de la clave rechazada; las de ChatGPT, Gemini y DeepSeek siguen la documentación de cada empresa tal como se leyó el 16-12-2026 y están cubiertas por pruebas automáticas de la petición y de la respuesta, no por llamadas reales.
+Además, solo con Claude una petición que el modelo declina se reintenta sola con otro modelo; en los demás acaba como «Falló» con «El servicio de IA no dio una respuesta utilizable.».
+Acción: hacer la prueba P16 con el servicio elegido antes de contar con él; si falla con la clave y el modelo correctos, recoger el texto de «La revisión con IA falló: …» y preparar la solicitud para el mantenedor.
+
+
 ### La IA no opina sobre las imágenes, o dice que no puede saber
 Causas: las imágenes de esa sesión ya se eliminaron por «Días de conservación de las imágenes» (7 de fábrica): la IA solo recibe la lista de eventos, y «Opinión de (modelo)… con 0 imágenes» lo confirma; «Imágenes que se envían de cada sesión» está en 0; el cuestionario no toma imágenes; o las pocas imágenes enviadas (6 de fábrica) no muestran el momento de la alerta.
 Acción: pedir las opiniones dentro del plazo de las imágenes; subir el número de imágenes por sesión si se acepta el coste y lo que supone para la protección de datos. «No se puede saber» y «No está claro» son respuestas válidas: significan que hay que mirarlo.
@@ -333,7 +351,7 @@ Acción: manda lo que ve la persona que revisa. Se puede volver a pedir la opini
 
 ### Preocupa el coste o la privacidad de la revisión con IA
 Coste: lo factura el proveedor del servicio, no el plugin, y depende del modelo, del número de sesiones y de las imágenes por sesión. Palancas: un modelo más pequeño (la ayuda del ajuste dice que cuesta mucho menos); menos «Imágenes que se envían de cada sesión»; «A petición» o «Cada día, las sesiones con alertas» en lugar de todas; y «Sesiones que se revisan cada día como máximo». El plugin no muestra el gasto: consultarlo en el proveedor.
-Privacidad: no se envían el nombre ni identificadores de Moodle, pero en las imágenes se ve al estudiante y, con la marca de agua, su nombre en las de pantalla. Para que nada salga de la organización, un servicio compatible con un modelo en servidores propios. Revisarlo con el responsable de protección de datos; a los estudiantes se les avisa en las reglas del examen.
+Privacidad: no se envían el nombre ni identificadores de Moodle, pero en las imágenes se ve al estudiante y, con la marca de agua, su nombre en las de pantalla. Cada empresa (Anthropic, OpenAI, Google o DeepSeek) trata los datos con sus propias condiciones y en su propio país. Para que nada salga de la organización, «Otro servicio o servidor propio» con un modelo en servidores propios. Revisarlo con el responsable de protección de datos; a los estudiantes se les avisa en las reglas del examen.
 
 
 ### Un ajuste del sitio «no hace efecto»

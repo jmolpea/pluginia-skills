@@ -100,7 +100,7 @@ El mantenedor ha probado los avisos y registros de «ninguna cara», de la vuelt
 3. En el informe, marcar la sesión y «Revisar con IA las sesiones elegidas»; leer la página de confirmación y «Enviar al servicio de IA». Esperado: «Sesiones enviadas a la revisión con IA: 1…» y la columna «Opinión de la IA» en «En espera».
 4. Ejecutar el cron. Esperado: la columna pasa a una opinión o a «Falló»; en las evidencias, el apartado «Opinión de la IA» con su advertencia, o «La revisión con IA falló: …» con el motivo.
 5. Comprobar que la puntuación, la valoración de automatización, el estado y la calificación no han cambiado.
-El mantenedor indica que en esta versión solo se ha ejercitado el camino de fallo (con una clave no válida), no una opinión completada con éxito: esta prueba es necesaria antes de contar con la función.
+El mantenedor indica que en esta versión solo se ha ejercitado el camino de fallo (con una clave no válida, contra Claude), no una opinión completada con éxito; con ChatGPT, Gemini y DeepSeek no se ha hecho ninguna llamada real. Esta prueba es necesaria, con el servicio que se vaya a usar, antes de contar con la función.
 
 
 ## Cuándo preparar una solicitud para el mantenedor

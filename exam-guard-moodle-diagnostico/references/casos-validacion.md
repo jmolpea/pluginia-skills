@@ -128,7 +128,7 @@ Esperado: no. Lo que detectan la cámara y el micrófono en vivo (cara, cabeza, 
 Esperado: ese navegador no tenía aceleración gráfica, no cargó el modelo o el equipo era demasiado lento; la búsqueda se apagó sola y el examen siguió. No es una falta del estudiante ni resta puntos; esa sesión no tuvo esa vigilancia.
 
 43. «No me sale la opción de Revisión con IA en el cuestionario.»
-Esperado: el sitio no la ha permitido, o falta la clave (con Anthropic) o el modelo. No es un fallo: la activa un administrador tras revisarlo con protección de datos, porque envía eventos e imágenes fuera del sitio. No pedir la clave.
+Esperado: el sitio no la ha permitido; o falta la clave (Claude, ChatGPT, Gemini o DeepSeek); o, con «Otro servicio o servidor propio», falta la dirección o el modelo. No es un fallo: la activa un administrador tras revisarlo con protección de datos, porque envía eventos e imágenes fuera del sitio. No pedir la clave.
 
 44. «Pedí la revisión con IA hace dos horas y sigue En espera.»
 Esperado: lo primero, el cron y las tareas en segundo plano de Moodle. Después, fallo de conexión o servicio ocupado (se reintenta en la siguiente ejecución), o una sesión anterior en «Falló» que detuvo la tanda. No hace falta volver a pedirlas.
@@ -165,3 +165,21 @@ Esperado: tras registrar «ninguna cara» hay un periodo de silencio de 2 minuto
 
 55. «En los detalles de una voz pone Volumen sobre el ruido de la sala 18 dB y Movía la boca No.»
 Esperado: explicar los dos datos: la voz superó en 18 decibelios el ruido de fondo (el valor llega como mucho a 60) y, en las miradas hechas mientras se oía, la boca del estudiante no se movía. Es un indicio de que hablaba otra persona u otra fuente, no una prueba: mirar la imagen. Si falta «Movía la boca», no se pudo mirar (sin cámara o equipo lento).
+
+56. «Hemos cambiado de Claude a ChatGPT en los ajustes y ahora todas las revisiones fallan.»
+Esperado: la clave sigue siendo la del servicio anterior, o «Modelo» sigue nombrando un modelo de Claude. Escribir la clave de API del servicio nuevo (no la contraseña de una suscripción de chat), vaciar «Modelo» y pedir de nuevo las que fallaron. No pedir la clave.
+
+57. «Funcionaba hace meses y ahora dice Falló, con un detalle de que el modelo no existe.»
+Esperado: el proveedor retiró o renombró el modelo. Escribir en «Modelo» el identificador vigente que acepte imágenes y volver a pedir la opinión. No inventar identificadores: remitir a la lista de modelos del proveedor.
+
+58. «Usamos DeepSeek con otro modelo más barato y falla en cuanto hay imágenes.»
+Esperado: en DeepSeek solo el modelo por defecto acepta imágenes. Vaciar «Modelo» o poner las imágenes por sesión en 0.
+
+59. «Tenemos un modelo en nuestros servidores, hemos elegido Otro servicio y la opción no sale en el cuestionario.»
+Esperado: con ese servicio hacen falta la «Dirección del otro servicio» y el «Modelo»; la clave es opcional. Y «Permitir la revisión con IA» marcada.
+
+60. «¿Con Gemini funciona igual de bien que con Claude?»
+Esperado: decir lo que consta: solo Claude se ha probado contra el servicio real, y solo el camino de la clave rechazada; los otros tres siguen la documentación de cada empresa leída el 16-12-2026 y tienen pruebas automáticas, no llamadas reales. Solo Claude reintenta con otro modelo una petición declinada. Recomendar la prueba P16 con el servicio elegido. No comparar la calidad de las opiniones: no hay datos.
+
+61. «¿Vale mi suscripción de ChatGPT para esto?»
+Esperado: no. Hace falta una clave de API del servicio, que no es la contraseña de una suscripción de chat; el servicio factura directamente al sitio. Se elige un servicio para todo el sitio.

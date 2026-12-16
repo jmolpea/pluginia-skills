@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: Pluginia Exam Guard 0.10.0-beta
 
-Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026121700) el 16-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
+Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026121701) el 16-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
 
 ## Ajustes del sitio
 | Ajuste | De fábrica | Mínimo | Máximo |
@@ -14,10 +14,10 @@ Valores leídos en el código y en la documentación de la versión 0.10.0-beta 
 | Permitir la comparación de caras | Desactivado | | |
 | Similitud por debajo de la cual las caras se consideran distintas | 50 | 20 | 90 |
 | Permitir la revisión con IA | Desactivado | | |
-| Servicio | Anthropic (Claude) | | |
+| Servicio | Claude (Anthropic); también ChatGPT (OpenAI), Gemini (Google), DeepSeek u «Otro servicio o servidor propio (formato de OpenAI)» | | |
 | Clave de API | Vacía | | |
-| Modelo | `claude-opus-5-5` | | |
-| Dirección del servicio compatible con OpenAI | La del servicio de OpenAI | | |
+| Modelo | Vacío: el elegido por el plugin para el servicio (`claude-opus-5-5`, `gpt-6.3-astra`, `gemini-4-carbon` o `deepseek-flash`); obligatorio con «Otro servicio o servidor propio» | | 100 caracteres |
+| Dirección del otro servicio | Vacía; solo la usa «Otro servicio o servidor propio» | | |
 | Imágenes que se envían de cada sesión | 6 | 0 (solo la lista de eventos) | 20 |
 | Sesiones que se revisan cada día como máximo | 200 | 1 | 5.000 |
 
@@ -216,6 +216,11 @@ Cuatro datos se muestran con palabras: «Caras: N», «Volumen sobre el ruido de
 | Elemento | Valor |
 |---|---|
 | De fábrica | Apagada para el sitio y «No» en cada cuestionario |
+| Cuándo se puede elegir en un cuestionario | El sitio la permite y hay clave (servicios con nombre), o hay dirección y modelo («Otro servicio o servidor propio») |
+| Servicios | Uno para todo el sitio, cada uno con su clave y su facturación |
+| Modelo de DeepSeek que acepta imágenes | Solo `deepseek-flash` |
+| Reintento automático con otro modelo si la petición se declina | Solo con Claude |
+| Probado contra el servicio real | Solo Claude, y solo el camino de la clave rechazada |
 | Qué sesiones se pueden revisar | Las terminadas: «Finalizada», «Abandonada» o «Bloqueada» |
 | Sesiones por petición a mano | Hasta 1.000 de una vez |
 | Revisión diaria | Una vez al día, entre las 3 y las 4 de la madrugada (hora del servidor); sesiones sin revisión cuya última actividad fue hace más de 10 minutos y menos de 3 días; nunca las de vista previa |
