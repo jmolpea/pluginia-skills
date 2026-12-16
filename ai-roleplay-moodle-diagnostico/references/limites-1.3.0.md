@@ -1,6 +1,6 @@
 # Límites y valores por defecto: AI Roleplay 1.3.0
 
-Verificados leyendo la versión 1.3.0 beta 4 (interna 2026121605), revisión del 16-12-2026. Lo marcado «desde la 1.3.0» no existe en la 1.2.0; lo marcado «desde la beta 4», tampoco en las betas anteriores. Un límite confirmado no demuestra que haya causado un incidente concreto.
+Verificados leyendo la versión 1.3.0 (interna 2026121605), revisión del 16-12-2026. Lo marcado «desde la 1.3.0» no existe en la 1.2.0; lo marcado «desde la 1.3.0», tampoco en las betas anteriores. Un límite confirmado no demuestra que haya causado un incidente concreto.
 
 ## Sesión, intentos y fechas
 | Elemento | Valor verificado |
@@ -27,7 +27,7 @@ Verificados leyendo la versión 1.3.0 beta 4 (interna 2026121605), revisión del
 | Frase en tiempo real | Cada frase guardada se limita a 5.000 caracteres. |
 | Respuesta de un avatar | Pedida de 1 a 3 frases, con un tope fijo y corto de longitud, independiente del ajuste de tokens del sitio. |
 | Límites para los personajes (antes «Restricciones de contenido adicionales») | Se usan los primeros 2.000 caracteres. |
-| Primera frase y Frase de despedida (desde la beta 4) | Hasta 300 caracteres cada una; solo el avatar 1. Vacías, las redacta la IA. |
+| Primera frase y Frase de despedida (desde la 1.3.0) | Hasta 300 caracteres cada una; solo el avatar 1. Vacías, las redacta la IA. |
 | Escenario en la evaluación | Primeros 3.000 caracteres del texto sin formato. En la conversación no se ha verificado ningún recorte. |
 | Rol del participante en la evaluación | Primeros 1.000 caracteres. |
 | Indicaciones extra para la corrección (antes «Instrucciones de evaluación») | Primeros 8.000 caracteres; se eliminan caracteres de control. |
@@ -88,7 +88,7 @@ Tiempo real, de fábrica: modelo de OpenAI Realtime «gpt-realtime-2.1-mini» y 
 | Gemini Live | Kore, Puck, Charon, Fenrir, Aoede, Leda, Orus, Zephyr | Kore |
 Si la voz guardada en un avatar no existe en el proveedor actual, suena la voz por defecto de ese proveedor (Onyx en OpenAI, Kore en Gemini). En tiempo real se usa la voz del avatar 1 si existe en el motor; si no, la «Voz en tiempo real por defecto».
 Anthropic y DeepSeek no ofrecen voces.
-Desde la beta 4 cada voz de OpenAI y Gemini indica en la lista si suena masculina, femenina o neutra, y su estilo.
+Desde la 1.3.0 cada voz de OpenAI y Gemini indica en la lista si suena masculina, femenina o neutra, y su estilo.
 
 ## Archivos e imágenes
 | Elemento | Valor verificado |
@@ -96,15 +96,15 @@ Desde la beta 4 cada voz de OpenAI y Gemini indica en la lista si suena masculin
 | Imagen personalizada del avatar | Un archivo por avatar; PNG, JPG, JPEG, GIF o WebP; hasta 2 MB. Se muestra fija. |
 | Avatares incluidos | Tres en vídeo (en reposo y hablando). Desde la 1.3.0, además 40 retratos animados, fijos con «reducir movimiento». |
 | Sin imagen subida con «Imagen personalizada» («Tu imagen») | Se muestra el avatar incluido que corresponde a su número. |
-| Fondo propio (desde la beta 4) | Un archivo por avatar; PNG, JPG, JPEG, GIF o WebP; hasta 2 MB; mejor horizontal. Sin imagen subida se ve el fondo Original. |
-| Fondos incluidos | Siete colores; desde la beta 4, además seis lugares ilustrados (Oficina, Aula, Sala de reuniones, Tienda, Consulta médica, Fábrica). |
+| Fondo propio (desde la 1.3.0) | Un archivo por avatar; PNG, JPG, JPEG, GIF o WebP; hasta 2 MB; mejor horizontal. Sin imagen subida se ve el fondo Original. |
+| Fondos incluidos | Siete colores; desde la 1.3.0, además seis lugares ilustrados (Oficina, Aula, Sala de reuniones, Tienda, Consulta médica, Fábrica). |
 
 ## Otros
 | Elemento | Valor verificado |
 |---|---|
 | Sal de anonimización | Vacía, o de 32 a 128 caracteres (letras, números, guion, guion bajo). Vacía: se usa un identificador interno del sitio. |
 | Navegadores con voz | Chrome, Edge y Safari. Otros, o sin micrófono: respuestas escritas. |
-| Coste orientativo que muestra el plugin | Sesión de 10 minutos: 0,05–0,15 USD con modelos recomendados de OpenAI o Anthropic; 0,01–0,04 USD con los económicos, Gemini Flash o DeepSeek Flash. Voz de servidor: unos 0,01 USD por respuesta. Voz del navegador: gratis. Tiempo real: en los ajustes del sitio, «bastante más por minuto», sin cifra. Desde la beta 4, «Modo de voz» de la actividad indica por minuto: por turnos ≈ 0,01–0,03 USD; OpenAI Realtime ≈ 0,02–0,04 USD más que por turnos; Gemini Live ≈ hasta 0,02 USD más; y una sesión de 10 minutos ≈ 0,10–0,30 USD por turnos y ≈ 0,30–0,70 USD en directo (precios públicos de diciembre de 2026). Son estimaciones, no mediciones. |
+| Coste orientativo que muestra el plugin | Sesión de 10 minutos: 0,05–0,15 USD con modelos recomendados de OpenAI o Anthropic; 0,01–0,04 USD con los económicos, Gemini Flash o DeepSeek Flash. Voz de servidor: unos 0,01 USD por respuesta. Voz del navegador: gratis. Tiempo real: en los ajustes del sitio, «bastante más por minuto», sin cifra. Desde la 1.3.0, «Modo de voz» de la actividad indica por minuto: por turnos ≈ 0,01–0,03 USD; OpenAI Realtime ≈ 0,02–0,04 USD más que por turnos; Gemini Live ≈ hasta 0,02 USD más; y una sesión de 10 minutos ≈ 0,10–0,30 USD por turnos y ≈ 0,30–0,70 USD en directo (precios públicos de diciembre de 2026). Son estimaciones, no mediciones. |
 | Control de gasto | El plugin no mide ni limita dinero; solo llamadas por minuto, duración e intentos. El tope de gasto se fija en la cuenta del proveedor. |
 
 ## Creación desde un asistente de IA (Pluginia Connect)
@@ -117,15 +117,15 @@ Desde la beta 4 cada voz de OpenAI y Gemini indica en la lista si suena masculin
 | Avatares | De 1 a 3. Nombre y Rol / Título, hasta 255 caracteres; personalidad, hasta 8.000. Apariencia: una de las tres incluidas (43 desde la 1.3.0). Voz: una de las del proveedor de voz del sitio. |
 | Indicaciones extra para la corrección | Hasta 8.000 caracteres. |
 | Límites para los personajes | Hasta 2.000 caracteres. |
-| Primera frase y Frase de despedida (desde la beta 4) | Hasta 300 caracteres cada una. |
-| Modo de voz (desde la beta 4) | Ajuste del sitio (de fábrica), por turnos, OpenAI Realtime o Gemini Live. Los dos en directo se rechazan si el administrador no deja elegir el motor por actividad. Sin clave o con más de un avatar, la actividad va por turnos. |
+| Primera frase y Frase de despedida (desde la 1.3.0) | Hasta 300 caracteres cada una. |
+| Modo de voz (desde la 1.3.0) | Ajuste del sitio (de fábrica), por turnos, OpenAI Realtime o Gemini Live. Los dos en directo se rechazan si el administrador no deja elegir el motor por actividad. Sin clave o con más de un avatar, la actividad va por turnos. |
 | Duración, intentos, micrófono | Los mismos valores que el formulario. |
 | Calificación máxima | De 1 a 10.000. De fábrica 100. |
 | Fechas | Con zona horaria, entre los años 2000 y 2100; vacías = sin límite. El cierre debe ser posterior a la apertura. |
 | Modelos | Solo los que el administrador dejó disponibles; de fábrica, el recomendado del sitio. |
 | Revisión del profesor | De fábrica, el valor del sitio; si el administrador la bloquea, no se puede cambiar. |
 | Imagen personalizada del avatar | No disponible: el conector no maneja archivos. |
-| Campos guiados (desde la 1.3.0) | Escenario, hasta 500 caracteres cada uno; personaje, hasta 400. Fondo: uno de los siete colores; desde la beta 4, también uno de los seis lugares o «Fondo propio» (sin imagen subida en el formulario, Original). |
+| Campos guiados (desde la 1.3.0) | Escenario, hasta 500 caracteres cada uno; personaje, hasta 400. Fondo: uno de los siete colores; desde la 1.3.0, también uno de los seis lugares o «Fondo propio» (sin imagen subida en el formulario, Original). |
 | Fondo propio e imagen personalizada | No se pueden subir: el conector no maneja archivos. |
 | Áreas de evaluación (desde la 1.3.0) | Lista de 0 a 10. Vacía = estándar. Mismos límites que en el formulario; rechaza nombres repetidos sin distinguir mayúsculas. |
 
@@ -134,14 +134,14 @@ Desde la beta 4 cada voz de OpenAI y Gemini indica en la lista si suena masculin
 |---|---|
 | Campos guiados del escenario | Cuatro, hasta 500 caracteres cada uno. Vacíos de fábrica. |
 | Campos guiados del personaje | Cinco por avatar, hasta 400 caracteres cada uno. Vacíos de fábrica. |
-| Encargo al estudio | Desde la beta 4, de 1 a 40 000 caracteres, contando el documento adjunto y las preguntas y respuestas anteriores (en betas anteriores, 12 000); con «Incluir los campos actuales», el conjunto del formulario también hasta 40 000. Por encima: «Revisa la extensión del texto: de 1 a 40 000 caracteres». |
-| Documento adjunto al estudio (desde la beta 4) | .txt, .md, .csv, .docx u .odt, leído en el navegador. Si es más largo, se usan sus primeros 36 000 caracteres y se avisa. PDF u otro formato: «No se pudo leer el documento…». |
-| Dictado en el estudio (desde la beta 4) | Solo en navegadores con reconocimiento de voz; idioma de Moodle del docente. |
+| Encargo al estudio | Desde la 1.3.0, de 1 a 40 000 caracteres, contando el documento adjunto y las preguntas y respuestas anteriores (en betas anteriores, 12 000); con «Incluir los campos actuales», el conjunto del formulario también hasta 40 000. Por encima: «Revisa la extensión del texto: de 1 a 40 000 caracteres». |
+| Documento adjunto al estudio (desde la 1.3.0) | .txt, .md, .csv, .docx u .odt, leído en el navegador. Si es más largo, se usan sus primeros 36 000 caracteres y se avisa. PDF u otro formato: «No se pudo leer el documento…». |
+| Dictado en el estudio (desde la 1.3.0) | Solo en navegadores con reconocimiento de voz; idioma de Moodle del docente. |
 | Preguntas del estudio | Como máximo tres por respuesta. |
-| Propuesta del estudio | De 1 a 3 personajes con nombre y como máximo 10 áreas; si no hay ningún personaje válido: «No se pudo preparar la propuesta…». Desde la beta 4 rellena todos los campos, cerca de su máximo, también las frases fijas; como fondo propone un color o un lugar, nunca «Fondo propio». |
+| Propuesta del estudio | De 1 a 3 personajes con nombre y como máximo 10 áreas; si no hay ningún personaje válido: «No se pudo preparar la propuesta…». Desde la 1.3.0 rellena todos los campos, cerca de su máximo, también las frases fijas; como fondo propone un color o un lugar, nunca «Fondo propio». |
 | Coste del estudio | Una llamada al proveedor por petición; cuenta en «Máx. llamadas API por usuario por minuto». |
 
-## Gráficos y resumen de la clase (desde la beta 4)
+## Gráficos y resumen de la clase (desde la 1.3.0)
 | Elemento | Valor verificado |
 |---|---|
 | Diagrama de araña | Necesita al menos 3 áreas. Con 1 o 2, solo barras. |

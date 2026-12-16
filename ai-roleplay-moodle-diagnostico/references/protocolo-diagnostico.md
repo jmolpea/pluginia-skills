@@ -76,36 +76,36 @@ Moderación de OpenAI (si está activa y el modelo es de OpenAI) o filtro propio
 La nota se guarda convertida a la «Calificación máxima» de la actividad. Desde la 1.1.1, al cambiar esa escala las notas guardadas se convierten solas. Si la escala se cambió con una versión anterior, las notas de entonces quedaron en la escala antigua y no se corrigen solas: comprobar fechas del cambio y de los intentos, y corregir a mano.
 
 ### El tiempo real no se activa o se corta
-Requisitos: motor elegido en el sitio o, desde la beta 4, en el «Modo de voz» de la actividad (con la elección del profesorado activada), clave de ese proveedor y un solo avatar. Si el administrador desactiva la elección, la actividad vuelve al motor del sitio aunque tenga guardado otro. Si falla la conexión, la sesión sigue por turnos con un aviso. Comprobar nombre del modelo de tiempo real, saldo y red del alumno. Gemini Live no está declarado como probado de extremo a extremo.
+Requisitos: motor elegido en el sitio o, desde la 1.3.0, en el «Modo de voz» de la actividad (con la elección del profesorado activada), clave de ese proveedor y un solo avatar. Si el administrador desactiva la elección, la actividad vuelve al motor del sitio aunque tenga guardado otro. Si falla la conexión, la sesión sigue por turnos con un aviso. Comprobar nombre del modelo de tiempo real, saldo y red del alumno. Gemini Live no está declarado como probado de extremo a extremo.
 
 ### El avatar habla en un idioma inesperado o se sale del papel
 Idioma: el de Moodle del alumno en ese momento (o el forzado del curso). Papel: revisar personalidad, escenario y límites para los personajes; un escenario vacío produce conversación genérica.
 
-### El avatar dice la primera frase (o la despedida) en otro idioma que el resto (desde la beta 4)
+### El avatar dice la primera frase (o la despedida) en otro idioma que el resto (desde la 1.3.0)
 Causa por diseño: la «Primera frase» y la «Frase de despedida» del avatar 1 se dicen tal como las escribió el docente, sin traducir; el resto de la conversación sigue el idioma de Moodle del alumno. Comprobación: ver si esas frases están rellenas y en qué idioma, y en qué idioma usa Moodle el alumno. Ajuste: reescribirlas en el idioma de la actividad, forzar ese idioma en el curso o dejarlas vacías para que las redacte la IA. Si el estudio de diseño las rellenó, revisarlas también.
 
 ### El avatar no dice la frase fija exacta
 Por turnos se dice palabra por palabra. Con voz en directo se le indica al modelo de voz que la diga exacta, pero no está garantizado de la misma forma: comprobar el motor real de la actividad.
 
-### El profesor no ve «Modo de voz» en el formulario (desde la beta 4)
+### El profesor no ve «Modo de voz» en el formulario (desde la 1.3.0)
 | Causa | Comprobación |
 |---|---|
 | El administrador no activó «El profesorado elige el motor de voz de cada actividad» | Ajustes del sitio › Voz en tiempo real |
 | El sitio se actualizó desde la 1.2 o desde una beta anterior: el ajuste empieza desactivado a propósito | Fecha de la actualización; activar si se quiere |
-| Versión anterior a la 1.3.0 beta 4 | Versión instalada |
+| Versión anterior a la 1.3.0 | Versión instalada |
 Si solo faltan los motores en directo en la lista: el sitio no tiene la clave de OpenAI o de Gemini. Con la elección desactivada, todas las actividades usan el motor del sitio.
 
-### No aparece el diagrama de araña o el resumen de la clase (desde la beta 4)
+### No aparece el diagrama de araña o el resumen de la clase (desde la 1.3.0)
 | Causa | Comprobación |
 |---|---|
 | Menos de tres áreas (una o dos áreas personalizadas) | Áreas de evaluación de la actividad; con menos de tres solo hay barras |
 | Ningún intento calificado todavía (pendiente o evaluándose) | Estado de los intentos en «Entregas» |
 | Grupo seleccionado sin intentos calificados, o profesor de grupos separados sin alumnos en sus grupos | Selector de grupo y grupos del profesor |
 | En el intento, sin la línea de la media: alguna área no tiene media (nombre cambiado) | Comparar nombres de las áreas; se juntan por nombre |
-| Versión anterior a la 1.3.0 beta 4 | Versión instalada |
+| Versión anterior a la 1.3.0 | Versión instalada |
 
 ### Los campos de un área o de los avatares 2 y 3 no se dejan editar
-Fallo de la beta 3 (solo se podía editar la última área; los campos de los avatares 2 y 3 podían quedar bloqueados), corregido en la beta 4. Actualizar a la beta 4.
+Fallo de la beta 3 (solo se podía editar la última área; los campos de los avatares 2 y 3 podían quedar bloqueados), corregido en la 1.3.0. Actualizar a la 1.3.0.
 
 ### Un profesor no ve a un alumno en «Entregas»
 Grupos separados sin acceso a todos los grupos, o filtro de grupo activo.
