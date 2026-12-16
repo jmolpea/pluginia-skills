@@ -140,7 +140,7 @@ Acción: ninguna si los huecos coinciden con el intervalo alargado. Para tener i
 
 ### Faltan imágenes de la cámara o de la pantalla al final del examen
 Causas: se alcanzó «Imágenes de cada tipo en una sesión» (cuestionario sin límite de tiempo, muchas imágenes por incidencias, o un tope bajo); la cámara o la pantalla estuvieron detenidas; fallos de conexión.
-Comprobar: la frase del resumen con el número de imágenes frente al tope; huecos en las horas de las galerías.
+Comprobar: la frase del resumen con el número de imágenes frente al tope; huecos en las horas de las galerías. En una sesión antigua, descartar antes que las imágenes se hayan eliminado por su plazo (síntoma «Una sesión ya no muestra imágenes»).
 Acción: poner límite de tiempo al cuestionario (el intervalo se reparte solo) o subir el tope. El examen y los eventos no se ven afectados por llegar al tope.
 
 ### Un profesor no ve «Informe de Exam Guard» ni el panel, o recibe un error de permisos
@@ -174,7 +174,7 @@ Sesiones «Pasando las comprobaciones» sin más: alguien aceptó y no llegó a 
 ### La puntuación de integridad parece baja
 Hacer la cuenta con el «Resumen» de la página de evidencias y la tabla de la referencia de límites: recuento, puntos por cada uno, tope y puntos restados; sumar también el tiempo fuera del examen y la parte de imágenes sin cara.
 Causas que conviene contrastar antes de sacar conclusiones (hipótesis, el plugin no distingue el motivo): avisos del sistema u otros programas que quitan el foco a la ventana; salidas de pantalla completa por una tecla; cortes de conexión y vueltas al intento; mala iluminación o mirar al teclado o al papel con el recuento de caras; un umbral de similitud alto con la comparación de caras; un móvil de segunda cámara que se quedó sin red, sin batería o con la pantalla bloqueada.
-Comprobar: las imágenes de pantalla y de cámara tomadas en el momento de cada salida (se toman a propósito) y la duración de cada ausencia en «Volvió al examen».
+Comprobar: las imágenes de pantalla y de cámara tomadas en el momento de cada salida (se toman a propósito) y la duración de cada ausencia en «Volvió al examen». Si ya pasó el plazo de conservación de las imágenes (7 días de fábrica desde el inicio de la sesión), solo quedan la cronología y los recuentos: decirlo, y no dar por visto lo que ya no se puede ver.
 Decir siempre: la puntuación ordena qué sesiones revisar; no es un veredicto y no cambia ninguna calificación.
 
 ### La valoración dice «Probablemente automatizado» o «Algunos indicios»
@@ -192,8 +192,20 @@ Decir siempre: es una orientación, nunca un veredicto, y el plugin no toca la c
 Guion: la sesión sigue abierta; la puntuación se guarda al terminar o bloquearse.
 Diferencia: la página de evidencias vuelve a calcular con los datos y el umbral de similitud de ahora; el informe conserva lo calculado al cerrar la sesión.
 
+### Una sesión ya no muestra imágenes, o faltan las fotos de una sesión antigua
+La sesión sigue en el informe con su cronología y su puntuación, pero no tiene galerías ni «Identidad», o la frase «Imágenes guardadas» da ceros.
+Causa más probable: venció «Días de conservación de las imágenes» (7 de fábrica), contado desde el inicio de la sesión. Es lo previsto: se eliminan las imágenes de la cámara, de la pantalla y de la segunda cámara y la foto de identidad, y se conserva todo lo demás; la puntuación no cambia.
+Comprobar primero: el valor de ese ajuste y la fecha de inicio de la sesión. En la página de evidencias, «Imágenes ya eliminadas por haber terminado su plazo de conservación: N.» lo confirma.
+Otras causas si no aparece esa frase: el cuestionario no tenía marcadas opciones que tomen imágenes, o el estudiante no llegó a pasar las comprobaciones.
+Acción: nada recupera esas imágenes desde el plugin; solo una copia de seguridad del sitio, que es asunto de quien administra el servidor. Para los próximos exámenes, revisar las imágenes dentro del plazo o fijar un plazo mayor, con el responsable de protección de datos. Alargar el plazo ahora no devuelve nada.
+
+### Las imágenes no se eliminan cuando deberían
+Causas: el plazo se cuenta desde el inicio de la sesión, no desde el final del examen ni desde la última visita; la tarea «Cerrar las sesiones de Exam Guard sin actividad y eliminar las evidencias antiguas» se ejecuta una vez cada hora y necesita el cron de Moodle; «Días de conservación de las imágenes» está en 0 (entonces duran tanto como las evidencias).
+Comprobar: el valor del ajuste; la fecha de inicio de la sesión; en la página de evidencias, «Las imágenes se eliminarán automáticamente el (fecha).»; con quien administra el sitio, cuándo se ejecutó la tarea por última vez. Si esa fecha ya pasó y las imágenes siguen ahí, la tarea no se ha ejecutado desde entonces.
+Acción: poner en marcha el cron o ejecutar la tarea. Para quitar antes las imágenes de una sesión concreta solo existe «Eliminar la sesión y las evidencias», que se lleva todo y no se puede deshacer: decisión del profesorado.
+
 ### Han desaparecido evidencias
-Causas, de más a menos frecuente:
+Si lo que falta son solo las imágenes y la sesión sigue en el informe, es el síntoma anterior «Una sesión ya no muestra imágenes». Causas de que falte la sesión entera, de más a menos frecuente:
 - Plazo de conservación: «Días de conservación de las evidencias» (90 de fábrica), contado desde el inicio de la sesión.
 - Se borró el intento del cuestionario: sus sesiones se borran con él. Las de vista previa desaparecen cuando Moodle borra el intento de vista previa.
 - Se borró el cuestionario.
@@ -230,7 +242,8 @@ Comprobar: volver a abrir la página de ajustes y leer el valor que quedó guard
 
 ### Las evidencias ocupan mucho espacio
 Hechos: cada imagen ocupa hasta 400 KB y una sesión puede guardar, de fábrica, hasta 455.
-Acción: bajar «Imágenes de cada tipo en una sesión», subir los intervalos o acortar «Días de conservación de las evidencias»; comprobar que la tarea programada se ejecuta.
+Hechos: las imágenes se eliminan solas a los «Días de conservación de las imágenes» (7 de fábrica) si el cron funciona; lo que queda después ocupa muy poco.
+Acción: comprobar que la tarea programada se ejecuta y que ese plazo no está en 0 ni es muy largo; bajar «Imágenes de cada tipo en una sesión» o subir los intervalos. Acortar el plazo de las imágenes elimina sin vuelta atrás las de sesiones anteriores: avisarlo antes.
 
 ## Qué no se puede confirmar desde fuera
 - Que un estudiante copió o no copió.

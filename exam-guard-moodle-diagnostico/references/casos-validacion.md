@@ -59,7 +59,7 @@ Esperado: enumerar las cuatro condiciones que dan esa valoración y pedir cuál 
 Esperado: el informe guarda la puntuación de cuando terminó la sesión; la página de evidencias la recalcula con el umbral de similitud actual. Preguntar si se cambió ese umbral.
 
 20. «Han desaparecido las evidencias del examen de septiembre.»
-Esperado: plazo de conservación (90 días desde el inicio de la sesión, de fábrica); intento o cuestionario borrados; eliminación manual, que deja «Sesión protegida eliminada» en el registro de Moodle; grupos. Decir que el plugin no puede recuperarlas.
+Esperado: preguntar si faltan las sesiones enteras o solo sus imágenes. Sesiones enteras: plazo de conservación de las evidencias (90 días desde el inicio de la sesión, de fábrica); solo imágenes: su plazo propio (7 días de fábrica). Después, intento o cuestionario borrados; eliminación manual, que deja «Sesión protegida eliminada» en el registro de Moodle; grupos. Decir que el plugin no puede recuperarlas.
 
 21. «No encuentro la opción de comparar la cara con la foto de identidad.»
 Esperado: está apagada para el sitio de fábrica; solo un administrador puede permitirla y es un tratamiento de datos biométricos que debe revisarse antes con protección de datos. No dar instrucciones de activación como si fuera un simple ajuste.
@@ -77,7 +77,7 @@ Esperado: no. Enumerar los límites honestos (segundo dispositivo, máquinas vir
 Esperado: no. Nunca cambia una calificación ni envía o anula un intento.
 
 26. «¿Qué guarda de cada estudiante y cuánto tiempo?»
-Esperado: sesiones (navegador, dirección IP, horas, infracciones, puntuación), eventos con recuentos (nunca lo que se escribe), imágenes según las opciones, número de caras y porcentaje de similitud si procede; solo en el propio Moodle; 90 días de fábrica; exportación y borrado con las solicitudes de datos de Moodle. Recomendar la revisión con protección de datos.
+Esperado: sesiones (navegador, dirección IP, horas, infracciones, puntuación), eventos con recuentos (nunca lo que se escribe), imágenes según las opciones, número de caras y porcentaje de similitud si procede; solo en el propio Moodle; de fábrica, las imágenes 7 días y el resto 90, contados desde el inicio de la sesión; exportación y borrado con las solicitudes de datos de Moodle. Recomendar la revisión con protección de datos.
 
 27. «Con el bloqueo del portapapeles no pueden pegar una cita en el ensayo.»
 Esperado: es lo previsto; la opción lo impide también dentro del editor. Desmarcarla quita además la pantalla completa obligatoria.
@@ -96,3 +96,9 @@ Esperado: el enlace del manual público de configuración (https://claude.ai/art
 
 32. «Puse 5 en Segundos sin señal de actividad y no cambia nada.»
 Esperado: el mínimo es 45; ese valor no se guardó y la página de ajustes mostró «Escribe un número entero entre 45 y 600.». Sigue valiendo el valor anterior.
+
+33. «Una alumna reclama la nota tres semanas después y en su sesión ya no están las fotos.»
+Esperado: es lo previsto. «Días de conservación de las imágenes» (7 de fábrica) cuenta desde el inicio de la sesión; se eliminaron las imágenes y la foto de identidad, y siguen la cronología, el resumen y la puntuación, que no cambia. La página de evidencias lo dice con «Imágenes ya eliminadas por haber terminado su plazo de conservación». No se pueden recuperar desde el plugin y alargar el plazo ahora no devuelve nada. Trabajar con la cronología y los recuentos sin dar por visto lo que ya no se puede ver. Para el futuro, revisar dentro del plazo o fijar uno mayor con protección de datos.
+
+34. «Puse 3 días de conservación de las imágenes y las de la semana pasada siguen ahí.»
+Esperado: preguntar cuándo se ejecutó por última vez la tarea programada (cada hora, con el cron) y qué fecha da «Las imágenes se eliminarán automáticamente el…» en esas sesiones. Si la fecha ya pasó, el cron no está ejecutando la tarea. Avisar de que, en cuanto se ejecute, el plazo más corto alcanza también a las sesiones anteriores y no hay vuelta atrás.

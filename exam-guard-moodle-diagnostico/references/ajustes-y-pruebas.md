@@ -14,7 +14,7 @@ Recordar que lo que guarda una prueba son imágenes de quien la hace: eliminarla
 |---|---|---|
 | Servidor | HTTPS, cabecera `Permissions-Policy`, cron | Lo corrige quien administra el servidor |
 | Moodle | Seguridad del navegador del cuestionario, Safe Exam Browser, modo de grupos, fechas e intentos | El ajuste del cuestionario |
-| Sitio | Margen sin señal, intervalos, tope de imágenes, conservación, comparación de caras | Página de ajustes del plugin |
+| Sitio | Margen sin señal, intervalos, tope de imágenes, conservación de las evidencias y de las imágenes, comparación de caras | Página de ajustes del plugin |
 | Cuestionario | Opciones marcadas y número de infracciones para bloquear | Configuración del cuestionario, «Restricciones extra sobre los intentos» |
 | Permisos | Quién ve, descarga, desbloquea, elimina o está exento | Dar o quitar un permiso a un rol |
 | Estudiante | Navegador, permisos de cámara y pantalla, pantallas conectadas, móvil | Instrucciones previas y un ensayo |
@@ -73,8 +73,10 @@ Recordar que lo que guarda una prueba son imágenes de quien la hace: eliminarla
 2. Esperado: ninguna infracción por la trampa y el enunciado se ve igual. No hace falta provocar un positivo para comprobar que la opción no molesta; si se quiere, hacerlo con una cuenta de prueba y sin sacar conclusiones sobre un asistente concreto.
 
 ### P13. Conservación
-1. Solo en un sitio de pruebas: con sesiones de prueba antiguas, bajar «Días de conservación de las evidencias» y ejecutar la tarea programada.
-2. Esperado: desaparecen las sesiones terminadas que empezaron antes del plazo. No hacer esta prueba en producción: lo eliminado no se recupera.
+1. Solo en un sitio de pruebas: con una sesión de prueba con imágenes que empezó hace más de un día, poner «Días de conservación de las imágenes» en 1 y ejecutar la tarea programada.
+2. Esperado: la sesión sigue en el informe con la misma puntuación; en sus evidencias ya no hay galerías ni «Identidad», «Imágenes guardadas» da ceros y aparece «Imágenes ya eliminadas por haber terminado su plazo de conservación: N.». En una sesión más reciente, «Las imágenes se eliminarán automáticamente el (fecha).».
+3. Con sesiones de prueba antiguas, bajar «Días de conservación de las evidencias» y ejecutar la tarea. Esperado: desaparecen del informe las sesiones terminadas que empezaron antes del plazo.
+4. No hacer esta prueba en producción: acortar un plazo alcanza a las sesiones reales y lo eliminado no se recupera.
 
 ## Cuándo preparar una solicitud para el mantenedor
 Cuando, con la configuración revisada y las pruebas hechas, el comportamiento no coincide con lo documentado, o se necesita algo que la versión no tiene.

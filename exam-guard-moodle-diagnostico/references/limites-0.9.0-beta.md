@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: Pluginia Exam Guard 0.9.0-beta
 
-Valores leídos en el código de la versión 0.9.0-beta (versión interna 2026121600) el 16-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en el código de la versión 0.9.0-beta (versión interna 2026121601) el 16-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Ajustes del sitio
 | Ajuste | De fábrica | Mínimo | Máximo |
@@ -10,6 +10,7 @@ Valores leídos en el código de la versión 0.9.0-beta (versión interna 202612
 | Segundos entre imágenes de la pantalla | 30 | 10 | 600 |
 | Imágenes de cada tipo en una sesión | 150 | 10 | 1.000 |
 | Días de conservación de las evidencias | 90 | 0 (hasta que alguien las elimine) | 3.650 |
+| Días de conservación de las imágenes | 7 | 0 (tanto como el resto de las evidencias) | 3.650 |
 | Permitir la comparación de caras | Desactivado | | |
 | Similitud por debajo de la cual las caras se consideran distintas | 50 | 20 | 90 |
 
@@ -157,7 +158,10 @@ Algunos eventos llevan recuentos con nombres cortos en inglés:
 ## Conservación
 | Qué | Cuándo se elimina |
 |---|---|
-| Sesiones terminadas, con sus eventos e imágenes | A los 90 días de empezar (ajuste del sitio); con 0, nunca por plazo |
+| Imágenes de la cámara, de la pantalla y de la segunda cámara, y foto de identidad | A los 7 días de empezar la sesión (ajuste del sitio); con 0, cuando se elimine la sesión |
+| Sesiones terminadas, con sus eventos y las imágenes que les queden | A los 90 días de empezar (ajuste del sitio); con 0, nunca por plazo |
+| Lo que queda de una sesión cuando solo se eliminan sus imágenes | Estado, cronología, resumen, puntuación, confianza, valoración de automatización y el recuento de caras y la similitud de cada imagen |
+| Con qué frecuencia se comprueban los dos plazos | Una vez cada hora, con el cron de Moodle |
 | Sesiones de un intento | Al borrar el intento |
 | Todas las sesiones de un cuestionario | Al borrar el cuestionario |
 | Una sesión concreta | Cuando alguien con permiso la elimina; no se puede deshacer |
