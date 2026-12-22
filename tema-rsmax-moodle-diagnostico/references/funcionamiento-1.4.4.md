@@ -1,6 +1,6 @@
-# Cómo funciona el tema RSMAX: 1.4.3
+# Cómo funciona el tema RSMAX: 1.4.4
 
-Revisión estática del código de la versión 1.4.3 (interna 2026111500), hecha el 15-11-2026. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
+Revisión estática del código de la versión 1.4.4 (interna 2026112100), hecha el 22-12-2026. Respecto a la 1.4.3 solo cambia la compatibilidad con Moodle 5.3.2 y posteriores. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
 
 ## Qué es
 - Un tema hijo de Boost para Moodle 5.3. Boost debe estar instalado (viene con Moodle). No se instala en versiones anteriores.

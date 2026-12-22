@@ -14,6 +14,11 @@ No pedir contraseñas, acceso de administrador ni datos de alumnos.
 
 ## Árbol síntoma > causas > comprobación
 
+### El sitio pierde el diseño al actualizar Moodle
+1. Tema anterior a la 1.4.4 con Moodle 5.3.2 o posterior: esa versión de Moodle retiró dos valores de estilo que el tema usaba, la hoja de estilos no se calcula y Moodle muestra una de reserva. Solución: actualizar el tema a la 1.4.4 o posterior. Los ajustes, colores y logotipos se conservan; no hace falta restaurar Moodle.
+2. Tema ya en la 1.4.4 o posterior: error en el SCSS propio de Avanzado (vaciarlo y guardar) o caché (purgar cachés).
+Comprobación: la página de inicio recupera el menú, el pie y los colores. Prevención: actualizar el tema antes que Moodle.
+
 ### Los colores no cambian tras guardar
 1. Caché: recargar; purgar cachés de Moodle. Comprobación: abrir en ventana privada.
 2. Se guardó otra pestaña: Moodle solo guarda la pestaña abierta.

@@ -26,7 +26,7 @@ Esperado: máximo 3 columnas; proponer reagrupar o usar el texto del pie. SCSS n
 Esperado: el formato es Texto, barra vertical y dirección; las líneas mal formadas se ignoran sin aviso.
 
 9. «¿Funciona en Moodle 4.5?»
-Esperado: no; la versión 1.4.3 solo admite Moodle 5.3.
+Esperado: no; la versión 1.4.4 solo admite Moodle 5.3.
 
 10. «¿Cómo activo el modo oscuro en RSMAX?»
 Esperado: se activa en los ajustes de Boost, pestaña de ajustes experimentales; RSMAX solo informa. Avisar de que plugins de terceros pueden no adaptarse.
@@ -60,3 +60,6 @@ Esperado: el del sitio, si el bloque está instalado, el ajuste correspondiente 
 
 20. «¿Cuántos alumnos lista "Cómo va el grupo" y cada cuánto se actualiza?»
 Esperado: hasta 5 por debajo del 50 %; caché de 5 minutos, renovada al calificar; solo para quien ve las notas de todos.
+
+21. «He actualizado Moodle a la 5.3.2 y el sitio ha perdido el diseño del tema.»
+Esperado: pedir la versión del tema; si es anterior a la 1.4.4, es una incompatibilidad conocida y se resuelve actualizando el tema, sin volver a la versión anterior de Moodle; los ajustes se conservan. Si ya es la 1.4.4 o posterior, revisar SCSS propio y cachés.

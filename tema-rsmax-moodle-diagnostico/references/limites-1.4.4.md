@@ -1,11 +1,11 @@
-# Límites y valores de fábrica: 1.4.3
+# Límites y valores de fábrica: 1.4.4
 
-Verificados en el código de la versión 1.4.3 el 15-11-2026. «Vacío» significa que el valor se deriva de otro.
+Verificados en el código de la versión 1.4.4 el 22-12-2026. «Vacío» significa que el valor se deriva de otro.
 
 ## Requisitos
 | Elemento | Valor |
 |---|---|
-| Moodle | 5.3 únicamente (no se instala en anteriores) |
+| Moodle | 5.3 únicamente (no se instala en anteriores). Con Moodle 5.3.2 o posterior hace falta el tema 1.4.4 o posterior |
 | Dependencia | Tema Boost de Moodle 5.3 |
 | Idiomas | Inglés y español |
 | Permisos propios, tareas programadas, informes | Ninguno |
