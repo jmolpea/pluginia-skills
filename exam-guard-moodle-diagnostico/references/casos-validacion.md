@@ -192,3 +192,6 @@ Esperado: 20 segundos seguidos, o la tercera vez en 5 minutos. Es una advertenci
 
 64. «Hay un evento con hora posterior a la entrega, o la puntuación cambió justo después de entregar.»
 Esperado: el servidor acepta hasta 2 minutos después del final lo que el navegador tenía pendiente de enviar; si incluye una infracción, la puntuación se recalcula. No es una manipulación ni una sesión nueva.
+
+65. «Un estudiante copió una pregunta justo al pasar de página y no quedó registrado.»
+Esperado: preguntar la versión interna. Hasta la 2026122200 era posible mientras la página cargaba, sobre todo en sitios lentos; desde la 2026122201 la página queda tapada hasta estar protegida. Recomendar actualizar. Recordar que un móvil puede fotografiar la pantalla y que eso no lo impide ninguna versión.

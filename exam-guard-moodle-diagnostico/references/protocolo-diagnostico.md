@@ -113,6 +113,7 @@ Causas: se pulsó «dejar de compartir» en el navegador; se desconectó o se ta
 Acción: «Activar de nuevo» y aceptar lo que pida el navegador, eligiendo otra vez toda la pantalla. Si se elige una ventana o una pestaña, el aviso sigue sin dar más explicación.
 
 ### «Abriendo el examen…» no desaparece, o sale «Problema al abrir el examen»
+Verlo un momento al cambiar de página del examen es normal desde la versión interna 2026122201. Si dura muchos segundos en cada página, el sitio o la conexión tardan en servirla: medirlo también en un cuestionario sin Exam Guard.
 Causas: la página del intento no carga (conexión); la página segura tuvo que repetir la comprobación previa o devolver el examen a su sitio más de tres veces en un minuto; la sesión dejó de ser válida para ese intento.
 Acción: «Intentar de nuevo». Si persiste, «Volver al cuestionario» y abrir otra vez la página segura. Las respuestas dadas siguen en el intento.
 Si le ocurre a todo el mundo desde el principio, anotar versión, navegador y qué se ve, y revisar con quien administra el servidor si algo impide que el sitio muestre sus propias páginas dentro de un marco (hipótesis).
