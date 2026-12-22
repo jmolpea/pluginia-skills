@@ -183,3 +183,12 @@ Esperado: decir lo que consta: solo Claude se ha probado contra el servicio real
 
 61. «¿Vale mi suscripción de ChatGPT para esto?»
 Esperado: no. Hace falta una clave de API del servicio, que no es la contraseña de una suscripción de chat; el servicio factura directamente al sitio. Se elige un servicio para todo el sitio.
+
+62. «Los estudiantes dicen que ahora las reglas son dibujos y que no encuentran lo de la revisión con IA.»
+Esperado: es así desde la versión interna 2026121703. El texto completo está en «Leer todas las condiciones», cerrado al abrir la página; ahí se dice que se compara la cara y que un servicio de IA puede revisar lo registrado. Recomendar informar de ambas cosas también por otro medio, con el responsable de protección de datos. No dar por suficiente la información de la página.
+
+63. «Se levantó tres veces, diez segundos cada vez, y le ha quedado registrado. ¿No hacían falta 20 segundos?»
+Esperado: 20 segundos seguidos, o la tercera vez en 5 minutos. Es una advertencia: no cuenta para el bloqueo. Mirar la imagen antes de concluir nada.
+
+64. «Hay un evento con hora posterior a la entrega, o la puntuación cambió justo después de entregar.»
+Esperado: el servidor acepta hasta 2 minutos después del final lo que el navegador tenía pendiente de enviar; si incluye una infracción, la puntuación se recalcula. No es una manipulación ni una sesión nueva.

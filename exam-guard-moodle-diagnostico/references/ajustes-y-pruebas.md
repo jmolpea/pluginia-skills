@@ -24,7 +24,7 @@ Recordar que lo que guarda una prueba son imágenes de quien la hace: eliminarla
 
 ### P1. Recorrido completo
 1. En un cuestionario de prueba, «Pluginia Exam Guard» en «Sí» con las opciones de fábrica. Entrar con una cuenta de estudiante de prueba en Chrome o Edge.
-2. Esperado: aviso en la página del cuestionario; al intentar, «Abrir la página segura de examen»; las reglas del examen («Cómo se supervisa este examen», «Qué debes hacer», «Qué no debes hacer», «Qué ocurre si se incumple una regla»); «Continuar» solo tras marcar la casilla; «Antes de empezar» con «Una sola pantalla»; «Empezar el examen» abre el examen en pantalla completa con la barra «Examen protegido».
+2. Esperado: aviso en la página del cuestionario; al intentar, «Abrir la página segura de examen»; las reglas del examen con dibujos («Qué usa este examen», «Qué debes hacer», «Qué no debes hacer», «Qué ocurre si se incumple una regla») y el desplegable «Leer todas las condiciones» con el texto completo; «Continuar» solo tras marcar la casilla; «Antes de empezar» con «Una sola pantalla»; «Empezar el examen» abre el examen en pantalla completa con la barra «Examen protegido».
 3. Enviar el intento. Esperado en el informe: una sesión «Finalizada» sin infracciones, con confianza «Alta» y «Sin indicios». La puntuación es 100 solo si no se registró nada: responder una página en menos de 2,5 segundos por pregunta, por ejemplo, ya resta puntos.
 
 ### P2. Fuera de la página segura

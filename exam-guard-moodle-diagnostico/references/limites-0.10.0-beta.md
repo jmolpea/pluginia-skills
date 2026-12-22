@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: Pluginia Exam Guard 0.10.0-beta
 
-Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026121701) el 16-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
+Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026121704) el 22-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
 
 ## Ajustes del sitio
 | Ajuste | De fábrica | Mínimo | Máximo |
@@ -56,6 +56,7 @@ Cada número se valida al guardar: si no es un número entero dentro de su rango
 | Eventos por envío | 60 |
 | Eventos guardados por sesión | 5.000; los que el navegador envíe después no se guardan |
 | Eventos que el navegador retiene sin conexión | 500; si hay más, se pierden los más antiguos |
+| Eventos que llegan con la sesión ya terminada | Se aceptan hasta 2 minutos después del final en sesiones «Finalizada» o «Abandonada»; no en las «Bloqueada». La puntuación se recalcula solo si entre ellos hay una infracción |
 | Eventos mostrados en la cronología | 2.000 |
 | Filas del informe por página | 25 |
 | Sesiones en el panel en directo | 300; se actualiza cada 10 segundos |
@@ -96,7 +97,7 @@ En la segunda cámara el intervalo real decide qué se guarda, no cada cuánto e
 Todo ocurre en el equipo del estudiante. Lo que se registra es siempre advertencia: no cuenta para el bloqueo.
 | Qué vigila | Cada cuánto mira | Avisa al estudiante | Lo registra |
 |---|---|---|---|
-| Ninguna cara | 2,5 segundos | 3 miradas seguidas (unos 8 segundos) | 8 miradas seguidas (unos 20 segundos) |
+| Ninguna cara | 2,5 segundos | 3 miradas seguidas (unos 8 segundos) | 8 miradas seguidas (unos 20 segundos), o la tercera vez en 5 minutos |
 | Más de una cara | 2,5 segundos | 2 miradas seguidas (unos 5 segundos) | 3 miradas seguidas (unos 8 segundos) |
 | Cabeza girada | 2,5 segundos | 2 miradas seguidas girada (un episodio) | 4 episodios en 5 minutos, o 8 miradas seguidas (unos 20 segundos) |
 | Móvil | 5 segundos o más | 2 avistamientos en 30 segundos | 4 avistamientos en 2 minutos |
