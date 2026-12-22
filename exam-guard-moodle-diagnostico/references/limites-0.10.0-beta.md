@@ -1,6 +1,6 @@
 # Límites y valores de fábrica: Pluginia Exam Guard 0.10.0-beta
 
-Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026121704) el 22-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
+Valores leídos en el código y en la documentación de la versión 0.10.0-beta (versión interna 2026122200) el 22-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte. Los umbrales de la vigilancia en vivo no están validados con estudiantes reales.
 
 ## Ajustes del sitio
 | Ajuste | De fábrica | Mínimo | Máximo |
