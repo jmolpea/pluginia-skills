@@ -1,6 +1,6 @@
-# Límites y valores de fábrica: 1.4.4
+# Límites y valores de fábrica: 1.5.0
 
-Verificados en el código de la versión 1.4.4 el 22-12-2026. «Vacío» significa que el valor se deriva de otro.
+Verificados en el código de la versión 1.5.0 el 23-12-2026. «Vacío» significa que el valor se deriva de otro.
 
 ## Requisitos
 | Elemento | Valor |
@@ -19,6 +19,12 @@ Verificados en el código de la versión 1.4.4 el 22-12-2026. «Vacío» signifi
 | Fondo de la página | #f6f1ea | |
 | Color de los enlaces, de los botones | Vacío | Derivan del color de marca |
 | Primer y segundo tono de franja, tarjetas | #ffffff, #f6f1ea, #ffffff | |
+| Opción elegida, títulos, texto, líneas y bordes | Vacío | Derivan del color oscuro |
+| Correcto o completado, información, advertencia, error o borrar | Vacío | Los colores de Moodle; las paletas no los tocan |
+| Fondo y texto del menú | Vacío | Estilo del menú; texto automático |
+| Cabecera de las páginas generales, barra entre actividades | Vacío | Color oscuro; oscuro de las cabeceras. Llevan texto blanco |
+| Color del aula, fondo del curso (inicio y final) | Vacío | Color de acento y tonos muy claros de él |
+| Color del recuadro del acceso | Vacío | Tono oscuro de la marca |
 | Fondo y resplandor del hero | Vacío | Color oscuro y color de marca |
 | Cabecera de las actividades, fondo de las actividades, índice del curso | Vacío | Oscuro, fondo del sitio, oscuro de cabeceras |
 | Correcto, parcialmente correcto, incorrecto | #4f8a63, #c98a1f, #c4573f | |
@@ -68,6 +74,7 @@ Verificados en el código de la versión 1.4.4 el 22-12-2026. «Vacío» signifi
 | Redes sociales | Facebook, X, LinkedIn, YouTube, Instagram, TikTok; dirección completa | Vacías |
 | Botón de ayuda de Moodle | Sí o no | Sí |
 | Imagen de fondo del acceso | 1 imagen web | Sin imagen |
+| Texto sobre la imagen | Sí o no | Sí |
 
 ## Cursos, área personal y asistente
 | Ajuste o comportamiento | Valor |

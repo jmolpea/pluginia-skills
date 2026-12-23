@@ -26,7 +26,7 @@ Esperado: máximo 3 columnas; proponer reagrupar o usar el texto del pie. SCSS n
 Esperado: el formato es Texto, barra vertical y dirección; las líneas mal formadas se ignoran sin aviso.
 
 9. «¿Funciona en Moodle 4.5?»
-Esperado: no; la versión 1.4.4 solo admite Moodle 5.3.
+Esperado: no; la versión 1.5.0 solo admite Moodle 5.3.
 
 10. «¿Cómo activo el modo oscuro en RSMAX?»
 Esperado: se activa en los ajustes de Boost, pestaña de ajustes experimentales; RSMAX solo informa. Avisar de que plugins de terceros pueden no adaptarse.

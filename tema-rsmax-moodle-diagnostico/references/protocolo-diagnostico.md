@@ -29,6 +29,14 @@ Comprobación: la página de inicio recupera el menú, el pie y los colores. Pre
 ### Elegí la misma paleta y no pasa nada
 La paleta actúa cuando el desplegable cambia. Guardar «Personalizada» y volver a elegirla.
 
+### Un texto no se lee o el curso no se lee en modo oscuro
+1. Tema anterior a la 1.5.0: varios textos y las páginas de los cursos en modo oscuro tenían poco contraste. Actualizar el tema.
+2. Un color rellenado a mano: mirar el aviso al principio de «Colores y formas» y vaciar ese campo.
+3. Color escrito en el contenido del curso o de otro plugin: el tema no lo cambia; corregirlo donde se escribió.
+
+### El texto del menú pasó de blanco a oscuro
+Previsto desde la 1.5.0 con «Color de marca» y una marca clara. Para recuperarlo en blanco: «Texto del menú», o un «Fondo del menú» más profundo.
+
 ### Perdí mis colores al elegir una paleta
 Comportamiento previsto. No hay deshacer: reescribir los colores; consultar el registro de cambios de configuración de Moodle para recuperar los valores anteriores.
 

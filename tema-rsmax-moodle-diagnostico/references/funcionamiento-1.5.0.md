@@ -1,6 +1,6 @@
-# Cómo funciona el tema RSMAX: 1.4.4
+# Cómo funciona el tema RSMAX: 1.5.0
 
-Revisión estática del código de la versión 1.4.4 (interna 2026112100), hecha el 22-12-2026. Respecto a la 1.4.3 solo cambia la compatibilidad con Moodle 5.3.2 y posteriores. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
+Revisión estática del código de la versión 1.5.0 (interna 2026122300), hecha el 23-12-2026. Respecto a la 1.4.4: más colores configurables, aviso de contraste, modo oscuro completo en los cursos y textos que no se leían, corregidos. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
 
 ## Qué es
 - Un tema hijo de Boost para Moodle 5.3. Boost debe estar instalado (viene con Moodle). No se instala en versiones anteriores.
@@ -17,6 +17,9 @@ Revisión estática del código de la versión 1.4.4 (interna 2026112100), hecha
 ## Colores
 - Cuatro colores principales (marca, acento, oscuro, fondo) dibujan todo el sitio. Los demás ajustes de color vienen vacíos y se derivan de ellos.
 - El texto sobre un color (botones, índice, pie) lo pone el tema en blanco u oscuro buscando un contraste de 4,5 a 1. El color de marca usado como texto se oscurece lo necesario.
+- Aviso de contraste: compara los colores que el administrador ha rellenado con su fondo y, si no llegan a 4,5 a 1, lo dice en la pestaña «Colores y formas». Solo informa; no cambia el color.
+- Menú superior: el texto se pone claro u oscuro según el fondo. Con «Color de marca» y una marca clara el texto es oscuro (hasta la 1.4.4 era siempre blanco).
+- Colores escritos dentro del contenido de un curso o puestos por otro plugin no los cambia el tema, tampoco en modo oscuro.
 - Paleta preparada: al cambiar el desplegable y guardar, el tema escribe los cuatro colores, los colores y estilos que esa paleta nombra (cabeceras, portada, índice, pie, estilo del menú y del pie, según la paleta) y devuelve a su valor de fábrica los demás colores derivados. Se aplica al terminar de guardar el formulario, por encima de los colores que el formulario mostraba. «Personalizada» no cambia nada.
 - La paleta solo actúa cuando el valor del desplegable cambia. Volver a guardar la misma paleta no la reaplica (comportamiento estándar de los ajustes de Moodle; probable, no probado en vivo).
 - El logotipo no forma parte de la paleta.
