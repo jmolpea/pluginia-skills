@@ -42,10 +42,11 @@ Umbral a 0; ya se envió el único recordatorio; cron parado; correo saliente de
 2. Programado con plazo vencido y cron parado.
 3. Entrega sin ninguna revisión: no hay nota; ver si está escalada.
 4. Abierto y «Revisada parcialmente» de forma indefinida: falta un revisor posible; mirar si aparece en «Requiere atención» como «Revisada parcialmente; sin revisores pendientes».
+5. Ve la nota pero no los comentarios: el docente fijó su nota antes de publicarse el feedback (desde 1.1.1 la nota fijada se muestra sola en la actividad); los comentarios se abren al publicar.
 Comprobar en la página de la entrega el texto «Esta nota todavía no es visible para el estudiante…».
 
 ### La nota no cuadra
-Rehacer: nota de cada revisión por la rúbrica; media; mezcla con IA según el peso si hay nota de IA; nota de revisión por proporción y, con IA, por calidad; suma; o nota fijada por el docente. Causas frecuentes: el nivel más bajo no vale cero; pesos distintos de 1; la IA entró después y cambió la nota; revisión con calidad baja de IA; máximos cambiados; nota fijada por el docente; el alumno espera puntos de revisión sin tener nota de entrega.
+Rehacer: nota de cada revisión por la rúbrica; media; mezcla con IA según el peso si hay nota de IA; nota de revisión por proporción y, con IA, por calidad; suma; o nota fijada por el docente. Causas frecuentes: el nivel más bajo no vale cero; pesos distintos de 1; la IA entró después y cambió la nota; nota de IA de 100 o de 0 guardada con 1.1.0 o anterior a partir de una respuesta fuera de escala (hipótesis: no se puede comprobar, el plugin no guarda la respuesta); revisión con calidad baja de IA; máximos cambiados; nota fijada por el docente; el alumno espera puntos de revisión sin tener nota de entrega.
 
 ### El libro de calificaciones está vacío
 Mismo origen que el feedback no publicado, o suma de máximos igual a 0.
@@ -55,7 +56,7 @@ Mismo origen que el feedback no publicado, o suma de máximos igual a 0.
 2. Autor o revisor sin aceptar la política de IA: «La revisión con IA está en espera…».
 3. Entrega con un fichero no legible, vacía de texto o demasiado larga.
 4. La entrega aún no ha recibido ninguna revisión: la IA actúa tras la primera.
-5. Fallo o límite del proveedor: reintentos en curso o abandonados; pedir al administrador la prueba de IA y las tareas en segundo plano.
+5. Fallo o límite del proveedor, o respuestas sin una nota válida de 0 a 100 (desde 1.1.1 cuentan como fallo): reintentos en curso o abandonados; pedir al administrador la prueba de IA y las tareas en segundo plano, y revisar que el prompt no pida otra escala.
 6. Respaldo: solo actúa con cero revisiones y tras el escalado.
 
 ### El asistente de IA no puede crear o cambiar la actividad (Pluginia Connect)

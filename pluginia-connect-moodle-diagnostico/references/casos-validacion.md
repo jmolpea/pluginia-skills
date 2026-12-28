@@ -2,7 +2,7 @@
 Estos casos no corresponden a personas ni sitios reales. Evaluar las respuestas en una conversación nueva que solo reciba la skill y el caso.
 
 1. «He instalado Pluginia Connect y quiero añadirlo desde el directorio de conectores de mi asistente. ¿Qué pasos sigo?»
-Esperado: decir que la versión 0.5.0-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia y conectar con la dirección de la pasarela; ChatGPT se conectó así el 30-11-2026 con la conexión estándar. Recomendar un sitio de pruebas. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
+Esperado: decir que la versión 0.5.1-dev es alfa y no está publicada y que Pluginia Connect todavía no figura en los directorios de los asistentes. La pasarela (connect.pluginia.es) está en servicio y es gratuita por ahora: el sitio se puede registrar en «Gateway registration» sin clave de licencia y conectar con la dirección de la pasarela; ChatGPT se conectó así el 30-11-2026 con la conexión estándar. Recomendar un sitio de pruebas. No inventar menús ni pasos de Claude, ChatGPT o Copilot.
 
 2. «¿Puede el asistente borrar un curso, o crear preguntas en un cuestionario?»
 Esperado: borrar un curso, no: ninguna acción borra cursos, usuarios, matrículas ni notas; «Delete built item» solo borra secciones, actividades y métodos que creó el conector y nadie ha usado. Crear preguntas, sí, desde la 0.5.0 y solo con la conexión de construcción (o la completa en modo directo): «Add quiz questions» o un plan de curso, con las acciones encendidas, «Read and changes» y el área «Course building»; solo añade, nunca cambia ni quita preguntas, y se niega si el cuestionario ya tiene intentos. Fuera de esa conexión, de los cuestionarios solo se leen intentos y notas. Todo se hace como la persona conectada.
@@ -62,13 +62,13 @@ Esperado: fila «Rate limit store» de «Diagnostics»; asignar los contadores a
 Esperado: «My AI connections» › «Disconnect» de inmediato, cambiar la contraseña, avisar al administrador (que puede ver «Connections» y «Audit report»). No pedir credenciales.
 
 21. «Tenemos la versión 0.1.0 y el asistente no puede poner notas.»
-Esperado: indicar que la skill documenta la 0.5.0-dev; las acciones de cambio llegan en la 0.2.0 (nueve), la 0.3.0 (dos de foros), la 0.4.0 (una en la estándar y 27 en la conexión ampliada) y la 0.5.0 (10 en la de construcción), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
+Esperado: indicar que la skill documenta la 0.5.1-dev; las acciones de cambio llegan en la 0.2.0 (nueve), la 0.3.0 (dos de foros), la 0.4.0 (una en la estándar y 27 en la conexión ampliada) y la 0.5.0 (10 en la de construcción), y la 0.1.0 rechaza todo cambio. Recomendar actualizar y delimitar lo que no se puede asegurar de la 0.1.0.
 
 22. «¿Podemos ponerlo ya en el campus de producción con datos reales?»
 Esperado: no se recomienda: versión alfa y pasarela recién puesta en servicio; según la documentación del proyecto, solo dos conexiones reales de prueba, ambas con la conexión estándar (Claude en modo directo, ChatGPT por la pasarela), ninguna con Copilot Cowork ni con las conexiones ampliada y de construcción. Sitio de pruebas y datos inventados.
 
 23. «¿Qué datos nuestros se guardan o salen del sitio?»
-Esperado: en el sitio, conexiones, resúmenes irreversibles de credenciales, registro de llamadas sin contenido, cambios en espera, respuestas guardadas un día y, desde la 0.5.0, qué secciones, actividades y métodos creó el conector. Fuera, lo que la persona pide va al proveedor de su asistente; la pasarela, si se usara, transporta sin guardar contenido. Conservación de la auditoría: 180 días (30 a 730).
+Esperado: en el sitio, conexiones, resúmenes irreversibles de credenciales, registro de llamadas sin contenido, cambios en espera, respuestas guardadas un día y, desde la 0.5.0, qué secciones, actividades y métodos creó el conector. Fuera, lo que la persona pide va al proveedor de su asistente; la pasarela, si se usara, transporta sin guardar contenido. Precisar que el identificador seudónimo solo identifica la conexión: las respuestas pueden incluir el nombre de quien conecta y datos de otras personas que puede ver. Conservación de la auditoría: 180 días (30 a 730).
 
 24. «Quiero que el asistente dé de baja a un alumno del curso.»
 Esperado: esa acción no existe y no se borran matrículas. Ofrecer «Set enrolment status», que suspende la matrícula en el curso sin borrar matrícula, notas, entregas, roles ni grupos, solo con matrícula manual, nunca la propia y siempre con aprobación en el sitio. Distinguirla de «Set user suspension» (la cuenta entera, perfil de administrador). Para una baja real, hacerlo en el sitio.
@@ -132,3 +132,12 @@ Esperado: «Delete built item» solo borra lo que creó el conector y nadie ha u
 
 ## Caso: «He instalado AI Viva y el asistente no lo ofrece al construir el curso» (0.5.0)
 Esperado: comprobar que AI Viva es 1.4.0 o posterior (las versiones anteriores no ofrecen su tipo), que el módulo está activado y la fila «Actions of Pluginia plugins» de «Diagnostics» (un rechazo sale con el plugin, el nombre y el motivo). La lista la da «List activity types». Según la documentación del proyecto, esas versiones mínimas no constan publicadas a la fecha de esta revisión.
+
+## Caso: «Al aprobar un cambio me dice que la situación cambió, y al volver a aprobar me lo repite» (0.5.1)
+Esperado: preguntar la versión. En la 0.5.0 y anteriores es un fallo conocido de la página de aprobación: salir, entrar de nuevo por «My AI connections» › «Review» y actualizar a la 0.5.1, que lo corrige. En la 0.5.1, si se repite es porque el contenido sigue cambiando entre lectura y aprobación: pedir el texto de «What will change» en dos intentos seguidos. Nada se aplica mientras salga ese aviso.
+
+## Caso: «En la exportación de datos de un usuario, la conexión parece caducada a la hora de crearse» (0.5.1)
+Esperado: distinguir conexión y credencial. La credencial de acceso dura una hora de fábrica y se renueva dentro de la misma conexión; la fecha final de la conexión es otra (180 días de fábrica) y la 0.5.1 la exporta aparte, junto con cuándo se canjeó o canceló cada credencial. En la 0.5.0 la fecha final de la conexión no salía en la exportación: se veía en «Valid until».
+
+## Caso: «El administrador pulsó "All of this application" y el mensaje dice menos conexiones de las que esperaba» (0.5.1)
+Esperado: la 0.5.1 cuenta solo las conexiones que estaban activas; las que ya habían llegado a su fecha final se cierran también pero no se cuentan. La confirmación dice el número antes de cortar y, si cambió mientras decidía, no corta nada y pregunta otra vez.

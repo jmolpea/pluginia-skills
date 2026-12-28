@@ -2,7 +2,7 @@
 
 ## Regla de intervención
 Buscar primero la solución en lo que el cliente puede cambiar. Cambiar una sola cosa cada vez y anotar el resultado real.
-La versión 0.5.0-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
+La versión 0.5.1-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
 No ampliar roles, encender perfiles ni activar acciones de cambio para «hacer desaparecer» un rechazo sin saber antes qué capa lo produjo (columna «Reason» de «Audit report»).
 Avisar de que lo que el asistente lee sale del sitio hacia el proveedor del asistente, que lo trata con sus propias condiciones, y de que cada prueba cuenta en los límites de la conexión.
 Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
@@ -32,7 +32,7 @@ Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
 | Usuario | Preferencias de notificación | Recibir o no los avisos de conexión y de aprobación |
 | Sitio | Mensajería y salidas de notificación de Moodle | Que funcionen el envío de mensajes y las notificaciones |
 
-## Lo que ningún ajuste cambia en la versión 0.5.0-dev
+## Lo que ningún ajuste cambia en la versión 0.5.1-dev
 - El catálogo es cerrado: 68 acciones en la conexión estándar (más las de los plugins de Pluginia), 68 en la ampliada y 14 en la de construcción, 71 como máximo por conexión salvo la completa. No se pueden añadir acciones, mover una de conexión, ni hacer que el asistente actúe sobre otros plugins o sobre el contenido de los archivos. Las preguntas de un cuestionario solo se pueden añadir, con la conexión de construcción; nunca leer, cambiar ni quitar.
 - No se pueden borrar cursos, usuarios, matrículas, calificaciones ni datos de alumnos desde el asistente, ni dar de baja una matrícula (solo suspenderla o reactivarla), ni retirar un aviso o un mensaje ya enviados. «Delete built item» solo borra lo que creó el conector y nadie ha usado.
 - La conexión de construcción no sube archivos, no crea Archivo, Carpeta, SCORM, H5P ni paquetes IMS, no da roles distintos de estudiante con los métodos de matriculación, no añade preguntas a un cuestionario ya intentado y aplica cada plan todo o nada. Sus topes (60 secciones, 400 actividades, 1.000 preguntas, 200.000 caracteres por texto, 2 MB de contenido, 4 MB por petición) son fijos.

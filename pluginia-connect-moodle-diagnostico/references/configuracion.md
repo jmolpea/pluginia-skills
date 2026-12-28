@@ -1,6 +1,6 @@
-# Configuración de Pluginia Connect (versión 0.5.0-dev)
+# Configuración de Pluginia Connect (versión 0.5.1-dev)
 
-Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 14-12-2026. Ni la 0.4.0, ni la 0.4.1 ni la 0.5.0 añaden, cambian o retiran ningún ajuste de «Settings», permiso, tarea ni notificación: lo nuevo son las conexiones ampliada, completa y de construcción, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 28-12-2026. Ni la 0.4.0, ni la 0.4.1, ni la 0.5.0 ni la 0.5.1 añaden, cambian o retiran ningún ajuste de «Settings», permiso, tarea ni notificación. La 0.5.1 añade solo avisos en pantalla: en «Settings» › «Profiles», un aviso amarillo mientras el perfil de administrador esté permitido y la lista de administradores autorizados esté vacía (cualquier administrador del sitio puede usarlo; cambia tras guardar), y en «Actions by profile», bajo cada título, cuántas acciones hay y cuántas están encendidas para algún perfil. En las versiones anteriores, lo nuevo son las conexiones ampliada, completa y de construcción, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 Dónde: Administración del sitio › Extensiones › Extensiones locales › Pluginia Connect. Seis páginas: «Settings», «Actions by profile», «Gateway registration», «Diagnostics», «Connections» y «Audit report». Las cuatro primeras, solo administradores. La página «Settings» empieza con el enlace «Configuration manual» («Open the configuration manual of Pluginia Connect (opens in a new tab)»), que lleva al manual.
 
@@ -52,7 +52,7 @@ Se aplican a las conexiones directas.
 | «Revoke connections when the password changes» | Encendido | Termina todas las conexiones de un usuario cuando cambia su contraseña. | Mantener. |
 
 ## «Settings» › «Limits», «Retention» y «Assistants»
-Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.5.0.md. Cada conexión (estándar, ampliada, completa o de construcción) lleva sus propios contadores.
+Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.5.1.md. Cada conexión (estándar, ampliada, completa o de construcción) lleva sus propios contadores.
 | Ajuste | De fábrica | Qué hace |
 |---|---|---|
 | «Read calls per minute» / «Read calls per day» | 60 / 2000 | Lecturas por conexión. |
@@ -71,7 +71,7 @@ Los límites se pueden bajar y no subir; valores e intervalos en references/limi
 Validaciones visibles: «Enter a whole number between … and ….» en los números; «This entry is not valid: …» en las listas.
 
 ## «Actions by profile» (acciones por perfil)
-Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar, las de la ampliada y las de construcción, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.5.0.md o en el manual.
+Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar, las de la ampliada y las de construcción, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.5.1.md o en el manual.
 - «Actions that read» (acciones que leen): 101 (56 de la estándar, 41 de la ampliada y 4 de construcción). Solo las 22 de la primera versión vienen encendidas; todas las demás, apagadas al instalar y al actualizar.
 - «Actions that change something» (acciones que cambian algo): 49 (12 de la estándar, 27 de la ampliada y 10 de construcción), apagadas de fábrica y tras cada actualización que añada alguna. Encender una a una y por perfil.
 - Una acción que necesita una parte de Moodle que el sitio no tiene no aparece (hoy, «Get AI usage report» en Moodle 4.5).
@@ -93,7 +93,7 @@ No tiene ajustes propios: se configura con lo que ya existe.
 | Paso adicional de los retoques | «Extra step before …» de «Update course settings», «Create section», «Update section», «Create activity», «Update activity» y «Add quiz questions» | De fábrica, confirmación en dos pasos (que el asistente puede dar solo). «Approval on this site» si se quiere revisar cada retoque |
 | Cursos ocultos | «Settings» › «Scope» › «Include hidden courses» | Encenderlo |
 | Quién crea cursos nuevos | Perfil «Manager» en la conexión, y el permiso de Moodle de crear cursos en la categoría | Los docentes trabajan en cursos existentes |
-| Servidor web | Fuera de Moodle: nginx, Apache, PHP y lo que haya delante | Peticiones de hasta 4 MB (ver references/limites-0.5.0.md) |
+| Servidor web | Fuera de Moodle: nginx, Apache, PHP y lo que haya delante | Peticiones de hasta 4 MB (ver references/limites-0.5.1.md) |
 | Qué recibe cada conexión | Página de consentimiento, área «Course building» | La persona la marca al conectar, con «Read and changes» para poder cambiar |
 
 ## «Diagnostics» (diagnóstico)
@@ -137,7 +137,7 @@ Además se aplican los permisos propios de Moodle de cada operación (calificar,
 ## Lo que configura cada usuario
 - En su asistente: a qué conexión se conecta (estándar, ampliada, completa o de construcción; varias, con un conector por dirección).
 - En la página de consentimiento: perfil, nivel de acceso y áreas adicionales. Para cambiarlos, desconectar y volver a conectar.
-- En sus preferencias, «My AI connections»: «Disconnect» junto a cada asistente; «Review» en los cambios en espera.
+- En sus preferencias, «My AI connections»: «Review» en los cambios en espera (desde la 0.5.1, arriba del todo y por orden de caducidad); «Disconnect» junto a cada asistente.
 - En sus preferencias de notificaciones: «An AI assistant was connected to my account» y «A change requested by an AI assistant needs my approval», por web y por correo, activadas de fábrica.
 
 ## Ajustes de Moodle que influyen

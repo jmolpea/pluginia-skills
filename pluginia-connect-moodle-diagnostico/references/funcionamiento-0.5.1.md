@@ -1,6 +1,6 @@
-# Funcionamiento de Pluginia Connect: versión 0.5.0-dev
+# Funcionamiento de Pluginia Connect: versión 0.5.1-dev
 
-Revisión estática del código de la versión 0.5.0-dev (sin publicar, número de versión 2026121400), hecha el 14-12-2026 sobre la de la 0.4.1-dev del 01-12-2026. La 0.5.0 añade la conexión de construcción de cursos (14 acciones) y las suma a la conexión completa; el resto no cambia. Madurez declarada: alfa. Compatibilidad declarada: Moodle 4.5 a 5.3, PHP 8.1 o superior. Manual público: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Revisión estática del código de la versión 0.5.1-dev (sin publicar, número de versión 2026122800), hecha el 28-12-2026 sobre la de la 0.5.0-dev del 14-12-2026. La 0.5.0 añadió la conexión de construcción de cursos (14 acciones) y las sumó a la conexión completa. La 0.5.1 solo corrige: no añade ni cambia ajustes, permisos, tareas ni acciones, y al actualizar no hay que hacer nada. Sus cambios están en el apartado «Qué cambia en la 0.5.1», al final. Madurez declarada: alfa. Compatibilidad declarada: Moodle 4.5 a 5.3, PHP 8.1 o superior. Manual público: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 Salvo que se indique «probable» o «según la documentación del proyecto», todo lo que sigue es un hecho verificado leyendo el código, no una prueba en un Moodle real.
 El plugin solo trae la interfaz en inglés: los nombres entre comillas son los que salen en pantalla, con su traducción entre paréntesis.
 
@@ -63,7 +63,7 @@ Reglas comunes:
 - Reloj del servidor en hora: de él dependen las caducidades.
 - Con varios servidores web: un almacén de caché compartido (por ejemplo Redis) para los contadores de límites; si no, cada servidor cuenta por su lado.
 - Sin dependencias externas ni cambios en el núcleo de Moodle.
-- Para la conexión de construcción, el servidor web (y cualquier proxy, balanceador o cortafuegos de aplicaciones delante) debe aceptar peticiones de hasta 4 MB. Ver references/limites-0.5.0.md.
+- Para la conexión de construcción, el servidor web (y cualquier proxy, balanceador o cortafuegos de aplicaciones delante) debe aceptar peticiones de hasta 4 MB. Ver references/limites-0.5.1.md.
 La página «Diagnostics» (diagnóstico) comprueba todo lo anterior salvo el tamaño de petición; ver references/configuracion.md.
 
 ## Cómo se crea una conexión
@@ -309,7 +309,7 @@ El administrador puede endurecer los retoques a «Approval on this site». Un as
 - «Include hidden courses» encendido si se trabaja en cursos ocultos. Con ese ajuste apagado (de fábrica), un curso oculto está fuera del alcance: tampoco se puede retocar el curso nuevo que crea un plan, que nace oculto. La respuesta es «This course is not available through the connector.»
 - El permiso «Allow AI assistant connections to request changes» en el curso y los permisos de Moodle de cada operación, como en la propia página del curso: gestionar actividades y añadir cada tipo, actualizar el curso, ocultar y mover secciones, cambiar la visibilidad del curso, forzar el idioma, añadir preguntas, gestionar el libro de calificaciones (si el plan crea categorías de calificación), configurar cada método de matriculación y, para un curso nuevo, crear cursos en la categoría.
 - Curso nuevo: solo con una conexión de perfil gestor, de alguien que es gestor efectivo en esa categoría y puede crear cursos allí. Si no: «Creating a new course needs a connection with the manager profile; plan an existing course with 'course_id' instead.» Un docente construye dentro de un curso existente.
-- Servidor web preparado para peticiones de hasta 4 MB (ver references/limites-0.5.0.md). La página «Diagnostics» no lo comprueba.
+- Servidor web preparado para peticiones de hasta 4 MB (ver references/limites-0.5.1.md). La página «Diagnostics» no lo comprueba.
 
 ### El plan de curso
 - Lleva un curso existente o uno nuevo (nombre, nombre corto y categoría), nunca los dos. Un nombre corto repetido se rechaza («already in use by another course»).
@@ -368,7 +368,7 @@ Reglas:
 
 ## Cuándo termina una conexión
 - La persona pulsa «Disconnect» (desconectar) en «My AI connections», o un administrador lo hace en «Connections». Cada conexión (estándar, ampliada, completa o de construcción) se desconecta por separado; «All of this user» corta todas.
-- Tiempo sin uso («Connection idle time») o duración máxima («Connection lifetime»). La columna «Valid until» (válida hasta) muestra solo la fecha de la duración máxima.
+- Tiempo sin uso («Connection idle time») o duración máxima («Connection lifetime»). La columna «Valid until» (válida hasta) muestra solo la fecha de la duración máxima. Desde la 0.5.1, al llegar esa fecha la conexión deja de aparecer y de contar como activa en ese mismo momento, en «My AI connections» y en «Connections»; hasta la 0.5.0 seguía en las listas hasta que pasaba la limpieza de cada hora, aunque el asistente ya no podía usarla. Un cambio que esperaba aprobación por esa conexión ya no se puede aprobar.
 - Cambio de contraseña de la persona, si «Revoke connections when the password changes» está encendido (de fábrica lo está).
 - La cuenta se suspende, se borra o se queda sin acceso.
 - La persona pierde el permiso de conectar o entra en una cohorte excluida: pierde la conexión en su siguiente uso.
@@ -380,9 +380,9 @@ Sin revocar, una conexión deja de funcionar mientras: el conector o su modo est
 Para el administrador, en Administración del sitio › Extensiones › Extensiones locales › Pluginia Connect:
 - «Settings» empieza con el enlace «Configuration manual» (manual de configuración), que abre el manual en otra pestaña. Sus ajustes no cambian en la 0.4.0.
 - «Settings» (ajustes), «Actions by profile» (acciones por perfil), «Gateway registration» (registro en la pasarela) y «Diagnostics» (diagnóstico): solo administradores. «Actions by profile» lista juntas las acciones de todas las conexiones.
-- «Connections» (conexiones): requiere «Revoke AI assistant connections of other users». Lista las conexiones activas y permite desconectar una, todas las de un usuario o todas las de una aplicación. No dice de qué tipo es cada conexión.
+- «Connections» (conexiones): requiere «Revoke AI assistant connections of other users». Lista las conexiones activas y permite desconectar una, todas las de un usuario o todas las de una aplicación. No dice de qué tipo es cada conexión. Desde la 0.5.1 la confirmación nombra a la persona o a la aplicación y dice cuántas conexiones activas se van a cortar («Active connections that will be disconnected»); si ese número cambia mientras el administrador decide, no se corta nada y la página pregunta de nuevo («The connections involved changed while you were deciding»); si ya no queda nada activo, «Nothing active matches any more».
 - «Audit report» (informe de auditoría): requiere «View the audit report of AI assistant connections» (de fábrica, gestor). Cada llamada, permitida o rechazada: fecha, usuario, aplicación, acción, perfil, tipo, curso, resultado, motivo, elementos devueltos, duración, dirección IP e identificador de la petición. Filtros y descarga en CSV. Nunca contiene lo que se pidió ni lo que se devolvió.
-Para cada usuario, en sus preferencias: «My AI connections» (mis conexiones de IA), con «Connected assistants» (y, bajo cada aplicación, a qué conexión pertenece), «Changes waiting for your approval» y las últimas llamadas hechas en su nombre. El enlace aparece cuando el conector está encendido o la persona tiene alguna conexión activa.
+Para cada usuario, en sus preferencias: «My AI connections» (mis conexiones de IA), con «Changes waiting for your approval» (desde la 0.5.1, lo primero de la página si hay alguno, ordenados por el que caduca antes), «Connected assistants» (y, bajo cada aplicación, a qué conexión pertenece) y las últimas llamadas hechas en su nombre. El enlace aparece cuando el conector está encendido o la persona tiene alguna conexión activa.
 En las páginas de aprobación, «My AI connections» y «Audit report», y en la notificación de aprobación, cada acción aparece con su identificador, no con su título. La línea gris de cada acción en «Actions by profile» muestra ese identificador junto al título. Suele ser el título en minúsculas unido por guiones bajos, pero no siempre: si no coincide, buscarlo en esa línea gris.
 
 ## Tareas programadas y notificaciones
@@ -395,13 +395,26 @@ No hay permisos, tareas ni notificaciones nuevos en la 0.4.0 ni en la 0.5.0.
 ## Qué se guarda y a dónde van los datos
 - En el sitio: conexiones (usuario, aplicación, perfil, permisos, a qué conexión pertenecen, fechas), resúmenes irreversibles de los tokens (nunca el token), el registro de llamadas, los cambios en espera (sus detalles pueden incluir texto, como un mensaje, una nota o un comentario de nota, y se borran al resolverse o caducar) y las respuestas guardadas de cambios durante un día. Desde la 0.5.0, también qué secciones, actividades y métodos de matriculación creó el conector, en qué curso y para quién.
 - Si una llamada no se puede registrar en la auditoría, se rechaza y no devuelve datos.
-- El plugin declara todo esto en la API de privacidad de Moodle y permite exportarlo y borrarlo por usuario.
-- Destinos externos: el proveedor del asistente elegido por la persona (Anthropic, OpenAI o Microsoft), que recibe lo que la persona pide y lo trata según sus propias condiciones; y, solo si el sitio se registra, la pasarela, que recibe un identificador seudónimo y no el nombre, el correo ni el identificador de usuario.
+- El plugin declara todo esto en la API de privacidad de Moodle y permite exportarlo y borrarlo por usuario. Desde la 0.5.1 la exportación distingue las fechas de la conexión de las de sus credenciales. De cada conexión: cuándo se creó, último uso, fecha en que termina sola (la de «Valid until», que hasta la 0.5.0 no se exportaba) y, si se cerró, cuándo y por quién. De cada credencial que siga guardada: emisión, caducidad, último uso, cuándo se canjeó por una nueva y cuándo se canceló; una fecha que no ha ocurrido sale vacía. La caducidad de una credencial (una hora de fábrica) no es la de la conexión, y un último uso no es una cancelación. También exporta las aprobaciones de conexión que aún estén guardadas y, en cada llamada, la aplicación y la duración. Nunca exporta credenciales, códigos ni sus resúmenes.
+- Destinos externos: el proveedor del asistente elegido por la persona (Anthropic, OpenAI o Microsoft), que recibe lo que la persona pide y lo trata según sus propias condiciones; y, solo si el sitio se registra, la pasarela, que para identificar la conexión recibe un identificador seudónimo y no el nombre, el correo ni el identificador de usuario. Eso describe cómo se identifica la conexión, no lo que viaja: las respuestas que pasan por la pasarela y llegan al proveedor llevan lo que cada acción devuelva, que puede incluir el nombre de quien conecta («Get connection info» lo devuelve) y datos personales de otras personas que esa persona puede ver. La pasarela no guarda ese contenido. Desde la 0.5.1 la página de consentimiento y el registro de privacidad lo dicen así; antes el texto podía leerse como que nunca salía un nombre.
 - Con las acciones de la 0.4.0 encendidas, pueden salir hacia el asistente filas de informes personalizados y de la lista de cuentas (sin las columnas retenidas), el libro de calificaciones y su historial, notas sobre alumnos, miembros de cohortes, resúmenes de cuentas, el texto de las conversaciones privadas de quien conecta (también lo que le escribieron otras personas), extractos de sus notificaciones y, para el responsable de privacidad, las solicitudes de datos. El administrador debe recogerlo en su aviso de privacidad antes de encenderlas. Con las de construcción sale la estructura de los cursos, sin datos de alumnos ni claves.
-- El asistente recibe un identificador seudónimo de la persona, distinto para cada aplicación.
+- El asistente recibe un identificador seudónimo de la persona, distinto para cada aplicación. Seudónimo no es anonimato: las respuestas pueden nombrar a la persona.
 
 ## Qué ve cada rol
 - Administrador: las seis páginas, los eventos y la orden de emergencia de línea de comandos que revoca todas las conexiones y apaga el conector (descrita en el manual).
 - Gestor: «Audit report» de fábrica; «Connections» solo si se le da el permiso.
 - Docente, gestor o alumno con permiso de conectar: la página de consentimiento, «My AI connections», la página de aprobación y sus notificaciones.
 - Nadie ve las conexiones o llamadas de otra persona sin los permisos anteriores.
+
+## Qué cambia en la 0.5.1
+Versión de correcciones. No cambia ajustes, valores de fábrica, permisos, tareas, notificaciones, acciones ni datos guardados; un sitio que actualiza no tiene que hacer nada.
+- Exportación de datos personales: fechas de conexión y de credenciales por separado, fecha final de la conexión, aprobaciones de conexión, aplicación y duración de cada llamada (ver «Qué se guarda y a dónde van los datos»).
+- Conexiones activas: una conexión que llegó a su fecha final ya no se lista ni se cuenta, ni hace aparecer el enlace «My AI connections», aunque la limpieza de cada hora no haya pasado. Al desconectar «todas», el mensaje cuenta solo las que estaban activas.
+- Página de aprobación: tras el aviso «The situation on the site changed since you opened this page», el segundo «Approve» aprueba lo que hay en pantalla. Hasta la 0.5.0 repetía el aviso sin fin (había que salir y volver a entrar por «Review»). Bajo la descripción, las dos primeras líneas son ahora «Requested by» y «Expires».
+- Página de consentimiento: el recuadro «Where your information goes» (adónde va su información) está antes de elegir perfil y dice que las respuestas pueden incluir el nombre de la persona y datos de sus cursos; si la conexión llega por la pasarela, que peticiones y respuestas viajan por ella y que no guarda su contenido. Los enlaces que abren otra pestaña lo avisan: «(opens in a new tab)».
+- «My AI connections»: los cambios en espera, primero y por orden de caducidad.
+- «Connections»: confirmación con nombre y número de conexiones afectadas; no corta nada si el número cambió.
+- «Settings» › «Profiles»: aviso amarillo mientras el perfil de administrador esté permitido y la lista «Administrators allowed to use the administrator profile» esté vacía (cualquier administrador del sitio puede usarlo). Refleja lo guardado: cambia tras guardar.
+- «Actions by profile»: bajo cada título, cuántas acciones tiene la sección y cuántas están encendidas para algún perfil.
+- Tablas anchas («My AI connections», «Connections», «Audit report»): en pantallas estrechas se desplazan de lado dentro de su recuadro, también con el teclado.
+- La documentación del plugin dice ya el número real de acciones y que «Delete built item» sí borra (solo lo que creó el conector y nadie ha usado, con aprobación).

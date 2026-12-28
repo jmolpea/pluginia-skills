@@ -1,6 +1,6 @@
-# Configuración de Peer Review Studio 1.1.0
+# Configuración de Peer Review Studio 1.1.1
 
-Nombres tal como aparecen en pantalla (idioma español). Valores de fábrica verificados en la versión 1.1.0 (revisión del 15-12-2026). Manual público con simuladores: https://claude.ai/artifact/RzMxCe9u5hXWWZy9kPUcXq
+Nombres tal como aparecen en pantalla (idioma español). Valores de fábrica verificados en la versión 1.1.1 (revisión del 28-12-2026); no cambian respecto a 1.1.0. Manual público con simuladores: https://claude.ai/artifact/RzMxCe9u5hXWWZy9kPUcXq
 
 ## Sitio (administrador)
 Ruta: Administración del sitio › Extensiones › Módulos de actividad › Peer Review Studio.
@@ -59,7 +59,7 @@ Recomendaciones: criterios observables y distintos entre sí; descripciones que 
 - «Requiere atención»: «Sin ninguna revisión; requiere a un tutor», «No hay ningún revisor elegible», «Revisada parcialmente; sin revisores pendientes», «Pendiente de emparejamiento», «Pendiente de asignación manual».
 - «Asignar manualmente»: entre los «Revisores disponibles».
 - «Retirar revisiones abiertas y volver a emparejar»: conserva las revisiones recibidas.
-- «Nota final fijada por el docente» › «Guardar calificación»: sustituye la nota calculada; vacío la restaura.
+- «Nota final fijada por el docente» › «Guardar calificación»: sustituye la nota calculada; vacío la restaura. El alumno recibe un aviso que habla solo de esa nota y la ve al momento en la actividad y en el libro; los comentarios de los revisores siguen cerrados hasta que se publique el feedback (desde 1.1.1).
 
 ## Creación desde un asistente de IA (Pluginia Connect, desde 1.1.0)
 Sin ajuste propio en Peer Review Studio. Lo activa el administrador en Pluginia Connect (0.5.0 o posterior), encendiendo la conexión de construcción de cursos. El asistente usa los mismos ajustes del formulario con los mismos valores de fábrica y las mismas reglas, con topes propios (referencia de límites). No toca los ajustes del sitio, el modo de grupo, los ficheros ni el panel del tutor. Cada cambio se confirma o se aprueba en Moodle.

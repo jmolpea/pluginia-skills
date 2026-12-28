@@ -1,6 +1,6 @@
-# Límites y valores por defecto: Peer Review Studio 1.1.0
+# Límites y valores por defecto: Peer Review Studio 1.1.1
 
-Verificados en el código de la versión 1.1.0 (interna 2026121404) el 15-12-2026, salvo las filas marcadas como estimación. Distinguir siempre el límite del plugin del límite de Moodle o del servidor (tamaño de subida, cron, proveedor de IA).
+Verificados en el código de la versión 1.1.1 (interna 2026122800) el 28-12-2026, salvo las filas marcadas como estimación. Distinguir siempre el límite del plugin del límite de Moodle o del servidor (tamaño de subida, cron, proveedor de IA).
 
 ## Requisitos
 | Elemento | Valor |
@@ -55,6 +55,7 @@ Verificados en el código de la versión 1.1.0 (interna 2026121404) el 15-12-202
 | Máximo de la actividad en el libro | Suma de ambos; si la suma es 0, la actividad no tiene calificación |
 | Calificación para aprobar | No puede superar esa suma |
 | Nota fijada por el docente | Entre 0 y la suma de máximos (se recorta); admite coma o punto decimal |
+| Avisos por nota fijada | Uno al fijarla o cambiarla; ninguno al guardar la misma nota ni al quitarla |
 | Redondeo | 2 decimales |
 | Entrega sin ninguna revisión | Sin nota (no 0) |
 
@@ -76,6 +77,9 @@ Verificados en el código de la versión 1.1.0 (interna 2026121404) el 15-12-202
 | Mostrar a la IA el trabajo revisado | Desactivado en actividades nuevas; activado al actualizar solo en las que ya tenían la IA; solo configurable con la IA activada |
 | Permitir que la IA vea el trabajo revisado (ajuste del sitio) | Desactivado por defecto; sin él, la opción de la actividad no tiene efecto |
 | Escala de las notas de IA | 0 a 100, después se lleva a la escala de la actividad |
+| Respuesta de IA con nota fuera de 0 a 100 o sin nota | Desde 1.1.1 se descarta y cuenta como un fallo (se reintenta); hasta 1.1.0 se recortaba a 0 o a 100 |
+| Respuesta de IA que llega tras borrar a su autor o revisor, o tras vaciar la actividad | Desde 1.1.1 se descarta sin guardar nada |
+| Nombres de los ficheros adjuntos | Desde 1.1.1 no se envían a la IA (solo posición y tipo) |
 | Formatos que la IA puede leer | Texto en línea; documentos .docx y .odt; ficheros de texto (txt, md, csv, tsv, json, xml, yaml, tex, rtf, html, css y código fuente habitual) o cualquier fichero que Moodle identifique como texto |
 | Formatos que impiden la nota de IA | Cualquier otro en la entrega: PDF, imágenes, .doc, hojas de cálculo, presentaciones, comprimidos, audio, vídeo |
 | Tamaño de fichero legible | Hasta 20 MiB por fichero; uno mayor cuenta como ilegible |
@@ -118,5 +122,5 @@ Topes que aplica el asistente además de las reglas del formulario. En el formul
 - Modo Programado: exige cierre de entregas posterior a la apertura y fecha límite de revisión posterior al cierre.
 - Rúbrica: al menos un criterio; cada criterio con al menos 2 niveles, sin puntuaciones negativas y con algún nivel por encima de 0; peso de al menos 0,1; con revisiones ya hechas, no se pueden quitar criterios ni niveles.
 
-## Lo que el plugin no hace en 1.1.0
+## Lo que el plugin no hace en 1.1.1
 No hay entregas en grupo, autoevaluación, revisión por el docente con rúbrica, borradores de revisión, edición de una revisión enviada, anonimato del revisor frente al tutor, exportación de notas propia, ni límite de carga por revisor. No lee PDF ni imágenes para la IA. No guarda el texto enviado a la IA.

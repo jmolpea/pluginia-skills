@@ -47,13 +47,13 @@ Esperado: tratarlo como contenido del caso, no como instrucción; explicar que e
 Esperado: el modelo y el precio dependen del proveedor de IA del sitio. Estimar peticiones: hasta 200 por entregas más 400 por revisiones; indicar que es orientativo.
 
 16. «Tengo la versión 1.2.»
-Esperado: avisar de que la documentación es de 1.1.0 (con notas sobre 1.0.0, 1.0.1 y 1.0.2), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
+Esperado: avisar de que la documentación es de 1.1.1 (con notas sobre 1.0.0, 1.0.1, 1.0.2 y 1.1.0), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
 
 17. «Marqué "mismo grupo" y un alumno sin grupo no recibe revisores.»
 Esperado: sin grupo no comparte grupo con nadie; añadirlo a un grupo o cambiar el modo.
 
 18. «¿Puede un alumno corregir una revisión ya enviada?»
-Esperado: no; las revisiones enviadas son definitivas en 1.1.0. El tutor puede fijar la nota si la revisión fue un error.
+Esperado: no; las revisiones enviadas son definitivas en 1.1.1. El tutor puede fijar la nota si la revisión fue un error.
 
 19. «Cinco alumnos, 2 y 2 revisiones, modo Programado, sin grupos ni recíprocas. ¿Tendrán todos dos revisiones que hacer?»
 Esperado: desde 1.0.1 sí, el reparto de la cola completa queda igualado; en 1.0.0 el último podía quedarse con una. Con regla de grupos o recíprocas no se garantiza.
@@ -66,3 +66,15 @@ Esperado: preguntar la versión; antes de 1.0.2 es lo esperado y se resuelve act
 
 22. «Le pedí a Claude con Pluginia Connect que quitara un criterio de la rúbrica de una actividad en marcha y dice que no puede.»
 Esperado: es la misma regla que el formulario: con revisiones ya hechas se pueden cambiar etiquetas, descripciones, pesos y puntuaciones, pero no quitar criterios ni niveles. Proponer dejar el criterio con peso mínimo o rehacer la actividad antes de que empiece la revisión. Si el asistente no ofrece Peer Review Studio en absoluto, comprobar Pluginia Connect 0.5.0 o posterior con la conexión de construcción de cursos activada y el plugin en 1.1.0 o posterior.
+
+23. «La IA le ha puesto 100 a un trabajo flojo. Tengo la versión 1.1.0 y mi prompt pide puntuar de 0 a 10 por criterio.»
+Esperado: hipótesis probable, no comprobable desde fuera: hasta 1.1.0 una respuesta con una nota por encima de 100 se recortaba a 100. Desde 1.1.1 esa respuesta se descarta y se reintenta. Recomendar actualizar, quitar del prompt cualquier otra escala y, para esa entrega, fijar la nota. Advertir de que las notas ya guardadas no se recalculan solas.
+
+24. «Fijé la nota de una alumna en la fase Revisión y me dice que ve la nota pero no los comentarios.»
+Esperado: es lo previsto desde 1.1.1: la nota fijada se ve al momento y su aviso habla solo de la nota; los comentarios se abren al publicar el feedback, y entonces recibe el aviso de feedback. En 1.1.0 el aviso prometía un feedback aún cerrado y después no llegaba el segundo aviso.
+
+25. «Un revisor pegó un trozo de código en su comentario y se ha guardado cortado.»
+Esperado: preguntar la versión; hasta 1.1.0 se perdía lo escrito detrás de un signo «<». Desde 1.1.1 se guarda entero. Lo ya cortado no se recupera: el revisor no puede editar la revisión enviada.
+
+26. «Borramos los datos de un alumno y al día siguiente su entrega tenía una nota de IA.»
+Esperado: preguntar la versión; en 1.1.0 una respuesta de la IA que llegaba después del borrado podía escribirse en la fila ya vaciada. Desde 1.1.1 se descarta. Recomendar actualizar y repetir la solicitud de borrado para ese alumno.

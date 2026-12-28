@@ -1,6 +1,6 @@
-# Límites y valores de fábrica de Pluginia Connect: versión 0.5.0-dev
+# Límites y valores de fábrica de Pluginia Connect: versión 0.5.1-dev
 
-Verificados leyendo el código de la versión 0.5.0-dev el 14-12-2026, sobre la revisión de la 0.4.1-dev del 01-12-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0, la 0.4.1 ni la 0.5.0; la 0.5.0 añade los límites fijos de la conexión de construcción. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Verificados leyendo el código de la versión 0.5.1-dev el 28-12-2026, sobre la revisión de la 0.5.0-dev del 14-12-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0, la 0.4.1, la 0.5.0 ni la 0.5.1; la 0.5.0 añadió los límites fijos de la conexión de construcción y la 0.5.1 no cambia ningún límite ni valor de fábrica. Lo único que cambia en la 0.5.1 respecto a plazos: una conexión deja de mostrarse como activa en el momento en que se cumple su duración máxima, sin esperar a la limpieza de cada hora. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 ## Cómo interpretar los valores
 Distinguir tres clases:

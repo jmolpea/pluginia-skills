@@ -27,10 +27,16 @@ No pedir acceso administrativo ni datos personales. Para una pregunta simple no 
 Distinguir 1 de 2 con el informe: si no hay petición de ranking registrada en ese momento, no había candidatos.
 
 ### «Ahora mismo no podemos obtener recomendaciones…»
-La petición falló o la respuesta no tuvo el formato esperado dos veces. Mirar el error en el informe: clave o saldo del proveedor, modelo inexistente, tope de peticiones, tiempo de espera, entrada demasiado larga (bajar «Máximo de cursos por petición»). Si hay éxito en el registro pero error en pantalla, la respuesta era ilegible: probar otro modelo.
+La persona no tenía ningún ranking guardado y la petición falló, o la respuesta no tuvo el formato esperado y la corrección tampoco (o no se pudo enviar por el límite diario). Mirar el error en el informe: clave o saldo del proveedor, modelo inexistente, tope de peticiones, tiempo de espera, entrada demasiado larga (bajar «Máximo de cursos por petición»). Si hay éxito en el registro pero error en pantalla, la respuesta era ilegible: probar otro modelo.
+
+### «Ahora mismo no hemos podido actualizar tus recomendaciones. Estas son las anteriores»
+Desde 1.0.0-beta6. La renovación del ranking falló y la persona sigue viendo el anterior; se vuelve a intentar en su siguiente visita, dentro del límite diario. No es un error del bloque: mirar la fila fallida en el informe, como en el caso anterior.
+
+### «Valor de parámetro inválido detectado» al guardar una respuesta o un motivo
+En versiones anteriores a 1.0.0-beta6 ocurría cuando el texto tenía un «<» seguido de una letra o un número («nivel <B2», «<30»). Actualizar el plugin. Mientras tanto, escribir «menor que» o dejar un espacio tras el signo.
 
 ### Mensajes de límite
-«Has alcanzado el límite de hoy…» o «…límite diario…»: ajuste «Peticiones a la IA por usuario y día». Desde 1.0.0-beta5 el mínimo es 1; en un sitio actualizado desde una versión anterior, comprobar que no quedó guardado un 0. Recordar que cuentan fallos y reintentos y que se reinicia a la medianoche del usuario.
+«Has alcanzado el límite de hoy…» o «…límite diario…»: ajuste «Peticiones a la IA por usuario y día». Desde 1.0.0-beta5 el mínimo es 1; en un sitio actualizado desde una versión anterior, comprobar que no quedó guardado un 0. Recordar que cuentan los fallos y la corrección automática y que se reinicia a la medianoche del usuario. Sin ranking previo no se ofrece «Reintentar», solo el catálogo y «Cambiar mis intereses».
 
 ### Un curso concreto no se recomienda
 Tabla por condición: visible, no terminado, persona no matriculada, método marcado y en plazo, plazas y cohorte, categoría permitida, sin exclusión, visible para la persona. Si todas se cumplen: ¿supera el catálogo el máximo por petición? (preselección por palabras) ¿tiene pulgar abajo de esa persona? ¿la IA lo puntuó bajo? Lo último no es un fallo: mejorar nombre, descripción, etiquetas y campos del curso.
@@ -48,7 +54,7 @@ Solo con automatriculación sin clave y si Moodle admite a esa persona. Con clav
 - No deja guardar: hay un curso oculto seleccionado o falta título o cursos.
 
 ### No llegan avisos de cursos nuevos
-Cron parado; tarea desactivada; «Avisar de cursos nuevos» apagado; puntuación por debajo del umbral; la persona no ha entrado en el plazo de actividad, no aceptó condiciones o política, o no tiene ranking; aún no le ha tocado el turno (usuarios por ejecución); el curso no cuenta como nuevo; preferencias de notificación del usuario; el correo está desactivado de fábrica.
+Cron parado; tarea desactivada; «Avisar de cursos nuevos» apagado; puntuación por debajo del umbral; la persona no ha entrado en el plazo de actividad, no aceptó condiciones o política, o no tiene ranking; aún no le ha tocado el turno (usuarios por ejecución); el curso no cuenta como nuevo; la persona lo valoró con «No me sirve»; ese día había más cursos nuevos que «Máximo de cursos por petición» y le toca en una ejecución posterior (en versiones anteriores a 1.0.0-beta6 esos cursos sobrantes se quedaban sin avisar); preferencias de notificación del usuario; el correo está desactivado de fábrica.
 
 ### Coste más alto de lo esperado
 Revisar en el informe qué tipo de petición domina. Rankings: caché corta, cambios frecuentes del prompt institucional o de cursos, límite diario alto. Resúmenes: catálogo que cambia mucho. Ranking de cursos nuevos: tarea nocturna (sigue activa aunque los avisos estén apagados).
