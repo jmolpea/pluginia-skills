@@ -1,6 +1,6 @@
-# Cómo funciona el tema RSMAX: 1.5.0
+# Cómo funciona el tema RSMAX: 1.5.1
 
-Revisión estática del código de la versión 1.5.0 (interna 2026122300), hecha el 23-12-2026. Respecto a la 1.4.4: más colores configurables, aviso de contraste, modo oscuro completo en los cursos y textos que no se leían, corregidos. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
+Revisión estática del código de la versión 1.5.1 (interna 2026122600), hecha el 26-12-2026. Respecto a la 1.5.0: solo dos correcciones de contraste (texto sobre el color de marca en lo que pinta Moodle, y contorno de los botones grises en modo oscuro); ningún ajuste nuevo ni cambiado. Respecto a la 1.4.4: más colores configurables, aviso de contraste, modo oscuro completo en los cursos y textos que no se leían, corregidos. Todo lo que sigue es hecho verificado en el código salvo donde se indica «hipótesis» o «no verificado».
 
 ## Qué es
 - Un tema hijo de Boost para Moodle 5.3. Boost debe estar instalado (viene con Moodle). No se instala en versiones anteriores.
@@ -17,6 +17,9 @@ Revisión estática del código de la versión 1.5.0 (interna 2026122300), hecha
 ## Colores
 - Cuatro colores principales (marca, acento, oscuro, fondo) dibujan todo el sitio. Los demás ajustes de color vienen vacíos y se derivan de ellos.
 - El texto sobre un color (botones, índice, pie) lo pone el tema en blanco u oscuro buscando un contraste de 4,5 a 1. El color de marca usado como texto se oscurece lo necesario.
+- Desde la 1.5.1 esa misma regla llega a lo que Moodle rellena con el color de marca: la pestaña abierta en pantallas estrechas, el día de hoy del calendario, las insignias de color de marca (también las de plugins escritos para Moodle 4.5), el texto de las barras de progreso, la opción sugerida de un buscador desplegable, la marca de casillas e interruptores y cualquier panel con fondo de marca, incluidos sus enlaces. Con el cian de fábrica el blanco daba 2,8 a 1; el texto oscuro del sitio da 5,4 a 1. Con una marca profunda (las demás paletas) el texto sigue en blanco.
+- Lo que un plugin pinta con colores propios, aunque tome el color de marca como fondo y escriba encima en blanco, no lo decide el tema: se corrige en el plugin.
+- Modo oscuro, desde la 1.5.1: el contorno de los botones grises de contorno (los más usados por los plugins) va en el mismo gris claro que su texto; antes quedaba en un gris oscuro de 2 a 1 sobre la página. También se aclara el contorno del buscador del menú. El modo claro no cambia.
 - Aviso de contraste: compara los colores que el administrador ha rellenado con su fondo y, si no llegan a 4,5 a 1, lo dice en la pestaña «Colores y formas». Solo informa; no cambia el color.
 - Menú superior: el texto se pone claro u oscuro según el fondo. Con «Color de marca» y una marca clara el texto es oscuro (hasta la 1.4.4 era siempre blanco).
 - Colores escritos dentro del contenido de un curso o puestos por otro plugin no los cambia el tema, tampoco en modo oscuro.

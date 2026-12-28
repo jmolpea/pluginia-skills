@@ -1,6 +1,6 @@
-# Límites y valores de fábrica: 1.5.0
+# Límites y valores de fábrica: 1.5.1
 
-Verificados en el código de la versión 1.5.0 el 23-12-2026. «Vacío» significa que el valor se deriva de otro.
+Verificados en el código de la versión 1.5.1 el 26-12-2026 (ningún límite ni valor de fábrica cambia respecto a la 1.5.0). «Vacío» significa que el valor se deriva de otro.
 
 ## Requisitos
 | Elemento | Valor |
