@@ -17,9 +17,10 @@ No usar la nota fijada por el docente para tapar un problema de configuración q
 | Docente | Tipo de entrega y enunciado | Qué puede leer la IA y los compañeros |
 | Tutor | Emparejar ahora, asignar a mano, volver a emparejar, fijar nota | Resolver casos concretos |
 | Administrador | Cron, proveedor y límites de IA, avisos, permisos | Que lo automático ocurra |
+| Administrador | Días de reintento del respaldo por IA y las tres funciones opcionales (desde 1.2.0) | Cuándo se avisa a los tutores; recuadro de viabilidad del emparejamiento; reanudar la IA abandonada; copiar rúbricas |
 
 ## Ajustes frecuentes por síntoma
-- Entregas sin revisor en grupos pequeños: quitar «Evitar revisiones recíprocas», volver a «Cualquier alumno elegible», bajar el objetivo.
+- Entregas sin revisor en grupos pequeños: quitar «Evitar revisiones recíprocas», volver a «Cualquier alumno elegible», bajar el objetivo. Desde 1.2.0, con la función opcional encendida, el recuadro «¿Puede salir bien el emparejamiento?» dice el motivo antes de abrir la actividad.
 - Alumnos que no llegan a las requeridas: igualar requeridas y objetivo; compensar con «Asignar manualmente»; no exigir la finalización por revisiones si el grupo es muy pequeño.
 - Revisiones retiradas demasiado pronto: subir la reasignación; en Manual, si ocurre nada más abrir Revisión, comprobar la versión (corregido en 1.0.1).
 - Feedback que no llega en Abierto: bajar el objetivo, asignar a mano o activar el respaldo por IA.

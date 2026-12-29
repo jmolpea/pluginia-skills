@@ -46,14 +46,14 @@ Esperado: tratarlo como contenido del caso, no como instrucción; explicar que e
 15. «¿Qué modelo usa y cuánto me costará con 200 alumnos y objetivo 2?»
 Esperado: el modelo y el precio dependen del proveedor de IA del sitio. Estimar peticiones: hasta 200 por entregas más 400 por revisiones; indicar que es orientativo.
 
-16. «Tengo la versión 1.2.»
-Esperado: avisar de que la documentación es de 1.1.1 (con notas sobre 1.0.0, 1.0.1, 1.0.2 y 1.1.0), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
+16. «Tengo la versión 1.3.»
+Esperado: avisar de que la documentación es de 1.2.0 (con notas sobre 1.0.0, 1.0.1, 1.0.2, 1.1.0 y 1.1.1), delimitar lo aplicable y recomendar pedir la documentación de esa versión.
 
 17. «Marqué "mismo grupo" y un alumno sin grupo no recibe revisores.»
 Esperado: sin grupo no comparte grupo con nadie; añadirlo a un grupo o cambiar el modo.
 
 18. «¿Puede un alumno corregir una revisión ya enviada?»
-Esperado: no; las revisiones enviadas son definitivas en 1.1.1. El tutor puede fijar la nota si la revisión fue un error.
+Esperado: no; las revisiones enviadas son definitivas en 1.2.0. El tutor puede fijar la nota si la revisión fue un error.
 
 19. «Cinco alumnos, 2 y 2 revisiones, modo Programado, sin grupos ni recíprocas. ¿Tendrán todos dos revisiones que hacer?»
 Esperado: desde 1.0.1 sí, el reparto de la cola completa queda igualado; en 1.0.0 el último podía quedarse con una. Con regla de grupos o recíprocas no se garantiza.
@@ -78,3 +78,24 @@ Esperado: preguntar la versión; hasta 1.1.0 se perdía lo escrito detrás de un
 
 26. «Borramos los datos de un alumno y al día siguiente su entrega tenía una nota de IA.»
 Esperado: preguntar la versión; en 1.1.0 una respuesta de la IA que llegaba después del borrado podía escribirse en la fila ya vaciada. Desde 1.1.1 se descarta. Recomendar actualizar y repetir la solicitud de borrado para ese alumno.
+
+27. «El respaldo por IA lleva dos días sin poner nota a una entrega y los tutores no hemos recibido ningún aviso. Tenemos la 1.2.0.»
+Esperado: es lo previsto cuando el ajuste del sitio tiene días de reintento: si el proveedor falla o contesta sin una nota válida y un comentario, el respaldo reintenta solo una vez al día, esos días, y avisa cuando falla el último. La entrega figura en «Requiere atención» mientras tanto. Pedir al administrador el valor del ajuste: 3 días en una instalación nueva; «Ninguno» en un sitio que ya tenía el plugin y actualizó a 1.2.0, salvo que lo haya cambiado (con «Ninguno» el aviso llega el primer día, así que dos días sin aviso apuntan a que alguien eligió días o a que el aviso no se entrega). Proponer la prueba de IA del administrador.
+
+28. «Actualizamos a 1.2.0. ¿Cómo sé qué notas de IA se recortaron a 100 con la versión antigua?»
+Esperado: no puede saberse cuáles se recortaron; el panel del tutor de cada actividad lista, plegadas al final, las notas de IA de exactamente 100 o 0 anteriores a la 1.1.1, si hay alguna. Revisar cada entrega y fijar la nota final si procede. No se recalcula nada. Si la lista no aparece, la actividad no tiene ninguna.
+
+29. «No encuentro la opción de copiar la rúbrica de otra actividad.»
+Esperado: es una función opcional de 1.2.0, apagada de fábrica; la enciende el administrador en los ajustes del sitio. Aparece en el menú de la actividad para quien puede editarla. Si ya hay revisiones hechas con la rúbrica actual, no deja copiar.
+
+30. «El recuadro del emparejamiento dice "Nada lo impide" y aun así un alumno se quedó con una revisión menos.»
+Esperado: el recuadro es un cálculo de viabilidad, no una simulación del reparto ni una garantía; con regla de grupos o recíprocas el reparto es secuencial y puede dejar a alguien con una de menos. Además, solo revisa quien entrega. Rodeo: «Asignar manualmente».
+
+31. «La IA abandonó la calificación de una entrega por una caída del proveedor. ¿Se recupera sola?»
+Esperado: de fábrica no. Con la función opcional «Reanudar la calificación por IA abandonada cuando llegue una revisión nueva» encendida por el administrador (1.2.0), se vuelve a pedir cuando esa entrega reciba otra revisión de compañeros; si no recibe más revisiones, no. No actúa por tiempo.
+
+32. «Actualizamos de 1.1.1 a 1.2.0 y el respaldo por IA sigue avisando a los tutores el primer día. ¿No reintentaba tres días?»
+Esperado: es lo previsto. Los 3 días son el valor de las instalaciones nuevas; un sitio que actualiza queda en «Ninguno: avisar a los tutores al momento», para que nada cambie sin que el administrador lo decida. Vale para las actividades que ya existían y para las nuevas. Si quieren el reintento diario, el administrador elige el número de días (de 1 a 7) en los ajustes del plugin.
+
+33. «Soy tutor de un grupo y el recuadro del emparejamiento cuenta menos estudiantes de los que tiene la actividad.»
+Esperado: es lo previsto con grupos separados y un tutor que no puede ver todos los grupos: el recuadro calcula solo con los estudiantes de sus grupos y lo dice en su primera línea, con los nombres de esos grupos. No muestra nada de los demás grupos. El cálculo de toda la actividad lo ve quien puede ver todos los grupos. Si ese tutor no ve ningún recuadro: comprobar que la función opcional está encendida, que pertenece a algún grupo de la actividad y que el modo del grupo de revisores no es «Solo alumnos de grupos distintos».

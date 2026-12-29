@@ -56,8 +56,8 @@ Mismo origen que el feedback no publicado, o suma de máximos igual a 0.
 2. Autor o revisor sin aceptar la política de IA: «La revisión con IA está en espera…».
 3. Entrega con un fichero no legible, vacía de texto o demasiado larga.
 4. La entrega aún no ha recibido ninguna revisión: la IA actúa tras la primera.
-5. Fallo o límite del proveedor, o respuestas sin una nota válida de 0 a 100 (desde 1.1.1 cuentan como fallo): reintentos en curso o abandonados; pedir al administrador la prueba de IA y las tareas en segundo plano, y revisar que el prompt no pida otra escala.
-6. Respaldo: solo actúa con cero revisiones y tras el escalado.
+5. Fallo o límite del proveedor, o respuestas sin una nota válida de 0 a 100 (desde 1.1.1 cuentan como fallo) o sin comentario (desde 1.2.0): reintentos en curso o abandonados; una calificación abandonada solo se retoma con una revisión posterior si el administrador encendió la función opcional de reanudación (desde 1.2.0); pedir al administrador la prueba de IA y las tareas en segundo plano, y revisar que el prompt no pida otra escala.
+6. Respaldo: solo actúa con cero revisiones y tras el escalado. Desde 1.2.0, si el proveedor falla, reintenta solo una vez al día antes de avisar a los tutores, los días del ajuste del sitio (3 en una instalación nueva; ninguno en un sitio que actualizó desde una versión anterior, salvo que el administrador lo haya cambiado): pedir ese valor. Con días fijados, una entrega sin nota y sin aviso durante esos días es lo previsto; con «Ninguno», el aviso llega al abandonar el primer día. Si un docente fijó la nota, el respaldo ya no actúa.
 
 ### El asistente de IA no puede crear o cambiar la actividad (Pluginia Connect)
 1. Pluginia Connect anterior a 0.5.0, o la conexión de construcción de cursos apagada por el administrador: el asistente no ve herramientas para crear actividades.

@@ -1,6 +1,6 @@
-# Límites y valores por defecto: Peer Review Studio 1.1.1
+# Límites y valores por defecto: Peer Review Studio 1.2.0
 
-Verificados en el código de la versión 1.1.1 (interna 2026122800) el 28-12-2026, salvo las filas marcadas como estimación. Distinguir siempre el límite del plugin del límite de Moodle o del servidor (tamaño de subida, cron, proveedor de IA).
+Verificados en el código de la versión 1.2.0 (interna 2026122901) el 29-12-2026, salvo las filas marcadas como estimación. Distinguir siempre el límite del plugin del límite de Moodle o del servidor (tamaño de subida, cron, proveedor de IA).
 
 ## Requisitos
 | Elemento | Valor |
@@ -67,6 +67,8 @@ Verificados en el código de la versión 1.1.1 (interna 2026122800) el 28-12-202
 | Nombres en un aviso de escalado | Hasta 10, después puntos suspensivos |
 | Búsqueda | Por nombre; por correo solo si el sitio muestra el correo como dato de identidad |
 | Participantes sin entrega | No aparecen |
+| Lista «Notas de IA de 100 o 0 anteriores a la versión 1.1.1» (desde 1.2.0) | Hasta 100 filas, con el recuento del resto; solo notas de IA de exactamente 100 o 0 anteriores al momento en que el sitio alcanzó la 1.1.1; no aparece si no hay ninguna |
+| Recuadro «¿Puede salir bien el emparejamiento?» (función opcional, desde 1.2.0) | Apagado de fábrica; cuenta a los matriculados activos que pueden entregar y revisar; es un cálculo, no un reparto; con grupos separados, el tutor que no puede ver todos los grupos ve solo el cálculo de sus grupos (con una nota que lo dice; los demás grupos no se cuentan ni se nombran) y no ve el recuadro si no está en ningún grupo o si los revisores se toman de grupos distintos |
 
 ## Revisión por IA
 | Elemento | Límite o valor |
@@ -78,6 +80,7 @@ Verificados en el código de la versión 1.1.1 (interna 2026122800) el 28-12-202
 | Permitir que la IA vea el trabajo revisado (ajuste del sitio) | Desactivado por defecto; sin él, la opción de la actividad no tiene efecto |
 | Escala de las notas de IA | 0 a 100, después se lleva a la escala de la actividad |
 | Respuesta de IA con nota fuera de 0 a 100 o sin nota | Desde 1.1.1 se descarta y cuenta como un fallo (se reintenta); hasta 1.1.0 se recortaba a 0 o a 100 |
+| Respuesta de IA con nota válida y sin comentario | Desde 1.2.0 se descarta y cuenta como un fallo (se reintenta, con el mismo tope de reintentos); hasta 1.1.1 se guardaba con el comentario vacío |
 | Respuesta de IA que llega tras borrar a su autor o revisor, o tras vaciar la actividad | Desde 1.1.1 se descarta sin guardar nada |
 | Nombres de los ficheros adjuntos | Desde 1.1.1 no se envían a la IA (solo posición y tipo) |
 | Formatos que la IA puede leer | Texto en línea; documentos .docx y .odt; ficheros de texto (txt, md, csv, tsv, json, xml, yaml, tex, rtf, html, css y código fuente habitual) o cualquier fichero que Moodle identifique como texto |
@@ -91,9 +94,21 @@ Verificados en el código de la versión 1.1.1 (interna 2026122800) el 28-12-202
 | A nombre de quién cuenta cada petición | Del autor (entrega) o del revisor (revisión); aplican los límites por usuario y de sitio de Moodle |
 | Reintentos ante fallo del proveedor (estimación) | Reintentos automáticos de Moodle con esperas crecientes; el plugin abandona cuando la espera entre dos intentos llega a unos 30 minutos (en torno a una hora en total) |
 | Reintentos ante límite de peticiones (estimación) | Igual, pero abandona cuando la espera alcanza unas 4 horas (varias horas en total) |
-| Tras abandonar | La evaluación de IA no se vuelve a intentar sola; la nota queda sin esa parte |
+| Tras abandonar | La evaluación de IA no se vuelve a intentar sola; la nota queda sin esa parte. Desde 1.2.0, con la función opcional «Reanudar la calificación por IA abandonada cuando llegue una revisión nueva» (apagada de fábrica), la nota de la entrega se vuelve a pedir con cada revisión posterior; la valoración de una revisión no se reanuda |
+| Reintento diario del respaldo (desde 1.2.0) | 3 días en una instalación nueva; 0 («Ninguno») en un sitio que ya tenía el plugin y actualiza, hasta que el administrador lo cambie; de 0 a 7; uno por día, cada uno con sus reintentos cortos; el aviso a tutores llega tras fallar el último. Con 0, aviso al abandonar el primer día |
+| Lo que el reintento diario no cubre | Autor sin política de IA aceptada o trabajo ilegible: aviso inmediato a los tutores, sin reintento. Respaldo que deja de estar disponible con intentos pendientes (primer día o reintentos diarios): un único aviso a los tutores en el siguiente intento, sin más reintentos. Nota fijada por un docente: el respaldo se detiene sin avisar a nadie |
 | Página de prueba del administrador | Una petición mínima; admite hasta 5 minutos de espera |
 | Modelo, temperatura, tokens, coste | No los fija el plugin: dependen del proveedor de IA del sitio |
+
+## Copiar la rúbrica de otra actividad (función opcional, desde 1.2.0)
+| Elemento | Límite o valor |
+|---|---|
+| Activada por defecto | No (ajuste del sitio) |
+| Quién puede | Quien puede gestionar actividades en la actividad de destino y en la de origen |
+| Actividades de origen ofrecidas | Hasta 200; primero las del mismo curso, después las de los cursos en que la persona está matriculada, después el resto del sitio (se examinan como mucho 1000 actividades); nunca la propia |
+| Qué copia | La rúbrica entera: criterios, descripciones, pesos, niveles y puntuaciones. Nada más |
+| Cuándo se rechaza | Si ya hay revisiones hechas con la rúbrica de la actividad de destino; si llega una mientras se sustituye, la copia se deshace |
+| Relación posterior | Ninguna: es una copia; los cambios en una no llegan a la otra |
 
 ## Creación desde un asistente de IA (Pluginia Connect)
 Topes que aplica el asistente además de las reglas del formulario. En el formulario no hay máximo para estos campos; en el asistente sí.
@@ -122,5 +137,5 @@ Topes que aplica el asistente además de las reglas del formulario. En el formul
 - Modo Programado: exige cierre de entregas posterior a la apertura y fecha límite de revisión posterior al cierre.
 - Rúbrica: al menos un criterio; cada criterio con al menos 2 niveles, sin puntuaciones negativas y con algún nivel por encima de 0; peso de al menos 0,1; con revisiones ya hechas, no se pueden quitar criterios ni niveles.
 
-## Lo que el plugin no hace en 1.1.1
-No hay entregas en grupo, autoevaluación, revisión por el docente con rúbrica, borradores de revisión, edición de una revisión enviada, anonimato del revisor frente al tutor, exportación de notas propia, ni límite de carga por revisor. No lee PDF ni imágenes para la IA. No guarda el texto enviado a la IA.
+## Lo que el plugin no hace en 1.2.0
+No hay entregas en grupo, autoevaluación, revisión por el docente con rúbrica, borradores de revisión, edición de una revisión enviada, anonimato del revisor frente al tutor, exportación de notas propia, ni límite de carga por revisor. No lee PDF ni imágenes para la IA. No guarda el texto enviado a la IA. No recalcula las notas de IA antiguas (solo lista las de 100 o 0 anteriores a 1.1.1). No simula el reparto real antes de abrir la actividad (la función opcional hace un cálculo de viabilidad). No reanuda una evaluación de IA abandonada por tiempo, solo al llegar una revisión nueva y con la función opcional encendida.
