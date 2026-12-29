@@ -1,10 +1,10 @@
 # Protocolo de diagnóstico de Pluginia Connect
 
-Los mensajes entre comillas son los textos exactos de la versión 0.5.1-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
+Los mensajes entre comillas son los textos exactos de la versión 0.6.0-dev, en inglés, como salen en pantalla o como los recibe el asistente (que suele repetirlos o parafrasearlos). Pedir siempre el texto literal.
 
 ## Ficha mínima
 Pedir solo lo que haga falta para la consulta. No pedir tokens, códigos, claves ni acceso de administrador.
-- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.5.1-dev es alfa).
+- Versión de Moodle y de Pluginia Connect. ¿Sitio de pruebas o de producción? (la 0.6.0-dev es alfa).
 - Modo de conexión que se intenta: directo o pasarela (la pasarela está en servicio desde el 24-11-2026; la única conexión real comprobada por ella es la de ChatGPT con la conexión estándar, el 30-11-2026).
 - Asistente (Claude, ChatGPT, Copilot Cowork u otro) y si es de escritorio, web o de línea de comandos.
 - Conexión: estándar, ampliada, completa o de construcción (lo dice «My AI connections» bajo el nombre de la aplicación, y la página de consentimiento en negrita).
@@ -94,7 +94,7 @@ Otros casos:
 - La página no llega a mostrarse y el asistente recibe un error → la petición del asistente no era válida (por ejemplo, pedía acceso para otra dirección). Recoger el texto que muestre el asistente y escalar.
 
 ## Árbol: conecta pero no ve acciones, o faltan algunas
-0. La acción es de otra conexión → las acciones de la estándar, la ampliada y la de construcción no existen en las otras dos (en la completa están todas, aunque por la pasarela todavía sin las de construcción); al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.5.1.md y conectar el asistente a esa dirección (un conector por dirección si se quieren varias). Una conexión ampliada o de construcción sin ninguna acción encendida para su perfil no ofrece nada.
+0. La acción es de otra conexión → las acciones de la estándar, la ampliada y la de construcción no existen en las otras dos (en la completa están todas, aunque por la pasarela todavía sin las de construcción); al llamarla, «This action does not exist.». Comprobar a cuál pertenece en references/funcionamiento-0.6.0.md y conectar el asistente a esa dirección (un conector por dirección si se quieren varias). Una conexión ampliada o de construcción sin ninguna acción encendida para su perfil no ofrece nada.
 1. El modo con el que se creó la conexión se apagó después → la lista llega vacía.
 2. El perfil elegido es más bajo que el que necesita la acción → desconectar y conectar con el perfil adecuado, si los roles lo permiten.
 3. La acción está apagada para ese perfil en «Actions by profile».
@@ -165,7 +165,7 @@ No recomendar ampliar roles sin más: primero identificar la capa (fila de «Aud
 
 ## Árbol: construir un curso con la conexión de construcción
 Nueva en la 0.5.0 y sin uso todavía con un asistente real: ante un fallo que no esté descrito aquí, escalar con el mensaje literal. Recordar que hoy solo se conecta en modo directo.
-1. El asistente no tiene ninguna acción de construcción → las 14 vienen apagadas; encenderlas en «Actions by profile». La persona tiene que estar conectada a la dirección de construcción o a la completa (en la estándar y en la ampliada, «This action does not exist.»), con «Course building» marcada y, para cambiar, «Read and changes». Si la conexión es anterior al encendido, desconectar y volver a conectar. Por la pasarela no llegan todavía, tampoco por la completa.
+1. El asistente no tiene ninguna acción de construcción → las 15 vienen apagadas; encenderlas en «Actions by profile». La persona tiene que estar conectada a la dirección de construcción o a la completa (en la estándar y en la ampliada, «This action does not exist.»), con «Course building» marcada y, para cambiar, «Read and changes». Si la conexión es anterior al encendido, desconectar y volver a conectar. Por la pasarela no llegan todavía, tampoco por la completa.
 2. «This course is not available through the connector.» al trabajar en un curso oculto o en el curso nuevo de un plan → «Include hidden courses» apagado (de fábrica). Si está encendido, revisar categorías permitidas o excluidas y cursos excluidos.
 3. «Creating a new course needs a connection with the manager profile; plan an existing course with 'course_id' instead.» → la conexión es de docente. Un gestor de esa categoría conecta con el perfil de gestor y con permiso para crear cursos allí; o el docente trabaja sobre un curso existente.
 4. Errores con una ruta (por ejemplo, una sección, una actividad y un campo) al validar o aplicar → es lo previsto: el asistente corrige el plan y lo valida otra vez. Como mucho se devuelven 50 errores de una vez.
@@ -173,7 +173,7 @@ Nueva en la 0.5.0 y sin uso todavía con un asistente real: ante un fallo que no
 6. Un plan grande falla sin explicación y no aparece en «Audit report», mientras los pequeños funcionan → el servidor web, un proxy o un cortafuegos rechazan peticiones grandes antes de llegar a Moodle. Probable mientras no se compruebe el límite del servidor (nginx: client_max_body_size; Apache: LimitRequestBody; PHP: post_max_size; lo que haya delante). Lo revisa quien administra el servidor. «Diagnostics» no lo detecta.
 7. «The request body is larger than 4 MB.» o «The request body is larger than 256 KB.» → el conector rechazó la petición por tamaño: 4 MB solo para acciones de construcción en la conexión de construcción o en la completa; 256 KB para todo lo demás.
 8. «… images may only be shown from an https address; files cannot be uploaded.» → el texto lleva una imagen que no viene de una dirección https, o un archivo incrustado. El conector no sube archivos.
-9. Falta un tipo de actividad en «List activity types» → módulo desactivado o no instalado; plugin de Pluginia anterior a la versión mínima (ver references/limites-0.5.1.md); Subsección en Moodle 4.5; Forumia sin una cuenta que pueda actuar como asistente del foro. Mirar «Actions of Pluginia plugins» en «Diagnostics»: si rechazó un tipo o un complemento, dice el plugin, el nombre y el motivo. Archivo, Carpeta, SCORM, H5P y paquete IMS no existen en esta conexión.
+9. Falta un tipo de actividad en «List activity types» → módulo desactivado o no instalado; plugin de Pluginia anterior a la versión mínima (ver references/limites-0.6.0.md); Subsección en Moodle 4.5; Forumia sin una cuenta que pueda actuar como asistente del foro. Mirar «Actions of Pluginia plugins» en «Diagnostics»: si rechazó un tipo o un complemento, dice el plugin, el nombre y el motivo. Archivo, Carpeta, SCORM, H5P y paquete IMS no existen en esta conexión.
 10. «Activities of the type '…' cannot be changed through this connection on this site.» → el tipo no está en la lista del sitio. Se cambia en el sitio.
 11. «The quiz already has attempts by students, so questions cannot be added to it.» → deliberado.
 12. «Students have already completed this activity, so its completion settings are locked. They can only be changed on the site.» → igual que en Moodle.
@@ -196,7 +196,7 @@ Lo mismo vale para «An AI assistant was connected to my account».
 
 ## Árbol: la conexión caduca o se corta
 1. Se cumplió «Valid until» → duración máxima («Connection lifetime», 180 días de fábrica). Volver a conectar. Desde la 0.5.1 la conexión desaparece de «My AI connections» y de «Connections» en ese momento; hasta la 0.5.0 podía seguir en la lista hasta una hora, sin funcionar.
-2. Más de 30 días sin uso («Connection idle time») → se corta antes de «Valid until», que no refleja este plazo.
+2. Más de 30 días sin uso («Connection idle time») → se corta antes de «Valid until», que no refleja este plazo. Desde la 0.6.0 la conexión desaparece de «My AI connections» y de «Connections» en ese momento y la limpieza de cada hora la cierra; hasta la 0.5.1 seguía en la lista hasta «Valid until», sin funcionar. Tras actualizar a la 0.6.0, la primera limpieza cierra de una vez todas las que estaban así: una lista de «Connections» que se acorta de golpe es lo esperado.
 3. Se cambió la contraseña de la persona («Revoke connections when the password changes»).
 4. Cuenta suspendida, borrada o sin acceso; pérdida del permiso de conectar; cohorte excluida.
 5. Un administrador la desconectó en «Connections», o se usó la orden de emergencia.
@@ -205,6 +205,7 @@ Lo mismo vale para «An AI assistant was connected to my account».
 8. Se corta cada hora o cada pocos minutos → el asistente no renueva la credencial de acceso («Access token lifetime»), o el reloj del servidor está mal. Mensaje: «The access token is invalid, expired or revoked.» Probable; revisar «Server clock».
 9. Se retiró el sitio de la pasarela (solo conexiones de pasarela).
 10. La dirección del sitio cambió → en «My AI connections» la conexión aparece como «Unrecognised connection: its address matches no endpoint of this site» y ya no funciona. Desconectar y conectar de nuevo.
+11. La persona esperaba un aviso antes del fin y no llegó → solo existe desde la 0.6.0 y con «Warn before a connection ends» encendido (apagado de fábrica); sale unos siete días antes, una vez por conexión y fecha, nunca para conexiones de una semana o menos ni para una conexión antigua que la persona ya sustituyó al volver a conectar; por falta de uso solo tras una semana entera sin uso; y necesita el cron, la tarea «Warn before connections end» activa (fila «Scheduled tasks of the connector» de «Diagnostics»), el conector encendido y que la persona no haya desactivado la notificación «A connection of mine with an AI assistant is about to end».
 Una conexión revocada desaparece de las listas de activas; su causa queda en los eventos de Moodle. Para saber cuándo empezó y cuándo terminaba una conexión de una persona concreta, la exportación de datos de privacidad de la 0.5.1 da por separado las fechas de la conexión (creación, último uso, fecha final, cierre y quién la cerró) y las de cada credencial guardada (emisión, caducidad, último uso, canje y cancelación). No confundir la caducidad de una credencial, que es de una hora, con la de la conexión.
 
 ## Árbol: el asistente no ve un curso, una entrega o un dato que la persona sí ve
@@ -248,7 +249,16 @@ Con la clave vacía no deben salir los mensajes de licencia; si salen, comprobar
 ## Cierre
 Clasificar cada causa como confirmada, probable o no comprobable. Proponer el ajuste según references/ajustes-y-pruebas.md. Si hay que escalar, redactar la solicitud al mantenedor con pasos reproducibles, el mensaje literal, el «Request ID» y sin datos personales.
 
-## Acciones nuevas de la 0.3.0, la 0.4.0 o la 0.5.0 que no aparecen
+## Árbol: fechas de un curso copiado («Check course dates», 0.6.0)
+1. El asistente no tiene la acción → viene apagada: encenderla en «Actions by profile» para el perfil. La persona tiene que estar en la conexión de construcción o en la completa (modo directo) y haber marcado «Course building».
+2. Rechazo por permiso → hace falta poder editar el curso o gestionar sus actividades; el curso tiene que estar en el alcance del sitio (los ocultos, solo con «Include hidden courses»).
+3. No lista una fecha que está vieja → mirar si es de un tipo que el piloto no cubre: fechas de apertura, excepciones por usuario o grupo, matrículas individuales, calificador, calendario, o un tipo de actividad fuera de tarea, cuestionario, consulta, encuesta, foro, taller y lección. La respuesta dice qué tipos dejó sin mirar y cuántas restricciones no leyó enteras. Si la fecha es posterior a hoy y al inicio del curso, no es «vieja» para la acción.
+4. No aparecen los métodos de matriculación → la persona no puede revisar las matrículas del curso.
+5. Lista fechas que están bien → en un curso en marcha lista todo lo anterior a hoy, también lo cerrado a propósito. No distingue lo heredado de la copia.
+6. Lista una fecha sin decir con qué acción se cambia → esa conexión no puede usar la acción ahora (apagada para el perfil, conexión de solo lectura o «Read-only mode») o es una fecha que el conector no cambia (fecha límite de una lección, tipos que no edita).
+7. «No ha cambiado nada» → es lo previsto: solo informa. Los cambios se piden con las acciones de cambio, que tienen que estar encendidas y llevan su confirmación o su aprobación (ver el árbol «El cambio no se aplica o queda pendiente»).
+
+## Acciones nuevas de la 0.3.0, la 0.4.0, la 0.5.0 o la 0.6.0 que no aparecen
 1. ¿Están encendidas en «Actions by profile» para el perfil de la conexión? Vienen apagadas, también tras actualizar. ¿Son de la conexión a la que está conectado el asistente (estándar, ampliada, de construcción o la completa)?
 2. ¿La persona marcó el área en «Additional areas» al conectar? (En la estándar: «Course reports», «Forums» o «Pluginia plugins»; en la ampliada: «Course reports», «My notifications», «Privacy», «Groups», «Completion», «Course calendar», «Notes about students», «Administration of accounts», «My private conversations» o «Badges»; en la de construcción: «Course building».) Un área concedida en una conexión no cuenta en las otras. Si la conexión es anterior o no la marcó, al llamarlas sale «This connection does not include the access this action needs. Reconnect to grant it.»: desconectar y volver a conectar marcándola.
 3. Informes con periodo: «'from' must be an ISO 8601 date-time with a time zone…» o «The period may cover at most N days on this site. Ask for a shorter period.» El asistente tiene que pedir un periodo de 31 días como máximo (o el de «Days per log query»); en «List my calendar events», 62 días.

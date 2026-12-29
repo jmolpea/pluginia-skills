@@ -2,7 +2,7 @@
 
 ## Regla de intervención
 Buscar primero la solución en lo que el cliente puede cambiar. Cambiar una sola cosa cada vez y anotar el resultado real.
-La versión 0.5.1-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
+La versión 0.6.0-dev es alfa: todas las pruebas se hacen en un sitio de pruebas con datos inventados, nunca con alumnos reales.
 No ampliar roles, encender perfiles ni activar acciones de cambio para «hacer desaparecer» un rechazo sin saber antes qué capa lo produjo (columna «Reason» de «Audit report»).
 Avisar de que lo que el asistente lee sale del sitio hacia el proveedor del asistente, que lo trata con sus propias condiciones, y de que cada prueba cuenta en los límites de la conexión.
 Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
@@ -32,8 +32,8 @@ Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
 | Usuario | Preferencias de notificación | Recibir o no los avisos de conexión y de aprobación |
 | Sitio | Mensajería y salidas de notificación de Moodle | Que funcionen el envío de mensajes y las notificaciones |
 
-## Lo que ningún ajuste cambia en la versión 0.5.1-dev
-- El catálogo es cerrado: 68 acciones en la conexión estándar (más las de los plugins de Pluginia), 68 en la ampliada y 14 en la de construcción, 71 como máximo por conexión salvo la completa. No se pueden añadir acciones, mover una de conexión, ni hacer que el asistente actúe sobre otros plugins o sobre el contenido de los archivos. Las preguntas de un cuestionario solo se pueden añadir, con la conexión de construcción; nunca leer, cambiar ni quitar.
+## Lo que ningún ajuste cambia en la versión 0.6.0-dev
+- El catálogo es cerrado: 68 acciones en la conexión estándar (más las de los plugins de Pluginia), 68 en la ampliada y 15 en la de construcción, 71 como máximo por conexión salvo la completa. No se pueden añadir acciones, mover una de conexión, ni hacer que el asistente actúe sobre otros plugins o sobre el contenido de los archivos. Las preguntas de un cuestionario solo se pueden añadir, con la conexión de construcción; nunca leer, cambiar ni quitar.
 - No se pueden borrar cursos, usuarios, matrículas, calificaciones ni datos de alumnos desde el asistente, ni dar de baja una matrícula (solo suspenderla o reactivarla), ni retirar un aviso o un mensaje ya enviados. «Delete built item» solo borra lo que creó el conector y nadie ha usado.
 - La conexión de construcción no sube archivos, no crea Archivo, Carpeta, SCORM, H5P ni paquetes IMS, no da roles distintos de estudiante con los métodos de matriculación, no añade preguntas a un cuestionario ya intentado y aplica cada plan todo o nada. Sus topes (60 secciones, 400 actividades, 1.000 preguntas, 200.000 caracteres por texto, 2 MB de contenido, 4 MB por petición) son fijos.
 - Todo se ejecuta y se registra como la persona conectada; ninguna acción actúa en nombre de otro usuario ni asigna roles.
@@ -50,6 +50,10 @@ Tras cualquier cambio en el servidor web, volver a ejecutar «Diagnostics».
 - Los cursos nuevos («Create course» o un plan de curso) nacen ocultos; las fechas de una tarea se mueven, no se quitan; las tareas con rúbrica o guía de evaluación no se califican desde el asistente.
 - Para cambiar el perfil o el nivel de acceso de una conexión hay que desconectar y volver a conectar.
 - No hay pantalla con el consumo de límites en curso; se deduce del informe de auditoría.
+- «Leave the person's name out of the connection details» (0.6.0) solo vacía el nombre en la respuesta de «Get connection info»: el nombre de la persona puede seguir saliendo en otras respuestas de las que forma parte (una lista de participantes, un mensaje de foro). No hace anónima la conexión.
+- «Check course dates» (0.6.0, piloto) solo informa: no cambia ninguna fecha, no mira fechas de apertura, excepciones por usuario o grupo, matrículas individuales, el calificador ni el calendario, y de los tipos de actividad solo conoce las fechas de tarea, cuestionario, consulta, encuesta, foro, taller y lección. No distingue una fecha heredada de una copia de una que se cerró a propósito. Solo nombra la acción que cambia una fecha si esa conexión puede usarla en ese momento.
+- «Warn before a connection ends» (0.6.0) avisa unos siete días antes y una vez por conexión y fecha de fin; el plazo de siete días y el tope de 200 avisos por pasada no son ajustables. Por falta de uso solo avisa tras una semana entera sin uso (con un «Connection idle time» de menos de dos semanas, con menos margen; con una semana o menos, nunca), y no avisa de una conexión que la persona ya sustituyó al volver a conectar. No alarga ninguna conexión.
+- Una conexión sin uso durante más que «Connection idle time» no se puede recuperar: hay que conectar de nuevo. Desde la 0.6.0 además deja de aparecer como activa y se cierra sola.
 Explicarlo con claridad y, si es un requisito del cliente, prepararlo como petición de mejora al mantenedor.
 
 ## Entorno de prueba recomendado
@@ -103,7 +107,7 @@ Estados permitidos: diseñado; pendiente de ejecutar; ejecutado en Moodle; no re
 | Una conexión, un usuario o una aplicación | «Connections» › «Disconnect», «All of this user» o «All of this application» |
 | Una acción | «Actions by profile» › apagar su casilla |
 | La conexión ampliada | Apagar todas sus acciones en «Actions by profile» (sin ninguna encendida no ofrece nada) |
-| La construcción de cursos | Apagar sus 14 acciones en «Actions by profile»; los planes ya pendientes se rechazan o se dejan caducar en la página de aprobación |
+| La construcción de cursos | Apagar sus 15 acciones en «Actions by profile»; los planes ya pendientes se rechazan o se dejan caducar en la página de aprobación |
 | Todos los cambios | «Read-only mode» |
 | Un asistente que trabaja sin supervisión | «Assistants» › «Read only» o «Blocked» |
 | La pasarela | Apagar «Allow the Pluginia Connect gateway» o retirar el sitio |

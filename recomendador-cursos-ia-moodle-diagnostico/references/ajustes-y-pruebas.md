@@ -33,6 +33,8 @@ Avisar del coste: cada ranking, resumen, descripción o imagen es una petición 
 | ¿Actúa el campo de exclusión? | Marcar la casilla en un curso recomendado y recargar. | Desaparece sin nueva petición. |
 | ¿Funciona la caché? | Recargar la página dos veces sin cambiar nada. | Mismo resultado y ninguna fila nueva de ranking. |
 | ¿Funciona el límite diario? | Ponerlo en 1 en un sitio de pruebas y cambiar respuestas dos veces. | La segunda vez, ranking anterior con aviso de límite. |
+| ¿Actúa la lista sin IA? | En un sitio de pruebas: activarla, poner el límite diario en 1 y, con un usuario nuevo, agotar el límite antes de tener una lista (por ejemplo, con un fallo del proveedor) o probar con el proveedor fallando. | Cursos con el aviso de que no los ha elegido la IA; ninguna fila nueva en el informe por esa lista. |
+| ¿Avisa la comprobación de rutas? | Activarla, poner clave de matriculación a un curso de una ruta y abrir «Gestionar rutas de aprendizaje». | Bajo la ruta, el curso con el motivo de la clave. La ruta sigue publicada. |
 | ¿Cambia el tono? | Escribir un prompt institucional muy marcado y pedir ranking nuevo. | Motivos con ese tono; la lista de cursos sigue saliendo solo del catálogo. |
 | ¿Se ocultan los pulgares abajo? | Valorar «No me sirve» y recargar. | El elemento desaparece; vuelve tras el plazo configurado. |
 | ¿Se generan resúmenes? | Ejecutar la tarea de resúmenes y mirar el informe. | Filas «Resumen de curso»; si se detiene pronto, tope del proveedor. |
@@ -55,6 +57,8 @@ Una respuesta de la IA en una prueba no demuestra qué respondió en un caso pas
 - Cambiar los límites fijos (1.000 caracteres por respuesta, 6 preguntas, 3 avisos por ejecución, etc.).
 - Elegir un proveedor o modelo distinto solo para este bloque: usa el de Moodle.
 - Un límite diario «sin límite»: el mínimo es 1 (se puede poner un valor alto).
+- Conservar más de 30 días el texto de error del proveedor, o hacer que el botón de borrado conserve el registro de peticiones anteriores.
+- Que la lista sin IA entienda sinónimos o incluya rutas, o que la comprobación de rutas bloquee la publicación o compruebe a cada persona.
 - Detener el gasto de la tarea nocturna con el interruptor de avisos (hay que desactivar la tarea o bajar usuarios por ejecución).
 
 ## Solicitud final al mantenedor

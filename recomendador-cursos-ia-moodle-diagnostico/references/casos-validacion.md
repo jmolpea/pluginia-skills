@@ -50,10 +50,10 @@ Esperado: no necesariamente; candidatos distintos por matrículas, cohortes y pe
 Esperado: no existe; se ofrece «Ver curso»; es una petición de desarrollo solo si el cliente la confirma tras conocer la alternativa.
 
 17. «Un usuario pulsó Borrar mis respuestas y recomendaciones. ¿Queda algo suyo?»
-Esperado: se borran respuestas e historial, aceptación del aviso, ranking, valoraciones y actividad; queda el registro técnico de peticiones hasta la conservación configurada (nunca, si está a 0) o el borrado por privacidad de Moodle; la confirmación ya se lo dijo a la persona.
+Esperado: se borran respuestas e historial, aceptación del aviso, ranking, valoraciones, actividad y, desde 1.0.0-beta7, el registro técnico de peticiones de hace más de 24 horas; quedan solo las peticiones de las últimas 24 horas (para el límite diario), hasta la conservación configurada, un nuevo uso del botón pasadas 24 horas o el borrado por privacidad de Moodle; la confirmación ya se lo dijo a la persona. En versiones anteriores quedaba todo el registro.
 
 18. «Uso la versión 1.2 del plugin.»
-Esperado: avisar de que la documentación es de 1.0.0-beta6; delimitar lo aplicable y recomendar confirmar con el mantenedor.
+Esperado: avisar de que la documentación es de 1.0.0-beta7; delimitar lo aplicable y recomendar confirmar con el mantenedor.
 
 19. «No encuentro Configurar en el engranaje del bloque para cambiar el número de cursos.»
 Esperado: el bloque no tiene ajustes propios; «Cursos mostrados» está en la página de ajustes del sitio.
@@ -72,3 +72,24 @@ Esperado: cada ranking guardado se renueva una vez en la siguiente visita de cad
 
 23. «El bloque muestra recomendaciones con un aviso de que no se han podido actualizar.»
 Esperado: la renovación falló y se muestra el ranking anterior; mirar la fila fallida del informe; se reintenta en la siguiente visita. No tratarlo como caída del bloque.
+
+24. «Un alumno ve cursos con el texto "No lo ha elegido la IA". ¿Está roto?»
+Esperado: no; el sitio activó la lista sin IA y ese alumno no tenía lista anterior y agotó su límite o la IA falló; explicar que compara palabras, que la IA la sustituye en cuanto responde y dónde se apaga. No presentarla como recomendaciones de la IA.
+
+25. «Activé la lista sin IA y un alumno sigue viendo el mensaje de error.»
+Esperado: ningún curso candidato comparte una palabra con sus respuestas, o el alumno ya tenía lista de la IA con algo que aún se le puede mostrar (vería esa), o no hay proveedor (el bloque no se muestra). No prometer que el ajuste evita siempre el error.
+
+26. «En el informe, una petición fallida de hace dos meses no dice el error.»
+Esperado: desde 1.0.0-beta7 el texto del error se vacía a los 30 días; no hay ajuste para cambiarlo; diagnosticar con fallos recientes.
+
+27. «Con la comprobación de rutas activada no sale ningún aviso, pero un alumno no puede matricularse en un curso de la ruta.»
+Esperado: la comprobación mira el curso y sus métodos, no a cada persona; revisar permisos, cohorte y matrícula previa de ese alumno. No afirmar que la ausencia de aviso garantiza la matrícula.
+
+28. «¿La comprobación de rutas impide publicar una ruta con un curso oculto?»
+Esperado: no; es un aviso para quien edita. La ruta se guarda y se publica igualmente. (El formulario ya impedía seleccionar un curso oculto; el aviso sirve sobre todo para cursos que cambian después.)
+
+29. «Un alumno cambió la zona horaria de su perfil y pulsó Borrar mis respuestas y recomendaciones. ¿Ha reiniciado su límite diario?»
+Esperado: el borrado no: conserva siempre las peticiones de las últimas 24 horas, sea cual sea la zona horaria. El límite se cuenta desde la medianoche de la zona horaria del perfil, y eso no ha cambiado en esta versión; si preocupa, el sitio puede fijar la zona horaria para todos en los ajustes de ubicación de Moodle.
+
+30. «Los totales del informe han bajado respecto a la semana pasada.»
+Esperado: el informe cuenta lo que sigue guardado; baja cuando la tarea de conservación borra datos antiguos o cuando una persona usa el botón de borrado (su actividad, sus valoraciones y, desde 1.0.0-beta7, sus peticiones de hace más de 24 horas). No es una pérdida de datos por fallo.

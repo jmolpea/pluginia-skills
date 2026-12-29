@@ -13,6 +13,7 @@ Proveedor de IA de Moodle con «Generar texto» activado. Opcional, «Generar im
 | Proveedores de IA | Informativo | Indica si hay generación de texto y de imagen disponibles. | Primer sitio que mirar si el bloque no se ve. |
 | Duración de la caché del ranking | 1 día | Tiempo de reutilización del ranking. | Subir con catálogos estables para gastar menos. |
 | Peticiones a la IA por usuario y día | 5 | Tope de rankings nuevos por persona; incluye fallos y la corrección automática, que nunca lo supera. | Entre 3 y 5. Mínimo 1. |
+| Lista sin IA cuando la IA no esté disponible | No | Desde 1.0.0-beta7. A quien no tiene recomendaciones anteriores y no puede recibirlas de la IA (límite diario o fallo), le muestra cursos que comparten palabras con sus respuestas, con el aviso de que no los ha elegido la IA. Sin peticiones a la IA. | Activar si se prefiere una lista sencilla a un mensaje de error. Compara palabras, no significados; no incluye rutas; no sustituye al proveedor. |
 | Máximo de cursos por petición | 120 | Candidatos enviados; el resto se descarta por coincidencia de palabras. | Bajar para ahorrar; mejor acotar con categorías. |
 | Resúmenes de curso por ejecución | 50 | Resúmenes por ejecución horaria. | Dejar. El freno real es el tope del proveedor. |
 
@@ -28,7 +29,7 @@ Seis filas con «Texto de la pregunta», «Texto de ayuda (opcional)», «Activa
 Si se cambia lo que se envía y el sitio tiene un «Aviso de privacidad» propio, ajustarlo para que diga lo mismo. La lista que ve la persona en «Ver qué datos se usan» se actualiza sola.
 
 ## Privacidad
-«Pedir consentimiento» (sí), «Aviso de privacidad» (vacío = texto de fábrica traducido, que desde 1.0.0-beta6 explica qué quita el filtro automático y que no puede reconocerlo todo), «Conservación de datos (días)» (365; mínimo efectivo 30; 0 = no se borra nada automáticamente, tampoco el registro de peticiones a la IA). La política de uso de la IA de Moodle se exige siempre, con independencia de estos ajustes.
+«Pedir consentimiento» (sí), «Aviso de privacidad» (vacío = texto de fábrica traducido, que desde 1.0.0-beta6 explica qué quita el filtro automático y que no puede reconocerlo todo), «Conservación de datos (días)» (365; mínimo efectivo 30; 0 = no se borra nada automáticamente, tampoco el registro de peticiones a la IA). Sin ajuste y siempre activo desde 1.0.0-beta7: el texto de error del proveedor se vacía del registro a los 30 días, y el botón de borrado de la persona elimina también su registro de peticiones de hace más de 24 horas. La política de uso de la IA de Moodle se exige siempre, con independencia de estos ajustes.
 
 ## Catálogo
 | Ajuste | De fábrica | Qué hace | Recomendación |
@@ -44,7 +45,7 @@ Los campos numéricos se validan al guardar (rangos en la referencia de límites
 «Cursos mostrados» 4, «Cursos en el ranking» 24, «Días ocultos tras un pulgar abajo» 90. Mantener el ranking igual o mayor que lo mostrado. Bloque en columna estrecha: mostrar 2 o 3.
 
 ## Rutas de aprendizaje
-«Recomendar rutas de aprendizaje» (sí), «Rutas mostradas» (2), «Rutas en el ranking» (6) y «Estilo de imagen (corporativo)» (vacío = estilo plano, limpio y de colores suaves). El estilo solo actúa con proveedor de imagen. Las rutas se crean en «Gestionar rutas de aprendizaje».
+«Recomendar rutas de aprendizaje» (sí), «Rutas mostradas» (2), «Rutas en el ranking» (6), «Comprobar los cursos de una ruta» (no; desde 1.0.0-beta7) y «Estilo de imagen (corporativo)» (vacío = estilo plano, limpio y de colores suaves). El estilo solo actúa con proveedor de imagen. «Comprobar los cursos de una ruta» muestra a quien gestiona las rutas los cursos en los que la gente no podrá matricularse desde cada ruta; avisa, no bloquea, y no comprueba a cada persona. Recomendación: activarlo si las rutas las mantiene alguien distinto de quien configura los cursos. Las rutas se crean en «Gestionar rutas de aprendizaje».
 
 ## Notificaciones
 «Avisar de cursos nuevos» (sí), «Umbral de relevancia para notificaciones» (70; solo decide qué cursos nuevos se avisan, no lo que muestra el bloque), «Actividad del usuario (días)» (90), «Usuarios por ejecución» (200). Para reducir el gasto nocturno, bajar usuarios por ejecución o días de actividad; apagar los avisos no detiene las peticiones de la tarea. Para detenerlas, desactivar la tarea programada.
@@ -67,4 +68,5 @@ Los campos numéricos se validan al guardar (rangos en la referencia de límites
 | Gasto mínimo | Caché 7 días; 2 o 3 peticiones por día; 60 cursos por petición; 12 cursos en el ranking; 50 usuarios por ejecución; modelo pequeño. |
 | Catálogo grande | Filtro por categoría; campo de exclusión; revisar nombres, etiquetas y descripciones de los cursos; subir el tope por usuario del proveedor para los resúmenes. |
 | Máxima privacidad | Sin campos de perfil; consentimiento activo; aviso propio; conservación de 90 a 180 días. |
+| Que nadie vea un error si la IA cae | Activar «Lista sin IA cuando la IA no esté disponible», explicando a la gente que esa lista solo compara palabras. |
 | Catálogo de pago | Marcar el método de pago; explicar que la matrícula se completa en la página del curso. |

@@ -1,6 +1,6 @@
-# Límites y valores por defecto: 1.0.0-beta6
+# Límites y valores por defecto: 1.0.0-beta7
 
-Valores leídos en el código de 1.0.0-beta6 el 28-12-2026. «Fijo» significa que no hay ajuste para cambiarlo.
+Valores leídos en el código de 1.0.0-beta7 el 29-12-2026. «Fijo» significa que no hay ajuste para cambiarlo.
 
 ## Ajustes numéricos y su rango
 Desde 1.0.0-beta5 la página de ajustes valida estos campos: un valor fuera de rango no se guarda y se muestra el mínimo (o el rango) admitido. Un valor fuera de rango guardado con una versión anterior sigue activo hasta que se guarde la página.
@@ -18,7 +18,13 @@ Desde 1.0.0-beta5 la página de ajustes valida estos campos: un valor fuera de r
 | Días ocultos tras un pulgar abajo | 90 | 0 o más; 0 no oculta nada. |
 | Actividad del usuario (días) | 90 | 1 o más. |
 | Usuarios por ejecución | 200 | 1 o más. |
-| Conservación de datos (días) | 365 | 0 o más; 0 conserva siempre (tampoco se borra el registro de peticiones, y así se le dice a la persona); mínimo efectivo de 30. |
+| Conservación de datos (días) | 365 | 0 o más; 0 conserva siempre (el registro de peticiones de una persona solo se borra entonces si ella usa el botón de borrado, salvo las de las últimas 24 horas, o con una solicitud de eliminación de datos); mínimo efectivo de 30. |
+
+## Ajustes de sí o no añadidos en 1.0.0-beta7
+| Ajuste (nombre en pantalla) | De fábrica | Notas |
+|---|---|---|
+| Lista sin IA cuando la IA no esté disponible | No | También queda en «no» al actualizar un sitio que ya tenía el plugin. |
+| Comprobar los cursos de una ruta | No | También queda en «no» al actualizar. |
 
 ## Límites fijos
 | Elemento | Límite |
@@ -47,11 +53,17 @@ Desde 1.0.0-beta5 la página de ajustes valida estos campos: un valor fuera de r
 | Clic en una tarjeta | El registro del clic retrasa la navegación 0,7 segundos como máximo. |
 | Dictado por voz | Depende del navegador (Chrome, Edge, Safari); sin soporte, el botón no aparece. |
 | Ubicación del bloque | Portada del sitio y Área personal; una instancia por página. |
+| Texto de error del proveedor en el registro de peticiones | Se vacía a los 30 días de la petición. Fijo; no depende de «Conservación de datos (días)». |
+| Registro de peticiones que borra el botón de borrado | Lo de hace más de 24 horas. Las últimas 24 horas se conservan siempre, sea cual sea la zona horaria del perfil. Fijo. |
+| Lista sin IA: palabras | 3 letras o más; al menos 1 palabra compartida para que un curso entre; hasta 5 palabras mostradas por curso. |
+| Lista sin IA: tamaño | Hasta «Cursos en el ranking» (24 de fábrica); sin rutas; sin puntuación. |
+| Lista sin IA: idiomas con palabras comunes descartadas | Español, inglés y portugués. |
+| Comprobación de rutas | Un motivo por curso; sin límite de cursos ni de rutas. |
 
 ## Qué cuenta para el límite diario
-Cuentan las peticiones de ranking lanzadas por la persona desde su medianoche, también las fallidas y la corrección automática. Desde 1.0.0-beta6 la corrección no se envía si con ella se superaría el límite: el número de peticiones del día nunca pasa del valor configurado. No cuentan la tarea nocturna, los resúmenes ni las acciones de IA de las rutas. «Borrar mis respuestas y recomendaciones» no reinicia el contador.
-Al alcanzarlo: con ranking previo se muestra ese ranking con aviso; sin ranking previo, mensaje de límite con enlace al catálogo, sin botón «Reintentar», hasta el día siguiente.
-Al actualizar a 1.0.0-beta6 cada persona gasta una petición en su siguiente visita, porque su ranking guardado se renueva una vez.
+Cuentan las peticiones de ranking lanzadas por la persona desde su medianoche, también las fallidas y la corrección automática. Desde 1.0.0-beta6 la corrección no se envía si con ella se superaría el límite: el número de peticiones del día nunca pasa del valor configurado. No cuentan la tarea nocturna, los resúmenes ni las acciones de IA de las rutas. «Borrar mis respuestas y recomendaciones» no reinicia el contador: conserva las peticiones de las últimas 24 horas. La lista sin IA no hace peticiones y no cuenta.
+Al alcanzarlo: con ranking previo se muestra ese ranking con aviso; sin ranking previo, mensaje de límite con enlace al catálogo, sin botón «Reintentar», hasta el día siguiente (o la lista sin IA, si el sitio la ha activado y algún curso comparte una palabra con las respuestas).
+Al actualizar a 1.0.0-beta6 cada persona gasta una petición en su siguiente visita, porque su ranking guardado se renueva una vez. Actualizar de 1.0.0-beta6 a 1.0.0-beta7 no gasta ninguna.
 
 ## Límites que no son del plugin
 El proveedor de IA de Moodle tiene sus propios topes por usuario y globales, su modelo, su longitud máxima de entrada y sus precios. Los resúmenes se piden en nombre del administrador principal, así que su ritmo real lo marca el tope por usuario del proveedor (el README del plugin cita 10 por usuario y hora como valor habitual del proveedor de OpenAI de Moodle; comprobarlo en el sitio).

@@ -1,6 +1,6 @@
-# Límites y valores de fábrica de Pluginia Connect: versión 0.5.1-dev
+# Límites y valores de fábrica de Pluginia Connect: versión 0.6.0-dev
 
-Verificados leyendo el código de la versión 0.5.1-dev el 28-12-2026, sobre la revisión de la 0.5.0-dev del 14-12-2026. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0, la 0.4.1, la 0.5.0 ni la 0.5.1; la 0.5.0 añadió los límites fijos de la conexión de construcción y la 0.5.1 no cambia ningún límite ni valor de fábrica. Lo único que cambia en la 0.5.1 respecto a plazos: una conexión deja de mostrarse como activa en el momento en que se cumple su duración máxima, sin esperar a la limpieza de cada hora. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Verificados leyendo el código de la versión 0.6.0-dev el 29-12-2026, sobre la revisión de la 0.5.1-dev del 28-12-2026. La 0.6.0 añade dos ajustes apagados de fábrica y los valores fijos del aviso de fin de conexión, de la fila de tareas de «Diagnostics» y de «Check course dates»; no cambia ningún límite ni valor de fábrica anterior. Los ajustes de «Settings» y sus intervalos no cambian en la 0.4.0, la 0.4.1, la 0.5.0 ni la 0.5.1; la 0.5.0 añadió los límites fijos de la conexión de construcción y la 0.5.1 no cambia ningún límite ni valor de fábrica. Lo único que cambia en la 0.5.1 respecto a plazos: una conexión deja de mostrarse como activa en el momento en que se cumple su duración máxima, sin esperar a la limpieza de cada hora. Los nombres entre comillas son los de la pantalla (en inglés). Manual: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 ## Cómo interpretar los valores
 Distinguir tres clases:
@@ -27,17 +27,19 @@ Los contadores van por ventanas de reloj (el minuto, la hora o el día en curso 
 | La casilla «Student» de las tres acciones de lectura de foros (nueva en la 0.4.0) | Apagada |
 | Las 68 acciones de la conexión ampliada (41 que leen y 27 que cambian algo) | Apagadas para todos los perfiles |
 | Las 11 acciones que cambian algo anteriores a la 0.4.0 | Apagadas para todos los perfiles |
-| Las 14 acciones de la conexión de construcción (4 que leen y 10 que cambian algo; nuevas en la 0.5.0) | Apagadas para todos los perfiles, también al actualizar |
+| Las 15 acciones de la conexión de construcción (5 que leen y 10 que cambian algo; 14 nuevas en la 0.5.0 y «Check course dates» en la 0.6.0) | Apagadas para todos los perfiles, también al actualizar |
 | Las acciones de los plugins de Pluginia | Apagadas para todos los perfiles |
-| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación en una conexión activa del mismo tipo (estándar, ampliada, completa o de construcción) y, por la pasarela, al mismo asistente |
+| Casillas de «Additional areas» al conectar | Sin marcar, salvo las que la persona ya concedió a esa aplicación en una conexión activa del mismo tipo (estándar, ampliada, completa o de construcción) y, por la pasarela, al mismo asistente. Sin conexión activa (0.6.0): las de la última conexión que terminó, solo si la cerró el propio sitio y hace menos de 30 días |
 | Nivel de acceso propuesto al conectar | «Read only» |
 | «Permissions an assistant asks for when it connects» | «Everything switched on in this site (recommended)» |
 | «Include hidden courses» | Apagado |
 | «Who may receive email addresses of other users» | «Teacher profile and above» |
+| «Leave the person's name out of the connection details» (0.6.0) | Apagado, también al actualizar: el nombre se envía como hasta ahora |
 | «Allow return addresses on the own computer» | Apagado |
 | «Allow assistants to register on their own» | Encendido |
 | «Accept assistants identified by a metadata document» | Encendido |
 | «Revoke connections when the password changes» | Encendido |
+| «Warn before a connection ends» (0.6.0) | Apagado, también al actualizar: no se avisa a nadie |
 | «Keep network addresses» | Encendido |
 | «Microsoft 365 Copilot Cowork» | «Read, and changes approved on this site» |
 
@@ -53,6 +55,11 @@ Los tres primeros ajustes se escriben en segundos.
 | Conexiones revocadas guardadas como constancia | Fijo | 30 días | — |
 | Aplicaciones registradas que nadie usa | Fijo | Se eliminan a los 30 días | — |
 | Recuerdo de los perfiles disponibles de una persona | Fijo | 10 minutos como máximo; se recalcula en el acto al cambiar roles, permisos de un rol, cohortes o ajustes | — |
+| Conexión sin uso durante más que «Connection idle time» (0.6.0) | Fijo | Deja de aparecer como activa en ese momento; la limpieza la cierra en su siguiente pasada (cada hora) | — |
+| Aviso antes de que una conexión termine (0.6.0; solo con «Warn before a connection ends» encendido) | Fijo | 7 días antes del fin, por fecha final o por falta de uso (del que llega antes); una vez por conexión y fecha de fin; un solo intento. Por falta de uso, solo tras 7 días enteros sin uso. Nunca de una conexión sustituida por otra más nueva de la misma persona, aplicación, tipo de conexión y asistente | — |
+| Espera antes de cerrar una conexión que se quedó sin credenciales (0.6.0) | Fijo | 1 minuto | — |
+| Avisos de fin de conexión por pasada de la tarea | Fijo | 200; el resto, en la pasada siguiente (cada hora) | — |
+| Conexiones de las que no se avisa | Fijo | Las que duran 7 días o menos (por «Connection lifetime» o «Connection idle time» de 7 días o menos), las de cuentas suspendidas o borradas y todas mientras el conector esté apagado | — |
 El asistente renueva la credencial de acceso por su cuenta; la persona no nota nada. Ninguna credencial dura más allá de la duración máxima de la conexión.
 Los valores nuevos se aplican a las conexiones y renovaciones posteriores al cambio.
 
@@ -99,7 +106,7 @@ Valores fijos:
 | Comentario de una calificación | 4.000 caracteres |
 | Nombre completo y nombre corto de un curso nuevo | 254 y 100 caracteres |
 | Tamaño de una petición al conector | 256 KB; 4 MB solo para acciones de construcción en la conexión de construcción y en la completa |
-| Acciones por conexión | 71 como máximo en la estándar (68 más las de los plugins de Pluginia, hoy 3), en la ampliada (68) y en la de construcción (14). La completa (desde la 0.4.1) es la excepción: las de las tres, 150 en Moodle 5.3 y 149 en 4.5, más las de los plugins de Pluginia (hasta 153) |
+| Acciones por conexión | 71 como máximo en la estándar (68 más las de los plugins de Pluginia, hoy 3), en la ampliada (68) y en la de construcción (15; 14 hasta la 0.5.1). La completa (desde la 0.4.1) es la excepción: las de las tres, 151 en Moodle 5.3 y 150 en 4.5, más las de los plugins de Pluginia (hasta 154) |
 | «List my calendar events» | Periodo de 62 días como máximo (fijo, no depende de «Days per log query») |
 | «List my quiz attempts» | Los 50 intentos más recientes |
 | «Get gradebook matrix» | 10 alumnos por página si el asistente no pide otro número (50 como máximo) |
@@ -182,6 +189,10 @@ Mensajes: «Too many requests from this address. Try again in a minute.»; «Too
 | Llamadas del sitio a la pasarela | 5 segundos para conectar, 30 en total |
 | «Remove expired codes, tokens and pending changes» | Cada hora |
 | «Remove old records of calls» | Una vez al día |
+| «Warn before connections end» (0.6.0) | Cada hora; no hace nada con el ajuste apagado |
+| «Scheduled tasks of the connector» en «Diagnostics» (0.6.0) | Aviso si una tarea del conector está desactivada, falló en su última ejecución o lleva sin ejecutarse más de 3 horas (las de cada hora) o más de 2 días y 1 hora (la diaria). A una tarea que nunca se ha ejecutado se le da ese mismo margen desde la instalación o la última actualización del plugin; mientras tanto la fila sigue en «OK» y la nombra («These have not run yet, which is normal for a while after the plugin is installed or updated») |
+| «Check course dates» (0.6.0): desplazamiento que se puede pedir | Entre 3660 días hacia atrás y 3660 hacia delante |
+| «Check course dates»: fechas por página | 50 como máximo; primero las que cierran algo |
 
 ## Pasarela (en servicio, gratuita por ahora)
 Según la documentación del proyecto, no verificable en el plugin: 120 llamadas por minuto y 10 conexiones por persona y sitio; la undécima conexión cierra la más antigua. Ofrece tres conexiones: la estándar (https://connect.pluginia.es/mcp), la ampliada (https://connect.pluginia.es/mcp/extended) y la completa (https://connect.pluginia.es/mcp/full, desde el 01-12-2026). La de construcción (https://connect.pluginia.es/mcp/build) todavía no está en servicio. En la versión de la pasarela preparada para ella, cada petición admite 256 KB como máximo, menos que los 4 MB del modo directo: un plan grande no pasaría por la pasarela.

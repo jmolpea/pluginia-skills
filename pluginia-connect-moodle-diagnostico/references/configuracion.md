@@ -1,6 +1,6 @@
-# Configuración de Pluginia Connect (versión 0.5.1-dev)
+# Configuración de Pluginia Connect (versión 0.6.0-dev)
 
-Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 28-12-2026. Ni la 0.4.0, ni la 0.4.1, ni la 0.5.0 ni la 0.5.1 añaden, cambian o retiran ningún ajuste de «Settings», permiso, tarea ni notificación. La 0.5.1 añade solo avisos en pantalla: en «Settings» › «Profiles», un aviso amarillo mientras el perfil de administrador esté permitido y la lista de administradores autorizados esté vacía (cualquier administrador del sitio puede usarlo; cambia tras guardar), y en «Actions by profile», bajo cada título, cuántas acciones hay y cuántas están encendidas para algún perfil. En las versiones anteriores, lo nuevo son las conexiones ampliada, completa y de construcción, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
+Nombres tal como aparecen en Moodle. El plugin solo trae la interfaz en inglés; la traducción entre paréntesis es orientativa y no aparece en pantalla. Revisado el 29-12-2026. La 0.6.0 añade dos ajustes de «Settings», los dos apagados de fábrica al instalar y al actualizar («Leave the person's name out of the connection details» en «Scope» y «Warn before a connection ends» en «Sign-in and tokens»), una tarea programada, una notificación, una acción de lectura apagada («Check course dates»), el botón «See what changes before saving» y la fila «Scheduled tasks of the connector» de «Diagnostics»; no cambia ni retira ningún ajuste ni permiso existente. Ni la 0.4.0, ni la 0.4.1, ni la 0.5.0 ni la 0.5.1 añadieron, cambiaron o retiraron ningún ajuste de «Settings», permiso, tarea ni notificación. La 0.5.1 añade solo avisos en pantalla: en «Settings» › «Profiles», un aviso amarillo mientras el perfil de administrador esté permitido y la lista de administradores autorizados esté vacía (cualquier administrador del sitio puede usarlo; cambia tras guardar), y en «Actions by profile», bajo cada título, cuántas acciones hay y cuántas están encendidas para algún perfil. En las versiones anteriores, lo nuevo son las conexiones ampliada, completa y de construcción, las acciones nuevas de «Actions by profile» y las áreas de la página de consentimiento. Manual de configuración: https://claude.ai/artifact/XSFJRPaBcavfAJyFBo7K2Y
 
 Dónde: Administración del sitio › Extensiones › Extensiones locales › Pluginia Connect. Seis páginas: «Settings», «Actions by profile», «Gateway registration», «Diagnostics», «Connections» y «Audit report». Las cuatro primeras, solo administradores. La página «Settings» empieza con el enlace «Configuration manual» («Open the configuration manual of Pluginia Connect (opens in a new tab)»), que lleva al manual.
 
@@ -35,6 +35,7 @@ Orden recomendado en un sitio de pruebas: 1) «Diagnostics» sin errores; 2) per
 | «Include hidden courses» | Apagado | Apagado, los cursos ocultos no se devuelven nunca, ni a quien puede verlos en el sitio. Apagado, o con categorías o cursos limitados, los informes personalizados solo se leen o crean sobre usuarios. | Encender si los docentes preparan cursos ocultos y quieren usar el asistente en ellos, y siempre que se use la conexión de construcción: el curso nuevo de un plan nace oculto y, con este ajuste apagado, queda fuera del alcance («This course is not available through the connector.»). |
 | «Custom profile fields that may be returned» | Vacío (ninguno) | Nombres cortos de campos personalizados de perfil que se pueden devolver. En los informes, las columnas de los demás campos se retienen y no se pueden pedir al crear uno. | Dejar vacío salvo necesidad clara. |
 | «Who may receive email addresses of other users» | «Teacher profile and above» | Perfil más bajo que puede recibir correos de otros: «Nobody», «Teacher profile and above», «Manager profile and above», «Administrator profile only». Además la persona necesita el permiso del sitio para ver campos de identidad. Vale también para las columnas de correo de los informes. | «Nobody» si no hace falta. |
+| «Leave the person's name out of the connection details» (no enviar el nombre de la persona en los datos de la conexión; 0.6.0) | Apagado | Encendido, «Get connection info» devuelve vacío el nombre completo de quien conectó, hacia el asistente y por la pasarela. Apagado, lo devuelve, como hasta la 0.5.1. Solo afecta a esa respuesta: el nombre puede seguir saliendo en otras de las que forma parte (participantes, foros, conversaciones). La página de consentimiento dice cuál de los dos casos se aplica. | Encender si se quiere reducir los datos identificativos que salen sin que nadie los pida. No presentarlo como anonimato. |
 
 ## «Settings» › «Sign-in and tokens» (inicio de sesión y credenciales)
 Se aplican a las conexiones directas.
@@ -50,9 +51,10 @@ Se aplican a las conexiones directas.
 | «Connection idle time» | 2592000 | Segundos sin uso tras los que hay que volver a conectar (30 días de fábrica). | Bajar en entornos sensibles. |
 | «Connection lifetime» | 15552000 | Segundos tras los que hay que autorizar de nuevo (180 días de fábrica). | Bajar a 30 o 90 días si la política lo pide. |
 | «Revoke connections when the password changes» | Encendido | Termina todas las conexiones de un usuario cuando cambia su contraseña. | Mantener. |
+| «Warn before a connection ends» (avisar antes de que una conexión termine; 0.6.0) | Apagado | Encendido, la persona recibe una notificación de Moodle unos siete días antes de que su conexión termine, por fecha final o por falta de uso; dice cuál, la fecha y qué hacer. Una vez por conexión y fecha de fin. Lo envía una tarea de cada hora (necesita cron), como mucho 200 avisos por pasada. No avisa de conexiones que duran una semana o menos, ni a cuentas suspendidas o borradas, ni con el conector apagado, ni de una conexión que la persona ya sustituyó al volver a conectar el mismo asistente. Si los dos finales caen en esos siete días, avisa del que llega antes. Por falta de uso solo avisa tras una semana entera sin uso: con un «Connection idle time» de menos de dos semanas el aviso llega con menos margen, y con una semana o menos no se envía. | Encender si el profesorado depende del asistente. Comprobar antes que el sitio entrega notificaciones. |
 
 ## «Settings» › «Limits», «Retention» y «Assistants»
-Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.5.1.md. Cada conexión (estándar, ampliada, completa o de construcción) lleva sus propios contadores.
+Los límites se pueden bajar y no subir; valores e intervalos en references/limites-0.6.0.md. Cada conexión (estándar, ampliada, completa o de construcción) lleva sus propios contadores.
 | Ajuste | De fábrica | Qué hace |
 |---|---|---|
 | «Read calls per minute» / «Read calls per day» | 60 / 2000 | Lecturas por conexión. |
@@ -71,8 +73,8 @@ Los límites se pueden bajar y no subir; valores e intervalos en references/limi
 Validaciones visibles: «Enter a whole number between … and ….» en los números; «This entry is not valid: …» en las listas.
 
 ## «Actions by profile» (acciones por perfil)
-Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios; mensaje «Changes saved: N.». La página lista juntas las acciones de la conexión estándar, las de la ampliada y las de construcción, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.5.1.md o en el manual.
-- «Actions that read» (acciones que leen): 101 (56 de la estándar, 41 de la ampliada y 4 de construcción). Solo las 22 de la primera versión vienen encendidas; todas las demás, apagadas al instalar y al actualizar.
+Una fila por acción con una casilla por cada perfil que puede usarla; botón de guardar cambios («Save changes»); mensaje «Changes saved: N.». Desde la 0.6.0, un segundo botón, «See what changes before saving» (ver qué cambia antes de guardar): no guarda nada y abre una comparación entre lo marcado y lo guardado, en tres grupos («Actions switched on», «Actions switched off» y «Extra step changed»), con los perfiles afectados; desde ahí, «Save these changes» guarda exactamente eso y «Go back and keep editing» vuelve al formulario con los cambios sin guardar. Si otra persona guardó entretanto, la comparación se rehace y no se guarda nada; si no hay diferencias, lo dice. La página lista juntas las acciones de la conexión estándar, las de la ampliada y las de construcción, sin decir a cuál pertenece cada una: consultarlo en references/funcionamiento-0.6.0.md o en el manual.
+- «Actions that read» (acciones que leen): 102 (56 de la estándar, 41 de la ampliada y 5 de construcción; 101 y 4 hasta la 0.5.1). Solo las 22 de la primera versión vienen encendidas; todas las demás, apagadas al instalar y al actualizar.
 - «Actions that change something» (acciones que cambian algo): 49 (12 de la estándar, 27 de la ampliada y 10 de construcción), apagadas de fábrica y tras cada actualización que añada alguna. Encender una a una y por perfil.
 - Una acción que necesita una parte de Moodle que el sitio no tiene no aparece (hoy, «Get AI usage report» en Moodle 4.5).
 - Las acciones de los plugins de Pluginia instalados (hoy, 3 de Pluginia Analytics 1.2.0) aparecen en la misma página, apagadas.
@@ -89,11 +91,11 @@ Recomendación: donde un error salga caro (calificaciones, matrículas), elegir 
 No tiene ajustes propios: se configura con lo que ya existe.
 | Qué | Dónde | Recomendación |
 |---|---|---|
-| Encender sus acciones | «Actions by profile»: las 14 de construcción, perfil mínimo docente | Empezar por las cuatro de lectura y «Apply course plan»; añadir los retoques si hacen falta. «Delete built item» solo si se quiere poder deshacer lo creado por el conector |
+| Encender sus acciones | «Actions by profile»: las 15 de construcción, perfil mínimo docente | Empezar por las cuatro de lectura de la 0.5.0 y «Apply course plan»; «Check course dates» (0.6.0) si se copian cursos de una edición a otra; añadir los retoques si hacen falta. «Delete built item» solo si se quiere poder deshacer lo creado por el conector |
 | Paso adicional de los retoques | «Extra step before …» de «Update course settings», «Create section», «Update section», «Create activity», «Update activity» y «Add quiz questions» | De fábrica, confirmación en dos pasos (que el asistente puede dar solo). «Approval on this site» si se quiere revisar cada retoque |
 | Cursos ocultos | «Settings» › «Scope» › «Include hidden courses» | Encenderlo |
 | Quién crea cursos nuevos | Perfil «Manager» en la conexión, y el permiso de Moodle de crear cursos en la categoría | Los docentes trabajan en cursos existentes |
-| Servidor web | Fuera de Moodle: nginx, Apache, PHP y lo que haya delante | Peticiones de hasta 4 MB (ver references/limites-0.5.1.md) |
+| Servidor web | Fuera de Moodle: nginx, Apache, PHP y lo que haya delante | Peticiones de hasta 4 MB (ver references/limites-0.6.0.md) |
 | Qué recibe cada conexión | Página de consentimiento, área «Course building» | La persona la marca al conectar, con «Read and changes» para poder cambiar |
 
 ## «Diagnostics» (diagnóstico)
@@ -108,6 +110,7 @@ Tabla con «Check», «Status» («OK», «Optional», «Warning», «Error») y
 | «Metadata at the domain root» | «Optional»: la raíz del dominio no sirve los metadatos | Solo si un asistente no logra conectar en modo directo: regla de reescritura del manual. No hace falta para la pasarela |
 | «Rate limit store» | Aviso: contadores en un almacén local a un servidor | Con un solo servidor web está bien; con varios, asignar la caché de límites del plugin a un almacén compartido |
 | «Cron» | Error: «Cron has never run on this site.» o «Cron last started … ago.» | Cron cada minuto |
+| «Scheduled tasks of the connector» (tareas programadas del conector; 0.6.0) | Aviso: nombra cada tarea del conector desactivada, que falló en su última ejecución, que no se ha ejecutado nunca o que lleva demasiado sin ejecutarse (3 horas las de cada hora; 2 días y 1 hora la diaria). La de los avisos solo cuenta con «Warn before a connection ends» encendido | Administración del sitio › Servidor › Tareas › Tareas programadas: activar la tarea y mirar su último registro; si «Cron» también falla, arreglar antes el cron |
 | «Server clock» | Muestra la hora del servidor; error si es claramente incorrecta | Sincronizar el reloj |
 | «Outgoing proxy» | Aviso: el sitio usa proxy de salida y se aceptan documentos de metadatos | Apagar «Accept assistants identified by a metadata document» si el servidor solo sale por el proxy |
 | «Pluginia Connect gateway» | «Optional» si el sitio no está registrado; aviso o error si lo está y algo falla | Los de la página de registro |
@@ -138,7 +141,7 @@ Además se aplican los permisos propios de Moodle de cada operación (calificar,
 - En su asistente: a qué conexión se conecta (estándar, ampliada, completa o de construcción; varias, con un conector por dirección).
 - En la página de consentimiento: perfil, nivel de acceso y áreas adicionales. Para cambiarlos, desconectar y volver a conectar.
 - En sus preferencias, «My AI connections»: «Review» en los cambios en espera (desde la 0.5.1, arriba del todo y por orden de caducidad); «Disconnect» junto a cada asistente.
-- En sus preferencias de notificaciones: «An AI assistant was connected to my account» y «A change requested by an AI assistant needs my approval», por web y por correo, activadas de fábrica.
+- En sus preferencias de notificaciones: «An AI assistant was connected to my account», «A change requested by an AI assistant needs my approval» y, desde la 0.6.0, «A connection of mine with an AI assistant is about to end» (solo se envía si el administrador encendió el aviso), por web y por correo, activadas de fábrica.
 
 ## Ajustes de Moodle que influyen
 - Roles y permisos del curso: deciden qué perfil vale en cada curso y qué puede hacer cada acción. Cambiar los permisos de un rol tiene efecto inmediato.
