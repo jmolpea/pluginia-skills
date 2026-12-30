@@ -60,6 +60,7 @@ Recordar que casi todo cambio necesita que pase el cron: esperar a la tarea corr
 1. Confirmar como spam el caso de la cuenta de prueba. Como administrador del sitio, abrir «Eliminar todo el contenido» y leer el recuento.
 2. Ejecutar y descargar la copia desde la ficha.
 3. Esperado: se elimina lo listado; lo contestado por otras personas queda listado con enlace; el ZIP contiene los textos y adjuntos.
+4. Bajo «Descargar la copia», la ficha dice hasta cuándo se conserva. Desde la versión interna 2026122600, cambiar el plazo en los ajustes cambia esa fecha.
 
 ### P9. ¿Qué pasa si cambio un peso o un umbral?
 1. Con al menos unas decenas de casos etiquetados, anotar recall, falsos positivos y precisión en Métricas del detector.
@@ -71,7 +72,37 @@ Recordar que casi todo cambio necesita que pase el cron: esperar a la tarea corr
 2. Esperado: tras el cron, la ficha muestra que el dominio no puede recibir correo y la regla suma 20 puntos. Con el servidor sin DNS, «sin dato» y ningún punto.
 No hacer pruebas contra Stop Forum Spam con datos de personas reales.
 
+### P11. ¿Conservan su valor los ajustes ocultos? (desde la versión interna 2026122601)
+1. En preproducción, anotar los cinco ajustes que siguen a «Clasificar publicaciones con IA».
+2. Desmarcarlo, guardar, volver a marcarlo.
+3. Esperado: al desmarcar dejan de verse; al marcar reaparecen con los mismos valores.
+
+### P12. Etiquetar y cerrar (desde la versión interna 2026122601)
+1. En un caso de prueba abierto, pulsar «Guardar etiqueta» sin elegir motivo. Esperado: el navegador pide elegir uno y no se guarda nada.
+2. Abrir el mismo caso en dos pestañas. Etiquetarlo en una y pulsar «Cerrar sin etiqueta» en la otra. Esperado: el aviso de que el caso ya está resuelto, y la etiqueta sigue como estaba.
+
+### P13. ¿Llegan los avisos a alguien? (desde la 1.0.1-beta)
+1. Abrir Administración del sitio › Informes › Comprobaciones de seguridad y buscar «RSMAX Shield: quién recibe los avisos».
+2. Esperado: «Correcto» con el número de personas; aviso si no queda nadie; informativo si solo hay webhook.
+
+### P14. Cuarentena que se deshace sola (desde la 1.1.0-beta; solo en un sitio de pruebas)
+1. Con una cuarentena de blog en vigor sobre una cuenta de prueba, activar «La cuarentena se deshace sola cuando baja la puntuación» con 1 hora.
+2. Hacer que la puntuación baje (por ejemplo, añadiendo su dominio a los de confianza) y esperar a que la cuenta se vuelva a puntuar.
+3. Esperado: la ficha del caso dice desde cuándo está por debajo; pasada la hora y una nueva puntuación o la limpieza diaria, la entrada se publica y la ficha dice «El sistema (bajó la puntuación)». Si la puntuación vuelve a subir, la entrada queda retenida de nuevo y esa segunda vez ya no se publica sola.
+
+### P15. Ficha de tratamiento (desde la 1.1.0-beta)
+1. Abrir Informes › RSMAX Shield › Ficha de tratamiento y compararla con los ajustes.
+2. Esperado: cada cosa que sale del sitio aparece como «Sí» solo si su ajuste está activado, y los plazos coinciden con los de Conservación.
+
 ## Cuándo preparar una solicitud para el mantenedor
 Cuando, con la configuración revisada y las pruebas hechas, el comportamiento no coincide con lo documentado, o se necesita algo que la versión no tiene.
 Incluir: versión del plugin y de Moodle, base de datos, síntoma, comportamiento esperado según la referencia, ajustes probados y su resultado, salida de la tarea afectada sin datos personales y criterio de aceptación.
 Peticiones que son decisiones de producto, no errores: cuarentena de respuestas sueltas de foro, restaurar mensajes de foro o privados, bloquear direcciones, reglas por curso, denunciar a servicios externos.
+
+## Probar la contención sin riesgo (desde la 1.2.0)
+1. Declarar las integraciones y, si lo hay, el proxy.
+2. Marcar las medidas y poner la contención en «Simular». No frena a nadie.
+3. A los pocos días, leer en la página Contención de ataques a quién habría frenado. Cada caso legítimo pide un ajuste: declarar una integración, añadir una IP de confianza o subir un límite.
+4. Con protección de datos informada, pasar a «Activa» solo las medidas que hayan acertado.
+5. Vuelta atrás: elegir «Desactivada» suelta al momento lo aplicado de forma automática.
+No proponer ataques de prueba contra un sitio en producción.

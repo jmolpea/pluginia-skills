@@ -52,6 +52,11 @@ Causas de la lista vacía: los nombres probados no existen en el sitio; los regi
 Causas de que falten botones: cada uno necesita su permiso de Moodle (ver registros, editar usuarios); las cuentas de administradores del sitio no llevan el botón de editar.
 Si falta el enlace «Cuentas y qué hacer»: la persona ve el panel pero no tiene el permiso de revisar la cola.
 
+### Una alerta dice «Vista» sin decir por quién, o no consta quien dice haberla marcado
+Sin nombre: la cuenta de quien la marcó se borró o esa persona pidió el borrado de sus datos; la alerta sigue vista. Al actualizar a la versión interna 2026122600 también se quita el nombre de las cuentas que ya estaban borradas.
+Consta otra persona: desde la 2026122600 vale la primera que la marcó; una segunda pulsación desde una página abierta antes no cambia nada. En la 2026121319 la segunda persona sustituía a la primera.
+Comprobar: la versión interna instalada.
+
 ### La línea base muestra un bloque de texto con llaves y comillas
 Síntoma: en la página de la línea base de actividad aparece texto suelto del tipo «], "chart": { "title": "Logins"…» junto a los gráficos.
 Causa: fallo conocido de la versión interna 2026121310. La página imprimía un ejemplo interno de muestra; es siempre el mismo texto y no contiene datos del sitio.
@@ -114,9 +119,14 @@ Acción: purgar las cachés de Moodle.
 Causas: el cambio no afecta a lo ya registrado; rango mal escrito; el tráfico sale por otra dirección.
 Comprobar: el rango con el probador del manual; la hora de las alertas frente a la del cambio.
 
+### No se ven los ajustes de la IA, el servidor o el límite de Stop Forum Spam, o «Secreto del webhook»
+Previsto desde la versión interna 2026122601: se muestran cuando «Clasificar publicaciones con IA» o «Consultar Stop Forum Spam sobre las cuentas nuevas» están marcados, o cuando «Dirección del webhook» tiene algo escrito (el secreto aparece al salir del campo).
+No se ha perdido nada: un ajuste oculto conserva su valor y se guarda como estaba. Los dos ajustes de la cuarentena se ven siempre.
+Comprobar: marcar el interruptor sin guardar y mirar si aparecen. Si no aparecen ni así, purgar las cachés de Moodle y recargar.
+
 ### No llegan avisos
 Causas: nivel de autonomía 0; destinatarios en «Nadie» o sin esa persona; la persona desactivó el aviso en sus preferencias de mensajería; la persona no tiene permiso para revisar la cola; cron parado; el correo saliente del sitio falla (el plugin entrega a la mensajería de Moodle).
-Comprobar: nivel, destinatarios, preferencias, tarea de avisos.
+Comprobar: nivel, destinatarios, preferencias, tarea de avisos. Desde la 1.0.1-beta, mirar la comprobación de seguridad «RSMAX Shield: quién recibe los avisos»: si ninguna persona elegida puede recibirlos, los avisos se dan por enviados y no llegan a nadie (no se reenvían a otra persona).
 
 ### Stop Forum Spam siempre dice «sin dato»
 Causas: el servidor no puede conectar con internet o con el servicio; el servicio tarda más de 3 segundos; se alcanzó el tope de consultas en 24 horas; la cuenta la creó el personal (no se comprueba); la cuenta se registró con el formulario y aún no ha iniciado sesión (Moodle no conoce su dirección y la consulta se completa después).
@@ -138,6 +148,16 @@ Una entrada o un debate de spam visibles unos minutos es lo esperado: actúa en 
 Causa: los mensajes programados del foro están desactivados en el sitio. La acción lo dice.
 Las respuestas dentro de debates ajenos nunca se ocultan: la ficha las lista para borrarlas a mano.
 
+### «Guardar etiqueta» no hace nada, o el navegador señala «Decisión»
+Previsto desde la versión interna 2026122601: el desplegable empieza en «Elija un motivo» y hay que elegir uno. Para resolver el caso sin decidir está «Cerrar sin etiqueta», más abajo.
+
+### Se escribió una nota, se pulsó «Cerrar sin etiqueta» y la nota no está
+Previsto en todas las versiones: cerrar sin etiqueta no guarda ni el motivo ni la nota, y rechaza las acciones que esperaban una decisión. Desde la 2026122601 la página lo dice junto al botón. Para dejar la nota hay que volver a abrir el caso, elegir un motivo y pulsar «Guardar etiqueta».
+
+### «Este caso ya está resuelto, así que no se ha cambiado nada…»
+Desde la versión interna 2026122600: otra persona resolvió el caso mientras la ficha estaba abierta, o el botón se pulsó dos veces. No se ha cambiado nada; la ficha enseña lo decidido. Para etiquetarlo de otra forma, «Volver a abrir el caso» primero.
+En la 2026121319 no existía este aviso: un caso etiquetado como spam podía quedar como «Cerrado sin etiqueta» si llegaba después un cierre desde otra página. Si se ve un caso así, reabrirlo y etiquetarlo de nuevo.
+
 ### No aparece «Eliminar todo el contenido»
 Causas: el caso no está confirmado como spam; la persona no es administradora del sitio ni tiene el permiso de eliminar.
 
@@ -151,6 +171,11 @@ Interrumpida: la copia quedó guardada antes de eliminar nada y su enlace sigue 
 
 ### Tras la purga quedan mensajes de la cuenta
 Previsto: no se eliminan los debates y respuestas a los que contestaron otras personas; se listan con enlace para decidir a mano. Tampoco los mensajes que la cuenta recibió. Con más de 2.000 elementos de un tipo hay que repetir.
+
+### La fecha hasta la que se conserva la copia de una purga ha cambiado, o la copia se eliminó antes de lo que decía la ficha
+La limpieza diaria cuenta el plazo de «Conservar las copias del contenido eliminado durante» vigente ese día, desde que se guardó la copia; si la cuenta se borró del sitio, 30 días como mucho. Acortar el plazo elimina en la siguiente limpieza las copias que ya lo superan.
+Desde la versión interna 2026122600 la ficha enseña esa misma fecha y cambia con el ajuste. En la 2026121319 enseñaba la fecha anotada el día de la purga, que podía ser posterior a la eliminación real.
+Comprobar: el valor actual del ajuste, si se cambió después de la purga y si la cuenta sigue existiendo. Una copia ya eliminada no se puede recuperar.
 
 ### No hay alertas de actividad inusual
 Causas: falta historial (cuatro semanas con los valores de fábrica); ajuste desactivado; horas con menos de 10 eventos; el pico no supera 3 desviaciones.
@@ -203,8 +228,79 @@ Acción: comprobar la versión instalada y que la actualización terminó; si ya
 Causas: el archivo no cumple el formato cerrado (se rechaza entero); no se pulsó «Usar este modelo»; el peso de la regla está a 0; la cuenta cae en un grupo con menos de 5 casos o menos del 70 % de spam.
 Comprobar: que la huella que muestra la página es la que imprimió el entrenamiento.
 
+### Una alerta que se marcó como vista vuelve a salir como nueva
+Causas: desde la 1.0.1-beta, su gravedad subió después de marcarla; no es un fallo.
+Comprobar: la ficha de la alerta dice cuándo se había visto y con qué gravedad. Quién la había visto está en el registro de Moodle y se exporta con los datos de ese revisor.
+Acción: revisarla de nuevo y volver a marcarla. Si solo empeoran las cifras con la misma gravedad, sigue «Vista» y, desde la 1.1.0-beta, se puede «Marcar como vista de nuevo».
+
+### Un caso se cerró solo, o lo que estaba en cuarentena se publicó sin que nadie lo decidiera
+Causas (desde la 1.1.0-beta, solo si alguien activó el ajuste): la cuarentena se deshizo sola porque la puntuación bajó y se mantuvo baja; o el caso caducó porque no ocurrió nada en él durante el plazo fijado. La caducidad nunca publica nada ni cierra un caso con una cuarentena en vigor: si algo se publicó, fue por la puntuación o por una persona.
+Comprobar: la ficha del caso lo dice bajo «Estado» y, si se publicó algo, en la fila de la acción («El sistema (bajó la puntuación)»); los ajustes «La cuarentena se deshace sola cuando baja la puntuación» y «Cerrar los casos abiertos que nadie atiende al cabo de».
+Acción: si no se quiere, desactivar el ajuste o alargar el plazo. Un revisor puede abrir de nuevo el caso. No se ha hecho nada contra la cuenta.
+
+### La cuarentena no se deshace aunque la puntuación bajó
+Causas: el ajuste está desactivado (de fábrica); no ha pasado la espera (24 horas de fábrica) o la puntuación volvió a subir y la espera empezó de cero; una persona ya decidió algo en el caso (aunque ya no figure su nombre); la cuarentena la aprobó un revisor; el sistema ya deshizo una cuarentena de esa cuenta (solo lo hace una vez por cuenta, y la ficha lo dice); la cuenta no tiene puntuación vigente; la tarea de limpieza diaria no se ejecuta.
+Comprobar: la ficha del caso dice desde cuándo está por debajo y a partir de cuándo se publicará; las acciones del caso; las tareas programadas.
+
+### Los administradores reciben «RSMAX Shield necesita atención», o la comprobación «El propio plugin» avisa
+Causas: una tarea programada del plugin retrasada más de 6 horas (cron parado; una tarea desactivada a propósito no cuenta); avisos sin nadie que los reciba; el proveedor de IA falla; una alerta empeoró después de marcarse como vista y nadie la ha marcado de nuevo.
+Comprobar: el detalle de la comprobación en el informe de seguridad, que lista cada cosa con su cifra; las tareas programadas; los destinatarios; el proveedor de IA de Moodle.
+Acción: corregir la causa. El mensaje no se repite por los mismos problemas hasta pasada una semana; para no recibirlo, desactivar el ajuste o la notificación en las preferencias.
+
+### El panel dice que hay casos que se cerrarán sin etiqueta
+Causas: alguien fijó un plazo en «Cerrar los casos abiertos que nadie atiende al cabo de» (desde la 1.1.0-beta) y hay casos a menos de 7 días de cumplirlo.
+Acción: abrirlos desde la cola y decidir; cualquier decisión de una persona reinicia el plazo. Poner el ajuste a 0 lo desactiva.
+
 ## Qué no se puede confirmar desde fuera
 - Que una cuenta concreta sea spam.
 - Que un aviso llegó al buzón de correo de alguien.
 - Que el servicio externo o el proveedor de IA estuvieran disponibles en un momento dado, salvo por lo que diga la salida de las tareas.
 - La dirección IP real de un acceso: el plugin solo guarda huellas.
+
+## Ataques, incidentes y contención (desde la 1.2.0)
+
+### Un usuario dice que la app no le funciona
+Causas: sus llamadas están rechazadas; la app está en modo emergencia; se le suspendió o se borraron sus tokens.
+Comprobar: página Contención de ataques, «En vigor ahora»; su caso.
+Acción: levantar la medida si es un error; si solo perdió el token, entrar de nuevo en la app.
+
+### «Ahora mismo no se pueden crear cuentas nuevas»
+Causa: altas ralentizadas por una oleada.
+Acción: esperar 30 minutos, levantar la medida o subir el tope. Con el registro abierto, activar el captcha.
+
+### Alguien recibe un error 403 en todo el sitio
+Causas: su dirección está rechazada; o el 403 es del servidor o del proxy, ajenos al plugin.
+Comprobar: página Contención de ataques.
+Acción: levantarla. Si es una red propia u otro sistema que valida usuarios contra este Moodle, añadirla a las IP de confianza.
+
+### La contención se ha detenido sola
+Causa: tope de más de 20 cuentas en 10 minutos.
+Acción: mirar las cuentas; si eran atacantes, «Dejar que la contención continúe»; si no, desactivarla y revisar los límites.
+
+### «Simular» no enseña nada, o la contención no frena
+Causas: ninguna medida marcada; no ha habido alertas de la gravedad necesaria; la cuenta es una integración, protegida o administradora; el proxy no está declarado; una persona levantó la medida hace menos de 24 horas; el archivo de configuración del sitio la desactiva.
+Comprobar: lo que dice la página de contención y la gravedad de la alerta.
+
+### El botón de rechazar un origen dice que no se puede
+La vista previa da el motivo. Si es que Moodle lee la dirección de una cabecera que cualquiera puede escribir, declarar el proxy por «Cabecera secreta».
+
+### Alertas repetidas de un sistema propio
+Acción: comprobar de quién es la cuenta y declararla como integración. No subir los límites de todos.
+
+### No sale la alerta de conexión que esquiva el proxy, o todo parece esquivarlo
+Causas: proxy sin declarar; Moodle ve la dirección real y hace falta «Cabecera secreta»; rangos incompletos; el proxy no envía la cabecera.
+Comprobar: comprobación «dirección del visitante».
+
+### Llegan muchos avisos de un ataque, o no llega el de una alerta
+Hay un aviso por incidente y se repite cuando empeora. Una alerta baja o media de un tipo ya avisado no genera mensaje: está en la ficha. Mirar también el tipo «Incidentes» en las preferencias de la persona.
+
+### «Nadie está vigilando»
+Causa: la tarea de vigilancia lleva más de diez minutos sin ejecutarse.
+Acción: arreglar el cron; conviene que se ejecute cada minuto.
+
+### La app no encuentra a personas
+Causa: «Limitar la búsqueda de personas…» activado.
+Acción: es lo previsto; dar el permiso a quien lo necesite o desactivarlo.
+
+### Ataque en curso
+Abrir el incidente; suspender las cuentas atacantes; pedir contraseña nueva a las atacadas; descargar el informe para el proveedor; pedirle que cierre el acceso directo si se esquiva el proxy. Si se extraen datos por la app, un administrador puede usar el modo emergencia, sabiendo que la pausa para todos.

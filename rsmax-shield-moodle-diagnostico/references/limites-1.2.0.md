@@ -1,6 +1,6 @@
-# Límites y valores de fábrica: RSMAX Shield 1.0.0-beta
+# Límites y valores de fábrica: RSMAX Shield 1.2.0
 
-Valores leídos en la versión 1.0.0-beta (versión interna 2026121319) el 14-12-2026. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
+Valores leídos en la versión 1.2.0 (versión interna 2026123005) el 30-12-2026. Ningún valor de fábrica ni límite que ya existiera ha cambiado respecto a la 2026121319; los ajustes nuevos de la 1.1.0-beta vienen desactivados. En la 1.2.0 la detección de ataques viene activada y la contención, desactivada. Un límite documentado es un hecho; que haya causado un caso concreto es una conclusión aparte.
 
 ## Puntuación y umbrales
 | Elemento | Valor de fábrica |
@@ -18,6 +18,10 @@ Valores leídos en la versión 1.0.0-beta (versión interna 2026121319) el 14-12
 |---|---|---|
 | Clasificador de IA: spam | 60 | La IA juzgó spam algo que publicó, con confianza del 80 % o más. Sin efecto con la IA apagada |
 | El mismo texto que otras cuentas | 35 | Otras 2 o más cuentas publicaron el mismo texto en los últimos 30 días |
+| Ráfaga de llamadas a los servicios web (desde la 1.2.0) | 40 | Alerta del último día por superar los límites de llamadas |
+| Token de servicios web nada más darse de alta (desde la 1.2.0) | 30 | Se registró ella misma y obtuvo un token en 60 minutos o menos |
+| Correo en un dominio reservado (desde la 1.2.0) | 25 | Se registró con un dominio de ejemplo o de pruebas |
+| Nombre de usuario que imita a la administración (desde la 1.2.0) | 10 | El nombre empieza como root, admin, soporte y similares |
 | Modelo entrenado | 30 | El árbol en uso sitúa la cuenta en un grupo de al menos 5 casos con 70 % o más de spam. Sin modelo en uso no se activa |
 | Alta, sin matrícula y enlace inmediato | 30 | Se registró y, en 10 minutos o menos y sin matricularse, publicó un enlace externo |
 | Cuenta reciente que solo es un enlace en el perfil | 30 | Cuenta de 30 días o menos cuya única actividad es un perfil con un enlace externo |
@@ -92,9 +96,17 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Cuarentena de debates de foro | Desactivada; solo debates enteros, nunca respuestas sueltas ni foros de debate único; necesita las publicaciones programadas del foro |
 | Cuarentena: días durante los que una cuenta es nueva | 7 (entre 1 y 365); vale para las dos cuarentenas |
 | Cuarentena: puntuación a partir de | 75; nunca por debajo del umbral de revisión |
+| La cuarentena se deshace sola cuando baja la puntuación (desde la 1.1.0-beta) | Desactivado |
+| Horas por debajo del umbral antes de deshacerse (desde la 1.1.0-beta) | 24 (entre 1 y 720); se comprueba al puntuar la cuenta y una vez al día |
+| Avisar a los administradores cuando el propio plugin necesite atención (desde la 1.1.0-beta) | Desactivado; como mucho un mensaje por los mismos problemas y otro a los 7 días |
+| Tarea programada que cuenta como parada (comprobación «El propio plugin») | Activada y con más de 6 horas de retraso; una tarea que un administrador desactivó se menciona y no cuenta |
+| Veces que el sistema deshace por su cuenta una cuarentena (desde la 1.1.0-beta) | Una por cuenta; la siguiente solo la publica un revisor |
+| Proveedor de IA que cuenta como fallando | La mitad o más de las llamadas de ayer y hoy, con 5 llamadas o más |
+| Alerta vista que empeoró | Cuenta durante 7 días desde que empeoró |
 | Respuestas en debates ajenos que lista la acción de ocultar | Hasta 200 |
 | Publicaciones que muestra la ficha de un caso | Hasta 50 |
-| Nota de una etiqueta | Hasta 1.000 caracteres |
+| Nota de una etiqueta | Hasta 1.000 caracteres; solo se guarda con «Guardar etiqueta», nunca con «Cerrar sin etiqueta» |
+| Motivo de una etiqueta | Obligatorio; desde la versión interna 2026122601 el desplegable empieza en «Elija un motivo» |
 | Muestra de auditoría | 20 cuentas recientes al azar no señaladas |
 
 ## Purga y copias
@@ -105,6 +117,8 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Elementos por purga | Hasta 2.000 de cada tipo; si hay más, la pantalla lo avisa y se repite |
 | Purgas simultáneas de una cuenta | Una; la segunda recibe un aviso de que hay otra en marcha |
 | Conservación de la copia | 30 días; 0 la conserva hasta que alguien la elimine |
+| Desde cuándo cuenta el plazo de la copia | Desde que se guardó; el plazo vigente vale también para las copias ya guardadas, así que acortarlo elimina en la siguiente limpieza diaria las que ya lo superan |
+| Fecha que enseña la ficha del caso | Desde la versión interna 2026122600, la que aplica la limpieza diaria con el plazo vigente; cambia si se cambia el plazo |
 | Copia de una cuenta ya borrada del sitio | 30 días como máximo, diga lo que diga el ajuste |
 | Qué recupera la restauración | Perfil y entradas de blog (como borrador). No recupera mensajes de foro ni privados |
 
@@ -128,6 +142,7 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Contadores horarios (sin datos personales) | 730 días |
 | Alertas | 180 días |
 | Casos resueltos y sus acciones | 730 días; los abiertos no se borran |
+| Cerrar los casos abiertos que nadie atiende al cabo de (desde la 1.1.0-beta) | 0 (nunca); un día como mínimo si se fija; aviso en el panel 7 días antes; hasta 2.000 casos por ejecución, elegidos entre los que sí se pueden cerrar |
 | Casos etiquetados (sin identificadores) | Indefinidamente |
 | Copias del contenido eliminado | 30 días |
 | Borrado | Tarea diaria hacia las 3:00, también con el plugin desactivado |
@@ -139,11 +154,13 @@ Algunas reglas tienen además un umbral propio editable en la página de reglas 
 | Volver a revisar las cuentas horas después del alta | Cada 10 minutos |
 | Agregar la actividad de la plataforma por horas | Cada 15 minutos |
 | Clasificar publicaciones con IA | Cada 10 minutos |
+| Vigilar ataques en curso y avisar (desde la 1.2.0) | Cada minuto |
 | Detectar patrones de acceso | Cada 5 minutos |
 | Enviar avisos de cuentas de riesgo alto y alertas de plataforma | Cada 5 minutos |
 | Enviar el resumen diario de la cola de revisión | Cada día, sobre las 7:00 |
 | Calcular la actividad normal del sitio | Cada día, sobre las 2:00 |
-| Borrar los datos que han superado su plazo de conservación | Cada día, sobre las 3:00 |
+| Mirar si el propio plugin funciona (desde la 1.1.0-beta) | Cada día, sobre las 6:00 |
+| Borrar los datos que han superado su plazo de conservación | Cada día, sobre las 3:00; desde la 1.1.0-beta también cierra casos caducados y deshace cuarentenas, si esos ajustes están activados (nunca la de una cuenta sin puntuación vigente) |
 
 Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue en la siguiente.
 
@@ -157,6 +174,7 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 | Puntos que recibe el navegador por gráfico | 1.500 como mucho; en periodos más largos cada punto agrupa 3, 6, 12 o 24 horas y conserva la hora que más superó su nivel |
 | Gráfico de alertas de cada día | Últimos 14 días |
 | Cuentas listadas en la ficha de una alerta | Hasta 50; la ficha dice cuántas quedan fuera |
+| Quién consta como quien vio una alerta | Desde la versión interna 2026122600, la primera persona que la marcó y la hora en que lo hizo; no cambian después |
 | De dónde salen las cuentas de una ficha | De los registros de acceso, que se conservan 30 días de fábrica; pasado ese plazo la ficha lo avisa y no lista cuentas |
 | Periodos de la página de Actividad (línea base) | 7, 30 o 90 días, 1 año o 2 años; un enlace antiguo con otro periodo abre 7 días |
 | Tramo mínimo al ampliar con la franja | 6 horas o el 2 % del periodo, lo que sea mayor |
@@ -211,3 +229,38 @@ Cada tarea periódica trabaja como mucho unos 45 segundos por ejecución y sigue
 
 ## Compatibilidad
 Moodle 4.5 LTS a 5.3. PHP 8.1 o posterior. PostgreSQL, MariaDB y MySQL (las pruebas se han hecho con PostgreSQL y MariaDB). Licencia GPL v3 o posterior. Sin dependencias externas.
+
+## Ataques, incidentes y contención (desde la 1.2.0)
+Todas las cifras son un punto de partida, no medidas en el sitio del cliente.
+| Elemento | Valor de fábrica |
+|---|---|
+| Fallos en todo el sitio en 10 minutos (media, alta, crítica) | 100, 300 y 1.000; si la línea base espera más, la cifra mayor |
+| Altas en 10 minutos (media, alta, crítica) | 10, 30 y 100 |
+| Ataque repartido contra una cuenta | 20 fallos desde 4 direcciones en una hora |
+| Ataque repartido contra el sitio | 10 direcciones con 5 fallos cada una en una hora |
+| Intentos uniformes | 10 cuentas con el mismo número de fallos, desde 3; alta desde 50 cuentas o con una protegida |
+| Entrada tras intentos fallidos | 10 fallos en 24 horas; alta si la cuenta es protegida o cambia la contraseña en 30 minutos |
+| Altas en serie | 5 con el mismo nombre en una hora, o 3 desde una dirección en un minuto; alta al triple |
+| Llamadas de una cuenta en 10 minutos | 1.000, 3.000 y 10.000 |
+| Llamadas a la misma función en 10 minutos | 500, 1.500 y 5.000 |
+| Multiplicador para las páginas del sitio / para una integración | 3 / 10 |
+| Llamadas de una cuenta nueva en su primera hora | 100 |
+| Personas por las que se puede preguntar en una hora | 200 |
+| Días durante los que una cuenta es nueva (consultas de personas) | 7 |
+| Conservación de los contadores de servicios web | 7 días (de 1 a 90) |
+| Limitar la búsqueda de personas | Desactivado; pide 3 caracteres |
+| Proxy delante de Moodle | Ninguno; secreto de 16 caracteres como mínimo; lista de Cloudflare del 30-12-2026 |
+| Propuesta del modo Cloudflare | 95 % de los accesos de cuentas con antigüedad durante 7 días |
+| Alertas que se unen a un incidente | Relacionadas en 60 minutos |
+| Incidente cerrado que se reabre | Alerta relacionada en 7 días |
+| Espera entre avisos de un incidente | 10 minutos |
+| Reintentos del webhook | 4: a 1, 2, 4 y 8 minutos |
+| Aviso de que nadie vigila | La tarea lleva 10 minutos sin ejecutarse |
+| Observación antes de proponer una integración | 14 días |
+| Contención | Desactivada, con las cuatro medidas sin marcar |
+| Rechazo de llamadas | 15 minutos; se duplica al repetirse en 7 días; máximo 24 horas |
+| Corte de una cuenta nueva | Registrada sola hace menos de 7 días |
+| Rechazo de un origen | 60 minutos; se duplica; máximo 24 horas; con 5 usuarios fallados o 3 cuentas creadas en una hora (mínimo 2), o una alerta de servicios web |
+| Altas ralentizadas | 30 minutos; 2 por origen y 20 en todo el sitio |
+| Tope de seguridad | Más de 20 cuentas en 10 minutos detiene la contención automática |
+| Tras levantar una medida a mano | 24 horas sin repetirse de forma automática; 2 horas en las altas |
